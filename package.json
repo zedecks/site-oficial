@@ -1,0 +1,19 @@
+{
+  "name": "zedecks-it-v1",
+  "version": "1.0.1",
+  "description": "Zedecks IT Digital Ecosystem",
+  "main": "index.html",
+  "scripts": {
+    "build:css": "tailwindcss -i ./src/input.css -o ./dist/output.css --watch"
+  },
+  "keywords": [],
+  "author": "Zedecks AI Squad",
+  "license": "ISC",
+  "devDependencies": {
+    "tailwindcss": "^3.4.1"
+  },
+  "dependencies": {
+    "jimp": "^1.6.0",
+    "sharp": "^0.34.5"
+  }
+}
