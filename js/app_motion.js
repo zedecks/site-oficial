@@ -371,64 +371,163 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // --- Hero Carousel Controller (v2.0.2 Quantum Transition) ---
+// --- Hero Carousel Controller (v3.0.0 Interativo) ---
+const heroData = {
+    tech: {
+        index: 0,
+        badge: "Parceiro Tecnológico Estratégico →",
+        title: '<span class="inline-block hero-line">Ecossistema</span> <br class="hidden md:block" /> <span class="bg-gradient-to-r from-tech-blue to-emerald-400 bg-clip-text text-transparent hero-line">Inteligente</span>',
+        desc: "Construímos a fundação tecnológica que sustenta o seu crescimento, desde automação avançada até Cloud Computing de elite.",
+        primaryCTA: { text: "Falar no WhatsApp", url: "https://wa.me/258877703308" },
+        secondaryCTA: { text: "Iniciar Diagnóstico", onclick: "switchContactTab('briefing')" }
+    },
+    acc: {
+        index: 1,
+        badge: "Gestão Financeira & Fiscal →",
+        title: '<span class="inline-block hero-line">Contabilidade</span> <br class="hidden md:block" /> <span class="bg-gradient-to-r from-tech-blue to-blue-600 bg-clip-text text-transparent hero-line">Inteligente</span>',
+        desc: "Consultoria fiscal, auditoria e outsourcing contabilístico com suporte tecnológico para máxima precisão e conformidade legal.",
+        primaryCTA: { text: "Solicitar Proposta", url: "https://wa.me/258877703308?text=Olá, gostaria de saber mais sobre os serviços de Contabilidade." },
+        secondaryCTA: { text: "Ver Serviços", onclick: "window.location.href='#servicos'" }
+    },
+    mkt: {
+        index: 2,
+        badge: "Crescimento & Performance →",
+        title: '<span class="inline-block hero-line">Marketing</span> <br class="hidden md:block" /> <span class="bg-gradient-to-r from-emerald-400 to-tech-blue bg-clip-text text-transparent hero-line">Estratégico</span>',
+        desc: "Posicionamento digital, tráfego pago e gestão de marca para conectar o seu negócio com os clientes certos e impulsionar vendas.",
+        primaryCTA: { text: "Impulsionar Agora", url: "https://wa.me/258877703308?text=Olá, gostaria de saber mais sobre estratégias de Marketing." },
+        secondaryCTA: { text: "Portfólio", onclick: "window.location.href='#portfolio'" }
+    }
+};
+
+let heroInterval;
+let currentHeroScene = 0;
+
 function initHeroCarousel() {
     const scenes = document.querySelectorAll('.hero-scene');
-    if (!scenes.length) return; // Exit if not on home page
+    if (!scenes.length) return;
 
-    let currentScene = 0;
-    const intervalTime = 6000; // 6 seconds for each scene to breathe
-
-    // --- Quantum Transition States ---
-    // Smooth, deep easing for a dreamy effect
-    const baseTransition = ['transition-all', 'duration-[3000ms]', 'ease-[cubic-bezier(0.25,0.1,0.25,1)]', 'transform'];
-
-    // Normal centered state
+    const intervalTime = 8000;
+    const baseTransition = ['transition-all', 'duration-[2500ms]', 'ease-[cubic-bezier(0.25,0.1,0.25,1)]', 'transform'];
     const stateActive = ['opacity-100', 'scale-100', 'blur-none', 'rotate-0'];
-
-    // Deconstruct (flies towards camera, blurs, tilts right)
     const stateExit = ['opacity-0', 'scale-125', 'blur-xl', 'rotate-6'];
-
-    // Reconstruct (comes from deep background, blurs, tilts left)
     const stateEnter = ['opacity-0', 'scale-75', 'blur-xl', '-rotate-6'];
 
-    // --- Initial Setup ---
+    // Setup inicial
     scenes.forEach((scene, index) => {
         scene.classList.add(...baseTransition);
-        scene.classList.remove('opacity-0'); // Remove initial HTML ghosting class
-
-        if (index === 0) {
-            scene.classList.add(...stateActive);
-        } else {
-            scene.classList.add(...stateEnter);
-        }
+        scene.classList.remove('opacity-0');
+        if (index === 0) scene.classList.add(...stateActive);
+        else scene.classList.add(...stateEnter);
     });
 
-    // --- The Engine ---
-    setInterval(() => {
-        const outScene = scenes[currentScene];
-
-        // 1. Shatter Current Scene (Exit)
+    // Função de Troca de Cena (Visual 3D)
+    window.switchHeroScene = (index) => {
+        const outScene = scenes[currentHeroScene];
+        if (!outScene) return;
+        
         outScene.classList.remove(...stateActive);
         outScene.classList.add(...stateExit);
 
-        // Move pointer to next
-        currentScene = (currentScene + 1) % scenes.length;
-        const inScene = scenes[currentScene];
+        currentHeroScene = index;
+        const inScene = scenes[currentHeroScene];
 
-        // 2. Prepare Next Scene in Deep Space (Reset from Exit to Enter instantly)
-        inScene.classList.remove(...baseTransition); // Disable transition temporarily
-        inScene.classList.remove(...stateExit);      // Clear any leftover exit states
-        inScene.classList.add(...stateEnter);        // Snap to distant Enter state
+        if (inScene) {
+            inScene.classList.remove(...baseTransition, ...stateExit);
+            inScene.classList.add(...stateEnter);
+            void inScene.offsetWidth;
+            inScene.classList.add(...baseTransition);
+            inScene.classList.remove(...stateEnter);
+            inScene.classList.add(...stateActive);
+        }
+        
+        // Sincronizar UI Ativa
+        updateTriadeUI(index);
+    };
 
-        // Force browser to recalculate styles (Reflow) so the instant snap takes effect
-        void inScene.offsetWidth;
+    // Função de Loop (Garantir Rotação Infinita)
+    const startLoop = () => {
+        if (heroInterval) clearInterval(heroInterval);
+        heroInterval = setInterval(() => {
+            const types = ['tech', 'acc', 'mkt'];
+            let nextIndex = (currentHeroScene + 1) % types.length;
+            window.changeHeroPillar(types[nextIndex], true);
+        }, intervalTime);
+    };
 
-        // 3. Coalesce Next Scene (Enter)
-        inScene.classList.add(...baseTransition);    // Re-enable smooth transition
-        inScene.classList.remove(...stateEnter);
-        inScene.classList.add(...stateActive);       // Float seamlessly into focus
+    // Iniciar
+    startLoop();
 
-    }, intervalTime);
+    // Expor função de troca completa
+    window.changeHeroPillar = (type, isAuto = false) => {
+        const data = heroData[type];
+        if (!data || (currentHeroScene === data.index && !isAuto)) return;
+
+        if (!isAuto) {
+            clearInterval(heroInterval);
+            // Reinicia o loop após 15s de inatividade manual se desejar, 
+            // mas por agora vamos deixar parado para o user explorar.
+        }
+
+        // 1. Animar Saída de Texto
+        const elements = ['#hero-badge-text', '#hero-title', '#hero-desc', '#hero-cta-primary', '#hero-cta-secondary'];
+        elements.forEach(id => {
+            const el = document.querySelector(id);
+            if (el) {
+                el.classList.add('hero-content-hidden');
+            }
+        });
+
+        setTimeout(() => {
+            // 2. Atualizar Conteúdo
+            document.getElementById('hero-badge-text').textContent = data.badge;
+            document.getElementById('hero-title').innerHTML = data.title;
+            document.getElementById('hero-desc').innerHTML = data.desc;
+            
+            const pBtn = document.getElementById('hero-cta-primary');
+            pBtn.querySelector('span').textContent = data.primaryCTA.text;
+            pBtn.href = data.primaryCTA.url;
+
+            const sBtn = document.getElementById('hero-cta-secondary');
+            sBtn.textContent = data.secondaryCTA.text;
+            sBtn.setAttribute('onclick', data.secondaryCTA.onclick);
+
+            // 3. Trocar Cena 3D
+            window.switchHeroScene(data.index);
+
+            // 4. Animar Entrada de Texto
+            elements.forEach(id => {
+                const el = document.querySelector(id);
+                if (el) {
+                    el.classList.remove('hero-content-hidden');
+                    // Trigger GSAP re-reveal for premium effect
+                    if (id === '#hero-title') {
+                         gsap.from(el.querySelectorAll('.hero-line'), {
+                             y: 20, opacity: 0, duration: 0.8, stagger: 0.1, ease: "power3.out"
+                         });
+                    }
+                }
+            });
+        }, 400);
+    };
+
+    function updateTriadeUI(index) {
+        const ids = ['core-tech', 'core-acc', 'core-mkt'];
+        ids.forEach((id, i) => {
+            const el = document.getElementById(id);
+            if (el) {
+                if (i === index) el.classList.add('core-active');
+                else el.classList.remove('core-active');
+            }
+        });
+    }
+
+    // Bind Listeners
+    document.getElementById('core-tech')?.addEventListener('click', () => window.changeHeroPillar('tech'));
+    document.getElementById('core-acc')?.addEventListener('click', () => window.changeHeroPillar('acc'));
+    document.getElementById('core-mkt')?.addEventListener('click', () => window.changeHeroPillar('mkt'));
+    
+    // Set inicial
+    updateTriadeUI(0);
 }
 
 
@@ -737,4 +836,92 @@ document.addEventListener('DOMContentLoaded', () => {
         updateBriefingUI();
         switchContactTab('contato'); // Retornar UI Base
     });
+});
+
+// --- DOGMA v0.0.4: MOTOR DE PARTÍCULAS (Sistema de Background Global) ---
+// Comentários em Português MZ: Garantindo consistência e performance.
+
+function initDogmaParticles() {
+    if (typeof particlesJS === 'undefined') {
+        console.warn("Motor Particles.js não encontrado. O Dogma será carregado apenas com gradientes.");
+        return;
+    }
+
+    const isMobile = window.innerWidth < 768;
+    const particleDensity = isMobile ? 40 : 80;
+
+    particlesJS('particles-js', {
+        "particles": {
+            "number": {
+                "value": particleDensity,
+                "density": {
+                    "enable": true,
+                    "value_area": 800
+                }
+            },
+            "color": {
+                "value": "#00c2ff"
+            },
+            "shape": {
+                "type": "circle"
+            },
+            "opacity": {
+                "value": 0.5,
+                "random": false
+            },
+            "size": {
+                "value": 3,
+                "random": true
+            },
+            "line_linked": {
+                "enable": true,
+                "distance": 150,
+                "color": "#00c2ff",
+                "opacity": 0.4,
+                "width": 1
+            },
+            "move": {
+                "enable": true,
+                "speed": 2,
+                "direction": "none",
+                "random": false,
+                "straight": false,
+                "out_mode": "out",
+                "bounce": false
+            }
+        },
+        "interactivity": {
+            "detect_on": "canvas",
+            "events": {
+                "onhover": {
+                    "enable": true,
+                    "mode": "grab"
+                },
+                "onclick": {
+                    "enable": true,
+                    "mode": "push"
+                },
+                "resize": true
+            },
+            "modes": {
+                "grab": {
+                    "distance": 140,
+                    "line_linked": {
+                        "opacity": 1
+                    }
+                },
+                "push": {
+                    "particles_nb": 4
+                }
+            }
+        },
+        "retina_detect": true
+    });
+}
+
+// Inicializar Dogma quando o DOM estiver pronto
+document.addEventListener('DOMContentLoaded', () => {
+    initDogmaParticles();
+    
+    // Re-inicializar em caso de mudança brusca de tema (opcional, partículas cor fixa)
 });

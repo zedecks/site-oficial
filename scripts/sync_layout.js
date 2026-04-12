@@ -38,9 +38,13 @@ function runSync() {
     // Extrair o Header completo do Master (que JÁ INCLUI o Mobile Menu)
     const headerCode = getSection(masterHTML, '<header id="main-header"', '</header>');
     const footerCode = getSection(masterHTML, '<footer', '</footer>');
+    const dogmaScripts = getSection(masterHTML, '<!-- Dogma Scripts (v0.0.4) -->', '<!-- End Dogma Scripts -->');
+    const dogmaBg = getSection(masterHTML, '<!-- Dogma Background (v0.0.4) -->', '<!-- End Dogma Background -->');
 
     if (!headerCode) console.warn("Aviso: Falha ao extrair Header Matriz.");
     if (!footerCode) console.warn("Aviso: Falha ao extrair Footer Matriz.");
+    if (!dogmaScripts) console.warn("Aviso: Falha ao extrair Dogma Scripts.");
+    if (!dogmaBg) console.warn("Aviso: Falha ao extrair Dogma Background.");
 
     let successCount = 0;
 
@@ -78,6 +82,44 @@ function runSync() {
                 content = content.replace(currentFooter, footerCode);
                 modified = true;
             }
+        }
+
+        // Sincronizar Dogma Scripts (Head)
+        if (dogmaScripts) {
+            const currentScripts = getSection(content, '<!-- Dogma Scripts', '<!-- End Dogma Scripts -->');
+            if (currentScripts && currentScripts !== dogmaScripts) {
+                content = content.replace(currentScripts, dogmaScripts);
+                modified = true;
+            } else if (!currentScripts) {
+                // Injetar antes do fechamento do head
+                content = content.replace('</head>', `    ${dogmaScripts}\n</head>`);
+                modified = true;
+            }
+        }
+
+        // Sincronizar Dogma Background (Body Start)
+        if (dogmaBg) {
+            const currentBg = getSection(content, '<!-- Dogma Background', '<!-- End Dogma Background -->');
+            if (currentBg && currentBg !== dogmaBg) {
+                content = content.replace(currentBg, dogmaBg);
+                modified = true;
+            } else if (!currentBg) {
+                // Injetar logo após a abertura do body
+                content = content.replace(/<body[\s\S]*?>/, (match) => `${match}\n\n    ${dogmaBg}`);
+                modified = true;
+            }
+        }
+
+        // Garantir classe Dogma no body em Dark Mode
+        if (!content.includes('dogma-bg-animated')) {
+            content = content.replace('dark:bg-zedecks-dark', 'dark:dogma-bg-animated');
+            modified = true;
+        }
+
+        // Atualizar versão do app_motion
+        if (content.includes('app_motion.js?v=4.4.1')) {
+            content = content.replace('app_motion.js?v=4.4.1', 'app_motion.js?v=4.5.0');
+            modified = true;
         }
 
         if (modified) {

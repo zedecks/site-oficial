@@ -4,9 +4,24 @@ Este ficheiro regista a evolução diária do ecossistema digital da Zedecks IT.
 
 ---
 > [!NOTE]
-> **Próxima Versão prevista:** v0.0.4 (Amanhã)
+> **Próxima Versão prevista:** v0.1.1 (Amanhã)
 
 ---
+
+## 🌟 [v0.1.0] - 2026-04-12 (Bandeira: Feature)
+
+### ✨ Adicionado
+- **Hero Triad Dinâmico:** Implementação do Dashboard Narrativo Interativo v3.0.0.
+- **Sincronização de Conteúdo:** Troca automática e manual entre os pilares de Tecnologia, Contabilidade e Marketing.
+- **Cinematic Transitions:** Integração de GSAP para animações de entrada de texto (re-reveal) em cada mudança de pilar.
+- **Feedback Visual Ativo:** Highlight dinâmico (`.core-active`) para indicar o pilar selecionado na tríade.
+
+### 🔄 Alterado
+- **Copywriting Premium:** Refinamento do pilar de Tecnologia para "Ecossistema Inteligente", focando em infraestrutura e escalabilidade.
+- **UX do Carrossel:** Carrossel automático agora entra em pausa inteligente quando o utilizador interage manualmente.
+
+### 🔧 Corrigido
+- **Loop Infinito:** Resolvido o bug de wrap-around que impedia o carrossel de voltar ao início após o pilar de Marketing.
 
 ## 🚀 [v0.0.3] - 2026-04-12 (Bandeira: Patch)
 

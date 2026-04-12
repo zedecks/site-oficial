@@ -5,7 +5,7 @@
   
   **Arquitetura de Alta Performance | Soluções Tecnológicas | Branding Cinematográfico**
   
-  [![Versão](https://img.shields.io/badge/Versão-v0.0.3_Patch-111111?style=for-the-badge&logo=appveyor)](#)
+  [![Versão](https://img.shields.io/badge/Versão-v0.1.0_Feature-FFD700?style=for-the-badge&logo=appveyor)](#)
   [![Status](https://img.shields.io/badge/Status-Estável-00FF00?style=for-the-badge)](#)
   [![Localização](https://img.shields.io/badge/Nampula-Moçambique-e91111?style=for-the-badge)](#)
 </div>
@@ -17,13 +17,13 @@
 A **Zedecks IT** não é apenas uma agência; somos o centro nevrálgico onde a **Tecnologia**, a **Produção Visual** e a **Gestão Estratégica** se fundem para criar impacto real. Com sede em Maputo, Moçambique, resolvemos a fragmentação de fornecedores através de um ecossistema unificado.
 
 ### Pilares de Atuação
-1.  **TI & Desenvolvimento:** Criação de plataformas como este ecossistema e o **Zstocky**, focados em escalabilidade e velocidade.
+1.  **TI & Desenvolvimento:** Criação de plataformas como o **Zstocky** e o novo **Dashboard Narrativo Interativo (v0.1.0)**, focados em interatividade pro-max.
 2.  **Branding & Cinematic:** Produção de conteúdo visual de alto calibre e marketing de performance.
 3.  **Consultoria & Contabilidade:** Apoio fiscal e financeiro para garantir a solidez do seu crescimento.
 
 ---
 
-## 🚀 O Projeto: Ecossistema Digital (v0.0.1)
+## 🚀 O Projeto: Ecossistema Digital (v0.1.0)
 
 Este repositório contém a infraestrutura web nativa da Zedecks IT. Construído sem a dependência de frameworks pesados, utilizamos o que há de mais moderno em engenharia frontend para garantir que cada pixel seja carregado em milissegundos.
 
