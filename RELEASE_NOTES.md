@@ -4,6 +4,31 @@ Este ficheiro regista a evolução diária do ecossistema digital da Zedecks IT.
 
 ---
 
+## 🌟 [v0.1.2] - 2026-04-12 (Harmonização do Ecossistema "Dogma Zedecks")
+
+### ✨ Adicionado
+- **Dogmatização Completa:** Harmonização de `portfolio.html`, `solucoes.html`, `sobre-nos.html`, `hosting.html` e `index.html` com o design de elite do "Dogma Zedecks".
+- **Geolocalização Stealth:** Implementação de link discreto para o Google Maps no endereço físico em todas os rodapés (v0.1.2), melhorando a acessibilidade sem comprometer o design.
+- **Hub de Soluções Inteligentes:** Nova página de Soluções com switcher dinâmico entre perfis Corporativo e Individual.
+
+### 🔧 Corrigido
+- **Segurança Anti-Hack (Tabnabbing):** Aplicação massiva do atributo `rel="noopener noreferrer"` em todos os links `target="_blank"`, trancando a vulnerabilidade em toda a plataforma.
+- **Animações Premium:** Refatoração da lógica do Switcher de Soluções (Corporativo/Individual) no `solucoes.html`, substituindo a transição abrupta por um polido *cross-fade* de 200ms.
+- **SEO & Meta-Attributes:** Resolução de erro na tag `<meta name="description">` em `solucoes.html` que provocava a renderização de texto bruto no topo do ecrã.
+- **Integridade Estrutural:** Resolução de erro grave em `sobre-nos.html` que causava duplicação de cabeçalhos e fundos de página.
+- **Integridade de Código:** Adição de fecho correcto das tags estruturais (`</section>` e `</main>`) no ficheiro `solucoes.html`, resolvendo falha que podia partir o layout.
+- **Responsividade do Rodapé:** Ajuste fino do alinhamento da Coluna 4 ("Social Ecosystem") e alinhamento responsivo em todas as páginas após a remoção de botões redundantes.
+- **Sincronização de Shell:** Unificação total de Header e Footer em 100% das páginas activas para eliminar inconsistências de navegação.
+
+### 🔄 Alterado
+- **Rebranding Terminológico:** Substituição definitiva de B2B/B2C por Corporativo/Individual em todo o ecossistema.
+- **Tríade de Conversão:** Padronização global dos botões de ação ("Iniciar Projeto" e "Fale Connosco").
+- **Footer Padrão:** O rodapé de `solucoes.html` passou a ser o "Dogma" para todo o site, com fundo `bg-gray-50`/`dark:bg-zedecks-dark` e estrutura premium.
+
+### 🗑️ Removido
+- **Ficheiro Obsoleto:** Exclusão de `vitrine.html`.
+- **CTAs Redundantes:** Remoção de botões de rodapé que criavam ruído visual.
+
 ## 🌟 [v0.1.1] - 2026-04-12 (Evolução Institucional e Conversão)
 
 ### ✨ Adicionado
