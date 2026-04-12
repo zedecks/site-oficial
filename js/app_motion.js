@@ -378,24 +378,24 @@ const heroData = {
         badge: "Parceiro Tecnológico Estratégico →",
         title: '<span class="inline-block hero-line">Ecossistema</span> <br class="hidden md:block" /> <span class="bg-gradient-to-r from-tech-blue to-emerald-400 bg-clip-text text-transparent hero-line">Inteligente</span>',
         desc: "Construímos a fundação tecnológica que sustenta o seu crescimento, desde automação avançada até Cloud Computing de elite.",
-        primaryCTA: { text: "Falar no WhatsApp", url: "https://wa.me/258877703308" },
-        secondaryCTA: { text: "Iniciar Diagnóstico", onclick: "switchContactTab('briefing')" }
+        primaryCTA: { text: "Iniciar Projeto", url: "#contato", onclick: "switchContactTab('briefing')" },
+        secondaryCTA: { text: "Contacto Rápido", url: "#contato", onclick: "switchContactTab('contato')" }
     },
     acc: {
         index: 1,
         badge: "Gestão Financeira & Fiscal →",
         title: '<span class="inline-block hero-line">Contabilidade</span> <br class="hidden md:block" /> <span class="bg-gradient-to-r from-tech-blue to-blue-600 bg-clip-text text-transparent hero-line">Inteligente</span>',
         desc: "Consultoria fiscal, auditoria e outsourcing contabilístico com suporte tecnológico para máxima precisão e conformidade legal.",
-        primaryCTA: { text: "Solicitar Proposta", url: "https://wa.me/258877703308?text=Olá, gostaria de saber mais sobre os serviços de Contabilidade." },
-        secondaryCTA: { text: "Ver Serviços", onclick: "window.location.href='#servicos'" }
+        primaryCTA: { text: "Solicitar Proposta", url: "#contato", onclick: "switchContactTab('briefing')" },
+        secondaryCTA: { text: "Dúvidas Fiscais", url: "#contato", onclick: "switchContactTab('contato')" }
     },
     mkt: {
         index: 2,
         badge: "Crescimento & Performance →",
         title: '<span class="inline-block hero-line">Marketing</span> <br class="hidden md:block" /> <span class="bg-gradient-to-r from-emerald-400 to-tech-blue bg-clip-text text-transparent hero-line">Estratégico</span>',
         desc: "Posicionamento digital, tráfego pago e gestão de marca para conectar o seu negócio com os clientes certos e impulsionar vendas.",
-        primaryCTA: { text: "Impulsionar Agora", url: "https://wa.me/258877703308?text=Olá, gostaria de saber mais sobre estratégias de Marketing." },
-        secondaryCTA: { text: "Portfólio", onclick: "window.location.href='#portfolio'" }
+        primaryCTA: { text: "Impulsionar Agora", url: "#contato", onclick: "switchContactTab('briefing')" },
+        secondaryCTA: { text: "Consultoria Grátis", url: "#contato", onclick: "switchContactTab('contato')" }
     }
 };
 
@@ -673,6 +673,16 @@ document.addEventListener('DOMContentLoaded', () => {
     const btnBriefing = document.getElementById('tab-btn-briefing');
     if (btnContato) btnContato.addEventListener('click', () => switchContactTab('contato'));
     if (btnBriefing) btnBriefing.addEventListener('click', () => switchContactTab('briefing'));
+
+    // Suporte para redirecionamento externo (v4.2.0)
+    // Exemplo: index.html?contact=briefing#contato
+    const urlParams = new URLSearchParams(window.location.search);
+    const contactParam = urlParams.get('contact');
+    if (contactParam) {
+        setTimeout(() => {
+            switchContactTab(contactParam);
+        }, 500); // Delay para garantir renderização do DOM
+    }
 });
 
 // --- Motor Core de Roteamento de Formulários (Email: FormSubmit + Notificação Webhook WPP Silenciosa) ---
