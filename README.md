@@ -1,13 +1,13 @@
 <div align="center">
-  <img src="assets/images/brand/logotipo.png" alt="Zedecks IT Logo" width="300"/>
+  <img src="assets/images/logotipo.png" alt="Zedecks IT Logo" width="300"/>
 
   # Zedecks IT - Ecossistema Digital
   
   **Arquitetura de Alta Performance | Soluções Tecnológicas | Branding Cinematográfico**
   
-  [![Versão](https://img.shields.io/badge/Versão-v0.0.1_Patch-111111?style=for-the-badge&logo=appveyor)](#)
+  [![Versão](https://img.shields.io/badge/Versão-v0.0.3_Patch-111111?style=for-the-badge&logo=appveyor)](#)
   [![Status](https://img.shields.io/badge/Status-Estável-00FF00?style=for-the-badge)](#)
-  [![Localização](https://img.shields.io/badge/Maputo-Moçambique-e91111?style=for-the-badge)](#)
+  [![Localização](https://img.shields.io/badge/Nampula-Moçambique-e91111?style=for-the-badge)](#)
 </div>
 
 ---
