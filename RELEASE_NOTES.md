@@ -13,7 +13,8 @@ Este ficheiro regista a evolução diária do ecossistema digital da Zedecks IT.
 
 ### 🔄 Alterado
 - **Narrativa Institucional:** Refinámos o "Quem Somos" para uma mensagem de parceria global, focando na excelência técnica sem fronteiras, de forma mais orgânica e sem siglas técnicas.
-- **Botão Empresa:** O CTA da secção Sobre foi atualizado para "Empresa" (apontando para sobre-nos.html), elevando o tom profissional da página.
+- **Simetria de Layout:** Ajustámos o equilíbrio visual entre imagem e texto na secção institucional, garantindo proporções harmoniosas (rácio 4:5).
+- **CTA Institucional:** Botão atualizado para "Conhecer nossa Empresa", tornando o convite mais personalizado e profissional.
 - **Texto do Hero:** Implementada a nova frase estratégica focada em sincronia.
 - **Funil de Conversão:** CTAs principais agora levam exclusivamente aos formulários oficiais (Briefing/Contacto).
 - **Branding de Tecnologia:** Mudámos o nome do pilar para "Ecossistema Inteligente", focando mais na robustez da infraestrutura.
