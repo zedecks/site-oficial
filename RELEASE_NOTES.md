@@ -14,7 +14,7 @@ Este ficheiro regista a evolução diária do ecossistema digital da Zedecks IT.
 - **Estética Purista Glassmorphism:** Transição massiva dos fundos opacos (`bg-white/40-60`) para uma extrema transparência (`bg-white/10-20` com `backdrop-blur-xl`) na página Sobre Nós. Permitindo a visibilidade total do canvas de partículas ao fundo.
 - **Remoção de Elementos Sólidos:** Extinção de separadores rígidos e suavização das bordas (`border-gray-200/50`) para integrar o design organicamente, honrando a nova maturidade B2B.
 - **Posicionamento Global no Hero:** Refinamento da copy principal para "empresas de Moçambique para o Mundo" e reajuste arquitetónico de paddings superiores no cabeçalho (*hero section*).
-- **Redesign Imersivo do CTA:** Desconstrução total da secção de Call-to-Action final, quebrando as paredes limitantes do estilo "Card" fechado para uma área monumental ampla, delineada unicamente por focos fluidos de luz (*glows*).
+- **Redesign Imersivo do CTA:** Desconstrução total da secção de Call-to-Action final, quebrando as paredes limitantes do estilo "Card" para uma área monumental ampla, delineada unicamente por focos fluidos de luz (*glows*). O espaçamento inferior (`pb-48`) foi aumentado para criar um isolamento elegante antes do Footer. Adicionalmente, implementados ícones minimalistas de alta tecnologia (Diagnóstico e Chat Slim) nos botões, abandonando logótipos massivos.
 
 ### 🔧 Corrigido
 - *(Nenhuma correção reportada neste update. Foco voltado à optimização de layout e UI avançado.)*
