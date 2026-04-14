@@ -50,4 +50,93 @@
     from { transform: translateX(0); }
     to { transform: translateX(-100%); }
   }
+
+  /* --- DOGMA v0.0.4: SISTEMA DE BACKGROUND GLOBAL --- */
+  
+  /* Gradiente Animado (Fundo Base) */
+  .dogma-bg-animated {
+    background: linear-gradient(-45deg, #0a0f1c, #0f172a, #020617, #111827);
+    background-size: 400% 400%;
+    animation: dogmaGradient 15s ease infinite;
+  }
+
+  @keyframes dogmaGradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* Glow Tecnológico (Brilho Radial) */
+  .glow-bg {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100vw;
+    height: 100vh;
+    background: radial-gradient(circle at center, rgba(0, 194, 255, 0.15) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: -1;
+    filter: blur(80px);
+    animation: pulseGlow 8s ease-in-out infinite;
+  }
+
+  @keyframes pulseGlow {
+    0%, 100% { opacity: 0.5; transform: translate(-50%, -50%) scale(1); }
+    50% { opacity: 0.8; transform: translate(-50%, -50%) scale(1.1); }
+  }
+
+  /* Camada de Partículas */
+  #particles-js {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: auto; /* Permitir interação com o mouse */
+  }
 }
+
+  /* --- OTIMIZAÇÃO ABOVE-THE-FOLD (v4.3.0) --- */
+  @media (max-height: 850px) and (min-width: 1024px) {
+    #hero {
+      padding-top: 10rem !important; /* Respeita o Header flutuante */
+      padding-bottom: 2rem !important;
+    }
+    #hero h1 {
+      font-size: 4.5rem !important; /* xl:text-7.5xl aprox */
+      margin-bottom: 1rem !important;
+      line-height: 1.1 !important;
+    }
+    #hero p {
+      font-size: 1.125rem !important;
+      margin-bottom: 1.5rem !important;
+    }
+    .hero-triade-reveal {
+      margin-bottom: 1.5rem !important;
+    }
+  }
+
+  /* --- ESTADOS INTERATIVOS (v4.4.0) --- */
+  .core-active {
+    @apply bg-tech-blue/20 border-tech-blue/30 scale-105 shadow-lg shadow-tech-blue/10 !important;
+  }
+
+  .core-active svg {
+    @apply scale-110 text-tech-blue !important;
+  }
+
+  .core-active span {
+    @apply text-tech-blue font-black !important;
+  }
+
+  /* Transições de Conteúdo Hero */
+  .hero-content-fade {
+    transition: opacity 0.4s ease, transform 0.4s ease;
+  }
+
+  .hero-content-hidden {
+    opacity: 0;
+    transform: translateY(10px);
+  }

@@ -46,3 +46,11 @@ out/
 .stylelintcache
 .parcel-cache
 .vercel
+
+# Root level images (Avoid tracking local assets/QR codes in root)
+/*.png
+/*.jpg
+/*.jpeg
+/*.webp
+/*.gif
+/*.svg

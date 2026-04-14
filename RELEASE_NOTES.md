@@ -3,43 +3,89 @@
 Este ficheiro regista a evolução diária do ecossistema digital da Zedecks IT.
 
 ---
-> [!NOTE]
-> **Próxima Versão prevista:** v0.0.4 (Amanhã)
 
----
+## 🌟 [v0.1.3] - 2026-04-14 (Ecossistema Social Completo & Estabilidade GSAP)
 
-## 🚀 [v0.0.3] - 2026-04-12 (Bandeira: Patch)
+### ✨ Adicionado
+- **YouTube, TikTok & X (Twitter):** Integração dos perfis `@zedecksit` no ecossistema social do rodapé de todas as 5 páginas, expandindo de 3 para 6 redes: Facebook, Instagram, LinkedIn, YouTube, TikTok e X.
+
+### 🔄 Alterado
+- **Arquitetura de Navegação:** Reorganização estrutural do Menu Principal (Header) em todo o ecossistema (Desktop e Mobile) implementando a nova espinha dorsal de links diretos para a Home:
+  - `Sobre Nós` → Redirecionado para a secção "Quem Somos" na Home (`#sobre`).
+  - `Serviços` → Dropdown corporativo ("TI & Dev", "Contabilidade", "Marketing" e "Hosting").
+  - `Soluções` → Mantém-se na página dedicada (`solucoes.html`).
+  - `Portfólio` → Redirecionado para a secção "O Nosso Trabalho" na Home (`#portfolio`).
+- **Limpeza de Ecossistema:** Remoção do link externo Zstocky do header mobile e desktop, garantindo isolamento e retenção da navegação primária à marca principal Zedecks IT.
 
 ### 🔧 Corrigido
-- **Repositório Git:** Reinicialização completa do histórico local e remoto para garantir um início limpo (v0.0.1 original).
-- **Branch Principal:** Migração e padronização da branch principal para `main`.
-- **Caminhos de Assets:** Corrigido o link do logotipo no `README.md` que apontava para uma pasta inexistente.
-
-### 🔄 Alterado
-- **Estrutura de Notas:** Implementação da nova padronização de categorias (Removido, Alterado, Corrigido).
-- **Ordenação:** Inversão da ordem do log para priorizar a visualização das atualizações mais recentes no topo.
+- **GSAP Defensivo:** Resolução de erros `GSAP target #sobre .aspect-square not found` que poluíam a consola em páginas onde certos elementos não existiam. Implementado helper `sobreAnimate()` que verifica a existência do DOM antes de animar, seguindo o padrão defensivo `safeTl` já existente no motor de animações.
+- **Cache Buster:** Atualização do versionamento do `app_motion.js` de `v4.5.0` → `v4.6.0` em todas as páginas para forçar o carregamento do JS corrigido. Adicionado cache buster em `sobre-nos.html` que estava sem versionamento.
 
 ---
 
-## 🚀 [v0.0.2] - 2026-04-11 (Bandeira: Patch)
+## 🌟 [v0.1.2] - 2026-04-12 (Harmonização do Ecossistema "Dogma Zedecks")
 
-### 🛡️ Corrigido
-- **Integridade de Código:** Restaurado o ficheiro `js/app_motion.js` após falha de edição.
-- **Caminhos de Script:** Sincronização de todos os utilitários (`sync_layout.js`, `inject_gsap.js`) para operarem de forma relativa à pasta `/scripts`.
+### ✨ Adicionado
+- **Dogmatização Completa:** Harmonização de `portfolio.html`, `solucoes.html`, `sobre-nos.html`, `hosting.html` e `index.html` com o design de elite do "Dogma Zedecks".
+- **Geolocalização Stealth:** Implementação de link discreto para o Google Maps no endereço físico em todas os rodapés (v0.1.2), melhorando a acessibilidade sem comprometer o design.
+- **Hub de Soluções Inteligentes:** Nova página de Soluções com switcher dinâmico entre perfis Corporativo e Individual.
+
+### 🔧 Corrigido
+- **Segurança Anti-Hack (Tabnabbing):** Aplicação massiva do atributo `rel="noopener noreferrer"` em todos os links `target="_blank"`, trancando a vulnerabilidade em toda a plataforma.
+- **Animações Premium:** Refatoração da lógica do Switcher de Soluções (Corporativo/Individual) no `solucoes.html`, substituindo a transição abrupta por um polido *cross-fade* de 200ms.
+- **SEO & Meta-Attributes:** Resolução de erro na tag `<meta name="description">` em `solucoes.html` que provocava a renderização de texto bruto no topo do ecrã.
+- **Integridade Estrutural:** Resolução de erro grave em `sobre-nos.html` que causava duplicação de cabeçalhos e fundos de página.
+- **Integridade de Código:** Adição de fecho correcto das tags estruturais (`</section>` e `</main>`) no ficheiro `solucoes.html`, resolvendo falha que podia partir o layout.
+- **Responsividade do Rodapé:** Ajuste fino do alinhamento da Coluna 4 ("Social Ecosystem") e alinhamento responsivo em todas as páginas após a remoção de botões redundantes.
+- **Sincronização de Shell:** Unificação total de Header e Footer em 100% das páginas activas para eliminar inconsistências de navegação.
 
 ### 🔄 Alterado
-- **Persistência:** Reforço da estrutura de pastas `/scripts` e `/php` para garantir a limpeza definitiva da raiz.
+- **Rebranding Terminológico:** Substituição definitiva de B2B/B2C por Corporativo/Individual em todo o ecossistema.
+- **Tríade de Conversão:** Padronização global dos botões de ação ("Iniciar Projeto" e "Fale Connosco").
+- **Footer Padrão:** O rodapé de `solucoes.html` passou a ser o "Dogma" para todo o site, com fundo `bg-gray-50`/`dark:bg-zedecks-dark` e estrutura premium.
+
+### 🗑️ Removido
+- **Ficheiro Obsoleto:** Exclusão de `vitrine.html`.
+- **CTAs Redundantes:** Remoção de botões de rodapé que criavam ruído visual.
+
+## 🌟 [v0.1.1] - 2026-04-12 (Evolução Institucional e Conversão)
+
+### ✨ Adicionado
+- **Suporte no Rodapé:** Colocámos o link do WhatsApp profissional no rodapé como canal de ajuda discreto.
+- **Tríade Dinâmica:** Sistema de pilares que trocam sozinhos com animações suaves de texto (GSAP).
+- **Entradas Cinematográficas:** Os textos da Hero agora aparecem com um efeito visual de alto nível.
+
+### 🔄 Alterado
+- **Narrativa Institucional:** Refinámos o "Quem Somos" para uma mensagem de parceria global, focando na excelência técnica sem fronteiras, de forma mais orgânica e sem siglas técnicas.
+- **Simetria de Layout:** Ajustámos o equilíbrio visual entre imagem e texto na secção institucional, garantindo proporções harmoniosas (rácio 4:5).
+- **CTA Institucional:** Botão atualizado para "Conhecer nossa Empresa", tornando o convite mais personalizado e profissional.
+- **Texto do Hero:** Implementada a nova frase estratégica focada em sincronia.
+- **Funil de Conversão:** CTAs principais agora levam exclusivamente aos formulários oficiais (Briefing/Contacto).
+- **Branding de Tecnologia:** Mudámos o nome do pilar para "Ecossistema Inteligente", focando mais na robustez da infraestrutura.
+
+### 🔧 Corrigido
+- **Loop do Carrossel:** Resolvemos o erro que impedia a volta ao primeiro pilar depois de chegar ao Marketing.
 
 ---
 
-## 🚀 [v0.0.1] - 2026-04-11 (Bandeira: Patch)
-
-### 🧹 Removido
-- **Arquivos Órfãos:** Eliminados `js/animations.js`, `js/dashboard.js` e duplicados de `sync_layout.js`.
-- **Lixo da Raiz:** Movidos ficheiros de backend e build para pastas dedicadas, limpando o diretório principal.
+## 🚀 [v0.0.3] - 2026-04-12 (Limpeza do Projecto)
 
 ### 🔄 Alterado
-- **Arquitetura:** Reestruturação do projeto com as pastas `/scripts` e `/php`.
-- **Documentação:** Lançamento do novo `README.md` institucional e início deste registo de versões.
+- **Estrutura Git:** Reiniciámos o repositório para manter o histórico organizado e limpo desde o início.
+
+### 🔧 Corrigido
+- **Imagens do README:** Corrigidos links de logotipos que não estavam a carregar.
 
 ---
+
+## 🚀 [v0.0.2] - 2026-04-11 (Organização de Ficheiros)
+
+### 🔄 Alterado
+- **Hierarquia de Pastas:** Movimentação de scripts e lógicas para as pastas `/js` e `/scripts` para limpar a raiz.
+
+---
+
+## 🚀 [v0.0.1] - 2026-04-11 (Primeiro Lançamento)
+
+### ✨ Adicionado
+- Estrutura inicial do projecto, README institucional e base do ecossistema digital.
