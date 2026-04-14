@@ -122,7 +122,9 @@ gsap.to(".hero-glow", {
 // --- Abstract Scroll Elegance (v4.1.1) ---
 
 // 1. Sobre Nós (Fade-Up Institucional de luxo + Timeline Completa)
+// Defensivo: verifica cada sub-elemento antes de animar para evitar "GSAP target not found"
 if (document.getElementById("sobre")) {
+    const sobreSection = document.getElementById("sobre");
     const sobreTl = gsap.timeline({
         scrollTrigger: {
             trigger: "#sobre",
@@ -131,46 +133,32 @@ if (document.getElementById("sobre")) {
         }
     });
 
+    // Helper defensivo: só anima se o elemento existir dentro de #sobre
+    const sobreAnimate = (selector, vars, position) => {
+        const els = sobreSection.querySelectorAll(selector);
+        if (els.length > 0) sobreTl.from(els, vars, position);
+    };
+
     // 1. Imagem Principal (Equipa) - Revelação mais profunda e lenta
-    sobreTl.from("#sobre .aspect-square", {
-        scale: 0.95,
-        y: 60,
-        opacity: 0,
-        duration: 1.8,
-        ease: "power4.out"
-    })
-        // 2. Títulos ("Quem Somos" e "Mais que uma agência...")
-        .from("#sobre h2, #sobre h3", {
-            y: 40,
-            opacity: 0,
-            duration: 1.4,
-            stagger: 0.25,
-            ease: "power4.out"
-        }, "-=1.2")
-        // 3. Parágrafos Descritivos
-        .from("#sobre p", {
-            y: 25,
-            opacity: 0,
-            duration: 1.2,
-            stagger: 0.2,
-            ease: "power3.out"
-        }, "-=1.0")
-        // 4. Bloco de Contadores (Projetos, Suporte, Moçambicano)
-        .from("#sobre .grid-cols-3 > div", {
-            y: 30,
-            opacity: 0,
-            duration: 1.2,
-            stagger: 0.15,
-            ease: "power4.out"
-        }, "-=0.8")
-        // 5. Botão "Conhecer a Nossa Equipa"
-        .from("#sobre .btn-primary", {
-            y: 20,
-            opacity: 0,
-            duration: 1,
-            ease: "power3.out",
-            clearProps: "all"
-        }, "-=0.6");
+    sobreAnimate(".aspect-square", {
+        scale: 0.95, y: 60, opacity: 0, duration: 1.8, ease: "power4.out"
+    });
+    // 2. Títulos ("Quem Somos" e "Mais que uma agência...")
+    sobreAnimate("h2, h3", {
+        y: 40, opacity: 0, duration: 1.4, stagger: 0.25, ease: "power4.out"
+    }, "-=1.2");
+    // 3. Parágrafos Descritivos
+    sobreAnimate("p", {
+        y: 25, opacity: 0, duration: 1.2, stagger: 0.2, ease: "power3.out"
+    }, "-=1.0");
+    // 4. Bloco de Contadores (Projetos, Suporte, Moçambicano)
+    sobreAnimate(".grid-cols-3 > div", {
+        y: 30, opacity: 0, duration: 1.2, stagger: 0.15, ease: "power4.out"
+    }, "-=0.8");
+    // 5. Botão "Conhecer a Nossa Equipa"
+    sobreAnimate(".btn-primary", {
+        y: 20, opacity: 0, duration: 1, ease: "power3.out", clearProps: "all"
+    }, "-=0.6");
 }
 
 // 1.5. Contadores Numéricos (Contabilidade Corporate)

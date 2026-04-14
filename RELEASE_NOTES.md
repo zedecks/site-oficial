@@ -4,6 +4,17 @@ Este ficheiro regista a evolução diária do ecossistema digital da Zedecks IT.
 
 ---
 
+## 🌟 [v0.1.3] - 2026-04-14 (Ecossistema Social Completo & Estabilidade GSAP)
+
+### ✨ Adicionado
+- **YouTube, TikTok & X (Twitter):** Integração dos perfis `@zedecksit` no ecossistema social do rodapé de todas as 5 páginas, expandindo de 3 para 6 redes: Facebook, Instagram, LinkedIn, YouTube, TikTok e X.
+
+### 🔧 Corrigido
+- **GSAP Defensivo:** Resolução de erros `GSAP target #sobre .aspect-square not found` que poluíam a consola em páginas onde certos elementos não existiam. Implementado helper `sobreAnimate()` que verifica a existência do DOM antes de animar, seguindo o padrão defensivo `safeTl` já existente no motor de animações.
+- **Cache Buster:** Atualização do versionamento do `app_motion.js` de `v4.5.0` → `v4.6.0` em todas as páginas para forçar o carregamento do JS corrigido. Adicionado cache buster em `sobre-nos.html` que estava sem versionamento.
+
+---
+
 ## 🌟 [v0.1.2] - 2026-04-12 (Harmonização do Ecossistema "Dogma Zedecks")
 
 ### ✨ Adicionado
