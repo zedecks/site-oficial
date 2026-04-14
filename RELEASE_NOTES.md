@@ -4,6 +4,23 @@ Este ficheiro regista a evolução diária do ecossistema digital da Zedecks IT.
 
 ---
 
+## 🌟 [v0.1.4] - 2026-04-14 (Identidade Premium Institucional)
+
+### ✨ Adicionado
+- **Cronologia High-Tech:** Remodelação total da secção "Linha do Tempo" em `sobre-nos.html`. O layout antiquado deu lugar a uma linha iluminada com pulsações dinâmicas e a integração do mote "Nosso ecossistema, o seu crescimento infinito."
+- **Iconografia Vectorial (SVG):** Integração de novos ícones SVG estilizados e responsivos a *hover* nos cartões de Missão, Visão e Valores e na exibição da Liderança (Programador e Designer), removendo o rasto amador de emojis.
+
+### 🔄 Alterado
+- **Estética Purista Glassmorphism:** Transição massiva dos fundos opacos (`bg-white/40-60`) para uma extrema transparência (`bg-white/10-20` com `backdrop-blur-xl`) na página Sobre Nós. Permitindo a visibilidade total do canvas de partículas ao fundo.
+- **Remoção de Elementos Sólidos:** Extinção de separadores rígidos e suavização das bordas (`border-gray-200/50`) para integrar o design organicamente, honrando a nova maturidade B2B.
+- **Posicionamento Global no Hero:** Refinamento da copy principal para "empresas de Moçambique para o Mundo" e reajuste arquitetónico de paddings superiores no cabeçalho (*hero section*).
+- **Redesign Imersivo do CTA:** Desconstrução total da secção de Call-to-Action final, quebrando as paredes limitantes do estilo "Card" fechado para uma área monumental ampla, delineada unicamente por focos fluidos de luz (*glows*).
+
+### 🔧 Corrigido
+- *(Nenhuma correção reportada neste update. Foco voltado à optimização de layout e UI avançado.)*
+
+---
+
 ## 🌟 [v0.1.3] - 2026-04-14 (Ecossistema Social Completo & Estabilidade GSAP)
 
 ### ✨ Adicionado
