@@ -9,6 +9,14 @@ Este ficheiro regista a evolução diária do ecossistema digital da Zedecks IT.
 ### ✨ Adicionado
 - **YouTube, TikTok & X (Twitter):** Integração dos perfis `@zedecksit` no ecossistema social do rodapé de todas as 5 páginas, expandindo de 3 para 6 redes: Facebook, Instagram, LinkedIn, YouTube, TikTok e X.
 
+### 🔄 Alterado
+- **Arquitetura de Navegação:** Reorganização estrutural do Menu Principal (Header) em todo o ecossistema (Desktop e Mobile) implementando a nova espinha dorsal de links diretos para a Home:
+  - `Sobre Nós` → Redirecionado para a secção "Quem Somos" na Home (`#sobre`).
+  - `Serviços` → Dropdown corporativo ("TI & Dev", "Contabilidade", "Marketing" e "Hosting").
+  - `Soluções` → Mantém-se na página dedicada (`solucoes.html`).
+  - `Portfólio` → Redirecionado para a secção "O Nosso Trabalho" na Home (`#portfolio`).
+- **Limpeza de Ecossistema:** Remoção do link externo Zstocky do header mobile e desktop, garantindo isolamento e retenção da navegação primária à marca principal Zedecks IT.
+
 ### 🔧 Corrigido
 - **GSAP Defensivo:** Resolução de erros `GSAP target #sobre .aspect-square not found` que poluíam a consola em páginas onde certos elementos não existiam. Implementado helper `sobreAnimate()` que verifica a existência do DOM antes de animar, seguindo o padrão defensivo `safeTl` já existente no motor de animações.
 - **Cache Buster:** Atualização do versionamento do `app_motion.js` de `v4.5.0` → `v4.6.0` em todas as páginas para forçar o carregamento do JS corrigido. Adicionado cache buster em `sobre-nos.html` que estava sem versionamento.
