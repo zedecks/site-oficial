@@ -11,6 +11,7 @@ Este ficheiro regista a evolução diária do ecossistema digital da Zedecks IT.
 - **Iconografia Vectorial (SVG):** Integração de novos ícones SVG estilizados e responsivos a *hover* nos cartões de Missão, Visão e Valores e na exibição da Liderança (Programador e Designer), removendo o rasto amador de emojis.
 
 ### 🔄 Alterado
+- **Arquitetura Lexical de Métricas:** Refatoração dos cartões de Prova Social com alinhamento puramente horizontal (`flex-row`), posicionando os numerais hipermasivos à esquerda e legendas dinâmicas em colunas discretas à direita. Aplicado escudo anti-quebra de linha (`whitespace-nowrap`) e tipografia maciça restaurada (`font-black`) para extrema autoridade B2B.
 - **Estética Purista Glassmorphism:** Transição massiva dos fundos opacos (`bg-white/40-60`) para uma extrema transparência (`bg-white/10-20` com `backdrop-blur-xl`) na página Sobre Nós. Permitindo a visibilidade total do canvas de partículas ao fundo.
 - **Remoção de Elementos Sólidos:** Extinção de separadores rígidos e suavização das bordas (`border-gray-200/50`) para integrar o design organicamente, honrando a nova maturidade B2B.
 - **Posicionamento Global no Hero:** Refinamento da copy principal para "empresas de Moçambique para o Mundo" e reajuste arquitetónico de paddings superiores no cabeçalho (*hero section*).
