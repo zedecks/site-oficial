@@ -44,7 +44,7 @@ Adotamos um sistema de versionamento proprietário para garantir clareza e trans
 | Bandeira | Tipo | Lógica de Versão | Descrição |
 | :--- | :--- | :--- | :--- |
 | 🟢 **Estável** | Full Release | `vX.0.0` | Versões estáveis e consolidadas para produção. |
-| 🟡 **Patch** | Atualização Diária | `v0.0.X` | Evolução diária do projeto. Subversões incrementais. |
+| 🟡 **Patch** | Atualização Diária | `v0.X.Y` | Evolução diária (Y) dentro de um Nível de Feature (X). |
 
 > [!TIP]
 > **Progressão Sequencial:** A cada 10 patches (ex: `v0.0.10`), a versão sobe para o próximo nível (ex: `v0.1.0`) e o contador de patch retorna a zero.
