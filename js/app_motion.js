@@ -1,4 +1,4 @@
-console.log("Zedecks IT - Sistemas Centrais Carregados");
+
 
 // --- Lógica de Navegação (v1.0.3) ---
 
@@ -794,17 +794,15 @@ window.sendZedecksForm = async function (formType, formElement) {
             headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
             body: JSON.stringify(dataObj)
         });
-
         const result = await response.json();
-        console.log("Servidor PHP Zedecks:", result);
 
         if (!result.success || !response.ok) {
             alert("Aviso de Sistema [Zedecks Firewall]:\n" + (result.message || "A sua mensagem foi rejeitada pelo servidor."));
         } else {
-            console.log(`Email processado internamente com sucesso via PHP. [ROTA: ${formType}]`);
+
         }
     } catch (e) {
-        console.error("Falha na Rede ao contactar o roteador PHP Zedecks:", e);
+
         alert("Ocorreu uma falha nativa no servidor local de destino. A equipa foi notificada.");
     }
 
@@ -906,7 +904,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
 function initDogmaParticles() {
     if (typeof particlesJS === 'undefined') {
-        console.warn("Motor Particles.js não encontrado. O Dogma será carregado apenas com gradientes.");
         return;
     }
 

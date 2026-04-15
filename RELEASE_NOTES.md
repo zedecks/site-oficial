@@ -4,6 +4,22 @@ Este ficheiro regista a evolução diária do ecossistema digital da Zedecks IT.
 
 ---
 
+## 🌟 [v0.1.7] - 2026-04-15 (Higiene Digital & Sanitização "Dogma Zedecks")
+
+### 🧹 Limpeza & Otimização
+- **Unificação Linguística:** Realizada a padronização meticulosa de todos os ficheiros HTML (`index`, `sobre-nos`, `solucoes`, `hosting`, `portfolio`) para a tag `lang="pt-MZ"`, assegurando conformidade com o mercado moçambicano.
+- **Higiene do Cabeçalho:** Remoção de comentários redundantes e tags duplicadas (como a dupla inclusão do `particles.js`) em múltiplos ficheiros, reduzindo o ruído estrutural.
+- **Eficiência de Navegação:** Refatorização dos links internos no ecossistema. Âncoras que apontavam para `index.html#hash` dentro da própria página principal foram simplificadas para `#hash`, eliminando recarregamentos desnecessários do browser e suavizando o fluxo de navegação single-page.
+
+### 🛡️ Segurança & Auditoria
+- **Links Blindados:** Auditoria completa de todos os links externos e sociais. Garantida a presença obrigatória do atributo `rel="noopener noreferrer"` em todos os destinos de saída para proteção contra ataques de *reverse tabnabbing*.
+- **Silenciamento de Debug:** Limpeza profunda no motor `js/app_motion.js`. Eliminados todos os `console.log`, `console.error` e `console.warn` de desenvolvimento, resultando numa consola de browser limpa e profissional.
+
+### 🔧 Corrigido
+- **Integridade de Roteamento:** Correção de um erro sintático na lógica de submissão de formulários após a remoção dos logs, garantindo que o processamento PHP e as notificações de erro continuam operacionais.
+
+---
+
 ## 🌟 [v0.1.6] - 2026-04-15 (Odisséia Arquitetónica & Liderança B2B)
 
 ### ✨ Adicionado
