@@ -9,7 +9,7 @@ Este ficheiro regista a evolução diária do ecossistema digital da Zedecks IT.
 ### 🧹 Limpeza & Otimização
 - **Unificação Linguística:** Realizada a padronização meticulosa de todos os ficheiros HTML (`index`, `sobre-nos`, `solucoes`, `hosting`, `portfolio`) para a tag `lang="pt-MZ"`, assegurando conformidade com o mercado moçambicano.
 - **Higiene do Cabeçalho:** Remoção de comentários redundantes e tags duplicadas (como a dupla inclusão do `particles.js`) em múltiplos ficheiros, reduzindo o ruído estrutural.
-- **Eficiência de Navegação:** Refatorização dos links internos no ecossistema. Âncoras que apontavam para `index.html#hash` dentro da própria página principal foram simplificadas para `#hash`, eliminando recarregamentos desnecessários do browser e suavizando o fluxo de navegação single-page.
+- **Eficiência de Navegação:** Refatorização dos links internos no ecossistema. Âncoras que apontavam para `index.html#hash` dentro da própria página principal foram simplificadas para `#hash`, eliminando recarregamentos desnecessários do browser e suavizando o fluxo de navegação single-page. Adicionalmente, o botão "Ver Arquivo Completo" no showcase de portfólio foi redirecionado para a página dedicada `portfolio.html`.
 
 ### 🛡️ Segurança & Auditoria
 - **Links Blindados:** Auditoria completa de todos os links externos e sociais. Garantida a presença obrigatória do atributo `rel="noopener noreferrer"` em todos os destinos de saída para proteção contra ataques de *reverse tabnabbing*.
