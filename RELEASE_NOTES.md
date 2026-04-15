@@ -8,10 +8,13 @@ Este ficheiro regista a evolução diária do ecossistema digital da Zedecks IT.
 
 ### ✨ Adicionado
 - **Timeline "Architectural Odyssey":** Reestruturação estonteante da cronologia na página "Sobre Nós" para um modelo imersivo com *glassmorphism* e interações assíncronas progressivas (GSAP). Integrados os 6 marcos históricos cruciais desde a gênese corporativa (INF. TECH) até à Zedecks IT.
+- **Ecossistema de Confiança (Marquee):** Criação de uma secção de "Clientes & Parceiros" com física contínua de deslize horizontal (*Marquee* infinito). Arquitetura blindada com sistema de fallback nativo que exibe tipografia luxuosa em modo *Grayscale* enquanto os logotipos oficiais não forem importados.
 
 ### 🔄 Alterado
-- **Design de Liderança "Dogma Zedecks":** Refinamento hiper-visual da equipa ("A Força Motriz"). O painel de Fundador (TI & Contabilidade) e Co-Fundador (Design & Marketing) recebeu avatares com fallback para Iniciais da marca e broches institucionais minimalistas cravados milimetricamente (`bottom-0 right-0`) sobre a circunferência, transpirando autoridade *tech*.
-- **Métricas de Conversão Exatas:** Métrica antes nomeada "Capital Nacional" redefinida para o poderoso e assertivo indicador de desempenho "Taxa de Sucesso" mantendo o balanço nos 100%.
+- **Design de Liderança "Dogma Zedecks":** Refinamento hiper-visual da equipa ("A Força Motriz"). O painel de Fundador e Co-Fundador recebeu broches institucionais minimalistas cravados milimetricamente (`bottom-0 right-0`) sobre a circunferência.
+- **Automação Preditiva de Avatares:** Os avatares base foram elevados a um sistema automático HTML (`onerror`). A arquitetura tenta ler fotos físicas (`avatar-edmilson.jpg` / `avatar-leoltino.jpg`). Se elas não existirem, injeta em frações de segundo as "Iniciais" da marca ("EM" / "LM"), criando um workflow *Plug-and-Play*.
+- **Micro-Espaçamento Arquitetural:** Redução tática da zona vazia no Mega Call-To-Action final (de `pt-32 pb-48` para `pt-24 pb-20`), forçando uma colisão e união orgânica impecável para com o *Footer* negro institucional.
+- **Métricas de Conversão Exatas:** Métrica antes nomeada "Capital Nacional" redefinida para o assertivo indicador "Taxa de Sucesso" com balanço em 100%.
 
 ### 🔧 Corrigido
 - **Conflito Físico GSAP vs Tailwind:** Neutralização do bug da invisibilidade nos textos da *Timeline*. Limitou-se os blocos da interface para `transition-colors`, doando ao motor GSAP o monopólio da mutação da opacidade e da subida em scroll (`fade-up`), eliminando a "tranca renderizacional" dos Browsers.
