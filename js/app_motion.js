@@ -41,83 +41,85 @@ mobileLinks.forEach(link => {
 gsap.registerPlugin(ScrollTrigger);
 
 // Hero Animation Timeline (Premium power4.out & Ambient Parallax)
-const heroTl = gsap.timeline({ defaults: { ease: "power4.out" } });
+if (document.getElementById("hero")) {
+    const heroTl = gsap.timeline({ defaults: { ease: "power4.out" } });
 
-// 1. Ambient Tech Glow Explosion (Scale & Reveal)
-heroTl.from(".hero-glow", {
-    scale: 0.5,
-    opacity: 0,
-    duration: 4,
-    stagger: 0.3,
-    ease: "power2.out"
-}, 0)
-    // 2. Status Badge Drop-In (Liderança Visual Inicial)
-    .from(".hero-badge", {
-        y: -20,
+    // 1. Ambient Tech Glow Explosion (Scale & Reveal)
+    heroTl.from(".hero-glow", {
+        scale: 0.5,
         opacity: 0,
-        duration: 2,
-        ease: "power4.out"
-    }, 0.2)
-    // 3. Elegance Typography (Stagger nas linhas Título Principal)
-    .from(".hero-line", {
-        y: 50,
-        opacity: 0,
-        duration: 2.2,
-        stagger: 0.2,
-        ease: "power4.out"
-    }, 0.4)
-    // 4. Description Subtitle (Entrada Suave)
-    .from("#hero p", {
-        y: 30,
-        opacity: 0,
-        duration: 2,
-        ease: "power4.out"
-    }, 0.8)
-    // 5. Asymmetrical CTA Buttons Call
-    .from("#hero .btn-primary", {
-        y: 20,
-        opacity: 0,
-        duration: 1.8,
-        ease: "power4.out",
-        clearProps: "all"
-    }, 1.1)
-    .from("#hero .btn-secondary", {
-        y: 20,
-        opacity: 0,
-        duration: 1.8,
-        ease: "power4.out",
-        clearProps: "all"
-    }, 1.3)
-    // 6. Floating 3D Image Reveal (Surge majestosamente de trás e do fundo)
-    .from(".hero-image", {
-        y: 40,
-        scale: 0.95,
-        opacity: 0,
-        duration: 3,
-        ease: "power3.out"
-    }, 0.6);
+        duration: 4,
+        stagger: 0.3,
+        ease: "power2.out"
+    }, 0)
+        // 2. Status Badge Drop-In (Liderança Visual Inicial)
+        .from(".hero-badge", {
+            y: -20,
+            opacity: 0,
+            duration: 2,
+            ease: "power4.out"
+        }, 0.2)
+        // 3. Elegance Typography (Stagger nas linhas Título Principal)
+        .from(".hero-line", {
+            y: 50,
+            opacity: 0,
+            duration: 2.2,
+            stagger: 0.2,
+            ease: "power4.out"
+        }, 0.4)
+        // 4. Description Subtitle (Entrada Suave)
+        .from("#hero p", {
+            y: 30,
+            opacity: 0,
+            duration: 2,
+            ease: "power4.out"
+        }, 0.8)
+        // 5. Asymmetrical CTA Buttons Call
+        .from("#hero .btn-primary", {
+            y: 20,
+            opacity: 0,
+            duration: 1.8,
+            ease: "power4.out",
+            clearProps: "all"
+        }, 1.1)
+        .from("#hero .btn-secondary", {
+            y: 20,
+            opacity: 0,
+            duration: 1.8,
+            ease: "power4.out",
+            clearProps: "all"
+        }, 1.3)
+        // 6. Floating 3D Image Reveal (Surge majestosamente de trás e do fundo)
+        .from(".hero-image", {
+            y: 40,
+            scale: 0.95,
+            opacity: 0,
+            duration: 3,
+            ease: "power3.out"
+        }, 0.6);
 
-// --- Loops Ambientais (Premium Background) ---
-// Infinite Floating Effect (Ethereal Vibe)
-gsap.to(".hero-image", {
-    y: -15,
-    duration: 4,
-    repeat: -1,
-    yoyo: true,
-    ease: "sine.inOut",
-    delay: 3
-});
+    // --- Loops Ambientais (Premium Background) ---
+    // Infinite Floating Effect (Ethereal Vibe)
+    gsap.to(".hero-image", {
+        y: -15,
+        duration: 4,
+        repeat: -1,
+        yoyo: true,
+        ease: "sine.inOut",
+        delay: 3
+    });
 
-// Ambient breathing for Tech Glow
-gsap.to(".hero-glow", {
-    scale: 1.05,
-    opacity: 0.6,
-    duration: 5,
-    repeat: -1,
-    yoyo: true,
-    ease: "sine.inOut",
-    delay: 3.5
-});
+    // Ambient breathing for Tech Glow
+    gsap.to(".hero-glow", {
+        scale: 1.05,
+        opacity: 0.6,
+        duration: 5,
+        repeat: -1,
+        yoyo: true,
+        ease: "sine.inOut",
+        delay: 3.5
+    });
+}
 
 // --- Abstract Scroll Elegance (v4.1.1) ---
 

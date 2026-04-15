@@ -4,6 +4,21 @@ Este ficheiro regista a evolução diária do ecossistema digital da Zedecks IT.
 
 ---
 
+## 🌟 [v0.1.6] - 2026-04-15 (Odisséia Arquitetónica & Liderança B2B)
+
+### ✨ Adicionado
+- **Timeline "Architectural Odyssey":** Reestruturação estonteante da cronologia na página "Sobre Nós" para um modelo imersivo com *glassmorphism* e interações assíncronas progressivas (GSAP). Integrados os 6 marcos históricos cruciais desde a gênese corporativa (INF. TECH) até à Zedecks IT.
+
+### 🔄 Alterado
+- **Design de Liderança "Dogma Zedecks":** Refinamento hiper-visual da equipa ("A Força Motriz"). O painel de Fundador (TI & Contabilidade) e Co-Fundador (Design & Marketing) recebeu avatares com fallback para Iniciais da marca e broches institucionais minimalistas cravados milimetricamente (`bottom-0 right-0`) sobre a circunferência, transpirando autoridade *tech*.
+- **Métricas de Conversão Exatas:** Métrica antes nomeada "Capital Nacional" redefinida para o poderoso e assertivo indicador de desempenho "Taxa de Sucesso" mantendo o balanço nos 100%.
+
+### 🔧 Corrigido
+- **Conflito Físico GSAP vs Tailwind:** Neutralização do bug da invisibilidade nos textos da *Timeline*. Limitou-se os blocos da interface para `transition-colors`, doando ao motor GSAP o monopólio da mutação da opacidade e da subida em scroll (`fade-up`), eliminando a "tranca renderizacional" dos Browsers.
+- **Isolamento de Scripts:** Implementação de bloqueios condicionais no `app_motion.js` para silenciar massivamente os avisos vermelhos da Consola ("GSAP target not found") em ecrãs que não possuem as div `hero-glow` e `hero-image`.
+
+---
+
 ## 🌟 [v0.1.5] - 2026-04-15 (Propriedade Intelectual & Refinamento UI)
 
 ### 🛡️ Adicionado
