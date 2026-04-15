@@ -4,6 +4,57 @@ Este ficheiro regista a evolução diária do ecossistema digital da Zedecks IT.
 
 ---
 
+## 🌟 [v0.1.6] - 2026-04-15 (Odisséia Arquitetónica & Liderança B2B)
+
+### ✨ Adicionado
+- **Timeline "Architectural Odyssey":** Reestruturação estonteante da cronologia na página "Sobre Nós" para um modelo imersivo com *glassmorphism* e interações assíncronas progressivas (GSAP). Integrados os 6 marcos históricos cruciais desde a gênese corporativa (INF. TECH) até à Zedecks IT.
+- **Ecossistema de Confiança (Marquee):** Criação de uma secção de "Clientes & Parceiros" com física contínua de deslize horizontal (*Marquee* infinito). Arquitetura blindada com sistema de fallback nativo que exibe tipografia luxuosa em modo *Grayscale* enquanto os logotipos oficiais não forem importados.
+
+### 🔄 Alterado
+- **Design de Liderança "Dogma Zedecks":** Refinamento hiper-visual da equipa ("A Força Motriz"). O painel de Fundador e Co-Fundador recebeu broches institucionais minimalistas cravados milimetricamente (`bottom-0 right-0`) sobre a circunferência.
+- **Automação Preditiva de Avatares:** Os avatares base foram elevados a um sistema automático HTML (`onerror`). A arquitetura tenta ler fotos físicas (`avatar-edmilson.jpg` / `avatar-leoltino.jpg`). Se elas não existirem, injeta em frações de segundo as "Iniciais" da marca ("EM" / "LM"), criando um workflow *Plug-and-Play*.
+- **Micro-Espaçamento Arquitetural:** Redução tática da zona vazia no Mega Call-To-Action final (de `pt-32 pb-48` para `pt-24 pb-20`), forçando uma colisão e união orgânica impecável para com o *Footer* negro institucional.
+- **Métricas de Conversão Exatas:** Métrica antes nomeada "Capital Nacional" redefinida para o assertivo indicador "Taxa de Sucesso" com balanço em 100%.
+
+### 🔧 Corrigido
+- **Conflito Físico GSAP vs Tailwind:** Neutralização do bug da invisibilidade nos textos da *Timeline*. Limitou-se os blocos da interface para `transition-colors`, doando ao motor GSAP o monopólio da mutação da opacidade e da subida em scroll (`fade-up`), eliminando a "tranca renderizacional" dos Browsers.
+- **Isolamento de Scripts:** Implementação de bloqueios condicionais no `app_motion.js` para silenciar massivamente os avisos vermelhos da Consola ("GSAP target not found") em ecrãs que não possuem as div `hero-glow` e `hero-image`.
+
+---
+
+## 🌟 [v0.1.5] - 2026-04-15 (Propriedade Intelectual & Refinamento UI)
+
+### 🛡️ Adicionado
+- **Licença Proprietária:** Criação do ficheiro `LICENSE` com restrições totais de cópia e distribuição, garantindo a exclusividade para a Zedecks IT e Edmilson Muacigarro.
+- **Proteção de Publicação:** Adição da flag `"private": true` no `package.json` para evitar a publicação acidental em repositórios públicos.
+
+### 🔄 Alterado
+- **Reconfiguração Legal:** Atualização dos metadados no `package.json` alterando a licença de `ISC` para `UNLICENSED` e oficializando os autores detentores dos direitos.
+- **Refinamento do Ecossistema Social:** Reestruturação visual da secção "Social Ecosystem" no rodapé de todas as 5 páginas ativas. Os ícones sociais foram ajustados à estética premium "Dogma Zedecks" (redução rigorosa para `w-8 h-8`) e reorganizados numa grelha simétrica e perfeitamente centralizada (3x2).
+
+### 🔧 Corrigido
+- **Integridade HTML:** Correção de quebra estrutural nas tags finais de `hosting.html`, onde existiam fechos redundantes e aninhamento inválido da tag `</footer>`.
+
+---
+
+## 🌟 [v0.1.4] - 2026-04-14 (Identidade Premium Institucional)
+
+### ✨ Adicionado
+- **Cronologia High-Tech:** Remodelação total da secção "Linha do Tempo" em `sobre-nos.html`. O layout antiquado deu lugar a uma linha iluminada com pulsações dinâmicas e a integração do mote "Nosso ecossistema, o seu crescimento infinito."
+- **Iconografia Vectorial (SVG):** Integração de novos ícones SVG estilizados e responsivos a *hover* nos cartões de Missão, Visão e Valores e na exibição da Liderança (Programador e Designer), removendo o rasto amador de emojis.
+
+### 🔄 Alterado
+- **Arquitetura Lexical de Métricas:** Refatoração dos cartões de Prova Social com alinhamento puramente horizontal (`flex-row`), posicionando os numerais hipermasivos à esquerda e legendas dinâmicas em colunas discretas à direita. Aplicado escudo anti-quebra de linha (`whitespace-nowrap`) e tipografia maciça restaurada (`font-black`) para extrema autoridade B2B.
+- **Estética Purista Glassmorphism:** Transição massiva dos fundos opacos (`bg-white/40-60`) para uma extrema transparência (`bg-white/10-20` com `backdrop-blur-xl`) na página Sobre Nós. Permitindo a visibilidade total do canvas de partículas ao fundo.
+- **Remoção de Elementos Sólidos:** Extinção de separadores rígidos e suavização das bordas (`border-gray-200/50`) para integrar o design organicamente, honrando a nova maturidade B2B.
+- **Posicionamento Global no Hero:** Refinamento da copy principal para "empresas de Moçambique para o Mundo" e reajuste arquitetónico de paddings superiores no cabeçalho (*hero section*).
+- **Redesign Imersivo do CTA:** Desconstrução total da secção de Call-to-Action final, quebrando as paredes limitantes do estilo "Card" para uma área monumental ampla, delineada unicamente por focos fluidos de luz (*glows*). O espaçamento inferior (`pb-48`) foi aumentado para criar um isolamento elegante antes do Footer. Adicionalmente, implementados ícones minimalistas de alta tecnologia (Diagnóstico e Chat Slim) nos botões, abandonando logótipos massivos.
+
+### 🔧 Corrigido
+- *(Nenhuma correção reportada neste update. Foco voltado à optimização de layout e UI avançado.)*
+
+---
+
 ## 🌟 [v0.1.3] - 2026-04-14 (Ecossistema Social Completo & Estabilidade GSAP)
 
 ### ✨ Adicionado

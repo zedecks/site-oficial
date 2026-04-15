@@ -2,40 +2,65 @@
 
 Este documento serve como a **Fonte da Verdade** para o desenvolvimento e comunicação da Zedecks IT.
 
-## 🎯 OBJETIVOS ESTRATÉGICOS
-1. **Posicionamento Híbrido:** Parceiros estratégicos para **Empresas (B2B)** e impulsionadores de **Pessoas/Empreendedores (B2C)**.
-2. **Os Três Pilares:** Somos a convergência de **Tecnologia, Contabilidade e Marketing**.
-3. **Conversão de Alta Qualidade:** Transformar visitantes em parceiros de negócio e clientes realizados.
+## 🎯 OBJETIVOS ESTRATÉGICOS E POSICIONAMENTO
+A Zedecks IT é uma empresa moçambicana de tecnologia e consultoria estratégica focada primeiramente em soluções corporativas (B2B). 
+Mais do que desenvolver sistemas, atua como um **parceiro estratégico**, identificando desafios, estruturando processos e implementando tecnologias para um crescimento sustentável e escalável.
+
+- **Foco:** Autoridade, confiança e transformação real.
+- **Os Três Pilares:** Somos a convergência de **Tecnologia, Contabilidade e Marketing**.
+- **O Propósito:** Ajudar empresas a evoluírem através de soluções digitais inteligentes.
 
 ## 🧭 O QUE SOMOS vs O QUE NÃO SOMOS
 | O QUE SOMOS ✅ | O QUE NÃO SOMOS ❌ |
 | :--- | :--- |
-| Parceiro estratégico para o seu negócio | Agência de serviços isolados |
-| Especialistas em TI, Contabilidade e Marketing | Executores de tarefas sem visão de escala |
-| Arquitetos de eficiência e crescimento | Soluções temporárias ou superficiais |
+| Parceiros estratégicos de negócio | Agência de serviços técnicos isolados |
+| Solucionadores de problemas estruturais | Executores de tarefas sem visão de escala |
+| Arquitetos de eficiência tecnológica | Soluções temporárias ou superficiais |
 
-## 🧩 ÁREAS DE ATUAÇÃO (OS 3 PILARES)
-- **Tecnologia de Informação:** Sistemas Web, SaaS, Apps, Automação e Cloud.
-- **Contabilidade:** Gestão Fiscal, Consultoria de Negócios e Conformidade.
-- **Marketing:** Estratégia de Crescimento, Branding e Presença Digital.
+## 🧩 "COMO PENSAMOS" E DIFERENCIAIS
+*Acreditamos que tecnologia sem estratégia não resolve problemas.*
+Cada projeto começa com entendimento profundo do negócio, seguido de planeamento estruturado e execução orientada a resultados.
 
-## ⚙️ METODOLOGIA (PIPELINE)
-1. **Diagnóstico:** Entender o problema (do negócio ou do projeto pessoal).
-2. **Planeamento:** Desenhar o caminho para a escala.
-3. **Implementação:** Execução com rigor técnico e estético.
-4. **Go-Live:** Lançamento real no mercado.
-5. **Otimização:** Ajustes baseados em resultados e performance.
+1. **Tecnologia com propósito:** Cada solução é pensada para resolver problemas reais de negócio.
+2. **Visão estratégica:** Antes de desenvolver, entendemos o cliente e o mercado.
+3. **Soluções integradas:** Não entregamos serviços isolados, mas sistemas completos.
+4. **Foco em resultados:** O objetivo é o impacto real, não apenas a entrega técnica.
+
+## 🎯 MISSÃO, VISÃO E VALORES
+- **Missão:** Ajudar empresas a crescer através da tecnologia, oferecendo soluções que aumentam eficiência, controlo e resultados.
+- **Visão:** Ser referência em soluções tecnológicas em Moçambique e expandir para mercados internacionais, impulsionando a transformação digital de empresas.
+- **Valores:**
+  - Inovação contínua
+  - Compromisso com resultados
+  - Transparência e ética
+  - Foco no cliente
+  - Excelência técnica
+
+## 📈 A NOSSA HISTÓRIA E CRONOLOGIA
+A nossa evolução traça-se desde a *INF. TECH* até à formação do grupo Zedecks:
+
+- **Abril de 2024 (Ideação):** Criação da ideia Zedecks IT como evolução estratégica da INF. TECH (a operar desde 2018).
+- **Junho de 2024:** Lançamento oficial do ZStock (solução herdada da INF. TECH de 2020).
+- **Novembro de 2024:** Criação da área de Marketing da INF. TECH (embrião da futura Zedecks).
+- **Março de 2025 (Fundação Oficial):** A Zedecks IT assume o papel de Empresa-Mãe detentora da INF. TECH e de todas as suas repartições.
+- **Maio de 2025 (Consolidação):** Expansão dos serviços e início de desenvolvimento de soluções próprias robustas.
+- **Janeiro de 2026 (Era da Escala):** Lançamento de produtos e estruturação definitiva do ecossistema digital da empresa.
+
+## 👥 A EQUIPA BASE
+Liderada por uma equipa focada em inovação, estratégia e execução, combinando expertise em tecnologia, contabilidade e marketing:
+- **Edmilson Adelino Muacigarro:** Fundador (TI & Contabilidade)
+- **Leoltino Adelino Muacigaro:** Co-Fundador (Design & Marketing)
 
 ## 🎨 DIRETRIZES DE DESIGN (DOGMA)
-- **Dark Mode Nativo & Glassmorphism:** Estética premium e tecnológica.
-- **Minimalismo Estratégico:** Menos texto, mais impacto.
-- **Tipografia:** Space Grotesk (Headers) e Inter (Body).
+- **Visual Premium:** Seções bem espaçadas, dark mode nativo, glassmorphism (blur + transparência).
+- **Movimento e Fluxos:** Animações suaves de entrada (fade + upward).
+- **Destaque Numérico:** Ícones minimalistas e destaque tipográfico para as métricas.
+- **Tipografia:** Tipografia robusta (Inter + Space Grotesk).
 
-## 💬 COMUNICAÇÃO (TOM DE VOZ)
-- Profissional, Direto, mas Acolhedor.
-- Focado em **Transformação Real** (da operação à vida do cliente).
-- Slogan Central: *"Tecnologia, Contabilidade e Marketing para quem busca escala."*
+## 💬 COMUNICAÇÃO E MENSAGEM (TOM DE VOZ)
+- **Tom:** Profissional, Confiante, Estratégico. Zero frases genéricas.
+- **Slogan Central:** *"Sua Operação em Potência Digital. Escalamos negócios e pessoas."*
+- **Headline Oficial:** *"Construindo o futuro digital das empresas em Moçambique."*
 
 ---
-
-*"Sua Operação em Potência Digital. Escalamos negócios e pessoas."*
+*V0.2.0 - Atualizado em Direção à v0.1.4 do Ecossistema Web*

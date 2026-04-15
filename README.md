@@ -17,7 +17,7 @@
 A **Zedecks IT** não é apenas uma agência; somos o centro nevrálgico onde a **Tecnologia**, a **Produção Visual** e a **Gestão Estratégica** se fundem para criar impacto real. Com sede em Maputo, Moçambique, resolvemos a fragmentação de fornecedores através de um ecossistema unificado.
 
 ### Pilares de Atuação
-1.  **TI & Desenvolvimento:** Criação de plataformas como o **Zstocky** e o novo **Dashboard Narrativo Interativo (v0.1.0)**, focados em interatividade pro-max.
+1.  **TI & Desenvolvimento:** Criação de plataformas premium focado em interatividade pro-max e robustez de ecossistema inteligente.
 2.  **Branding & Cinematic:** Produção de conteúdo visual de alto calibre e marketing de performance.
 3.  **Consultoria & Contabilidade:** Apoio fiscal e financeiro para garantir a solidez do seu crescimento.
 
@@ -44,7 +44,7 @@ Adotamos um sistema de versionamento proprietário para garantir clareza e trans
 | Bandeira | Tipo | Lógica de Versão | Descrição |
 | :--- | :--- | :--- | :--- |
 | 🟢 **Estável** | Full Release | `vX.0.0` | Versões estáveis e consolidadas para produção. |
-| 🟡 **Patch** | Atualização Diária | `v0.0.X` | Evolução diária do projeto. Subversões incrementais. |
+| 🟡 **Patch** | Atualização Diária | `v0.X.Y` | Evolução diária (Y) dentro de um Nível de Feature (X). |
 
 > [!TIP]
 > **Progressão Sequencial:** A cada 10 patches (ex: `v0.0.10`), a versão sobe para o próximo nível (ex: `v0.1.0`) e o contador de patch retorna a zero.

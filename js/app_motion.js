@@ -41,83 +41,85 @@ mobileLinks.forEach(link => {
 gsap.registerPlugin(ScrollTrigger);
 
 // Hero Animation Timeline (Premium power4.out & Ambient Parallax)
-const heroTl = gsap.timeline({ defaults: { ease: "power4.out" } });
+if (document.getElementById("hero")) {
+    const heroTl = gsap.timeline({ defaults: { ease: "power4.out" } });
 
-// 1. Ambient Tech Glow Explosion (Scale & Reveal)
-heroTl.from(".hero-glow", {
-    scale: 0.5,
-    opacity: 0,
-    duration: 4,
-    stagger: 0.3,
-    ease: "power2.out"
-}, 0)
-    // 2. Status Badge Drop-In (Liderança Visual Inicial)
-    .from(".hero-badge", {
-        y: -20,
+    // 1. Ambient Tech Glow Explosion (Scale & Reveal)
+    heroTl.from(".hero-glow", {
+        scale: 0.5,
         opacity: 0,
-        duration: 2,
-        ease: "power4.out"
-    }, 0.2)
-    // 3. Elegance Typography (Stagger nas linhas Título Principal)
-    .from(".hero-line", {
-        y: 50,
-        opacity: 0,
-        duration: 2.2,
-        stagger: 0.2,
-        ease: "power4.out"
-    }, 0.4)
-    // 4. Description Subtitle (Entrada Suave)
-    .from("#hero p", {
-        y: 30,
-        opacity: 0,
-        duration: 2,
-        ease: "power4.out"
-    }, 0.8)
-    // 5. Asymmetrical CTA Buttons Call
-    .from("#hero .btn-primary", {
-        y: 20,
-        opacity: 0,
-        duration: 1.8,
-        ease: "power4.out",
-        clearProps: "all"
-    }, 1.1)
-    .from("#hero .btn-secondary", {
-        y: 20,
-        opacity: 0,
-        duration: 1.8,
-        ease: "power4.out",
-        clearProps: "all"
-    }, 1.3)
-    // 6. Floating 3D Image Reveal (Surge majestosamente de trás e do fundo)
-    .from(".hero-image", {
-        y: 40,
-        scale: 0.95,
-        opacity: 0,
-        duration: 3,
-        ease: "power3.out"
-    }, 0.6);
+        duration: 4,
+        stagger: 0.3,
+        ease: "power2.out"
+    }, 0)
+        // 2. Status Badge Drop-In (Liderança Visual Inicial)
+        .from(".hero-badge", {
+            y: -20,
+            opacity: 0,
+            duration: 2,
+            ease: "power4.out"
+        }, 0.2)
+        // 3. Elegance Typography (Stagger nas linhas Título Principal)
+        .from(".hero-line", {
+            y: 50,
+            opacity: 0,
+            duration: 2.2,
+            stagger: 0.2,
+            ease: "power4.out"
+        }, 0.4)
+        // 4. Description Subtitle (Entrada Suave)
+        .from("#hero p", {
+            y: 30,
+            opacity: 0,
+            duration: 2,
+            ease: "power4.out"
+        }, 0.8)
+        // 5. Asymmetrical CTA Buttons Call
+        .from("#hero .btn-primary", {
+            y: 20,
+            opacity: 0,
+            duration: 1.8,
+            ease: "power4.out",
+            clearProps: "all"
+        }, 1.1)
+        .from("#hero .btn-secondary", {
+            y: 20,
+            opacity: 0,
+            duration: 1.8,
+            ease: "power4.out",
+            clearProps: "all"
+        }, 1.3)
+        // 6. Floating 3D Image Reveal (Surge majestosamente de trás e do fundo)
+        .from(".hero-image", {
+            y: 40,
+            scale: 0.95,
+            opacity: 0,
+            duration: 3,
+            ease: "power3.out"
+        }, 0.6);
 
-// --- Loops Ambientais (Premium Background) ---
-// Infinite Floating Effect (Ethereal Vibe)
-gsap.to(".hero-image", {
-    y: -15,
-    duration: 4,
-    repeat: -1,
-    yoyo: true,
-    ease: "sine.inOut",
-    delay: 3
-});
+    // --- Loops Ambientais (Premium Background) ---
+    // Infinite Floating Effect (Ethereal Vibe)
+    gsap.to(".hero-image", {
+        y: -15,
+        duration: 4,
+        repeat: -1,
+        yoyo: true,
+        ease: "sine.inOut",
+        delay: 3
+    });
 
-// Ambient breathing for Tech Glow
-gsap.to(".hero-glow", {
-    scale: 1.05,
-    opacity: 0.6,
-    duration: 5,
-    repeat: -1,
-    yoyo: true,
-    ease: "sine.inOut",
-    delay: 3.5
-});
+    // Ambient breathing for Tech Glow
+    gsap.to(".hero-glow", {
+        scale: 1.05,
+        opacity: 0.6,
+        duration: 5,
+        repeat: -1,
+        yoyo: true,
+        ease: "sine.inOut",
+        delay: 3.5
+    });
+}
 
 // --- Abstract Scroll Elegance (v4.1.1) ---
 
@@ -267,6 +269,69 @@ initCinematicSection("#contato", (tl, section) => {
             y: 60, opacity: 0, duration: 1.4, ease: "power4.out"
         }, "-=0.8");
 });
+
+// 6. LINHA DO TEMPO (v4.3.0) - Odisseia Arquitetónica
+function initTimelineOdissey() {
+    const section = document.querySelector('#timeline-odyssey');
+    if (!section) return;
+
+    // A. Linha de Progresso (Desenho Vertical)
+    gsap.to("#timeline-progress-line", {
+        height: "100%",
+        ease: "none",
+        scrollTrigger: {
+            trigger: "#timeline-odyssey .relative.max-w-5xl",
+            start: "top 60%",
+            end: "bottom 80%",
+            scrub: 1.5
+        }
+    });
+
+    // B. Animação de cada Nó (Dot + Card)
+    const nodes = document.querySelectorAll('.timeline-node');
+    nodes.forEach((node, index) => {
+        const dot = node.querySelector('.timeline-dot');
+        const dotInner = node.querySelector('.dot-inner');
+        const card = node.querySelector('.timeline-card');
+        const isLeft = node.querySelector('.md\\:text-right'); // Identifica cartões à esquerda no desktop
+
+        const nodeTl = gsap.timeline({
+            scrollTrigger: {
+                trigger: node,
+                start: "top 75%",
+                toggleActions: "play none none reverse"
+            }
+        });
+
+        // 1. Activar Dot (Expande e acende)
+        nodeTl.to(dot, { 
+            borderColor: "rgba(37, 99, 235, 1)", 
+            duration: 0.8, 
+            ease: "power2.out" 
+        });
+        
+        if (dotInner) {
+            nodeTl.to(dotInner, { 
+                scale: 1, 
+                opacity: 1, 
+                duration: 1, 
+                ease: "back.out(2)" 
+            }, "-=0.4");
+        }
+
+        // 2. Revelar Card
+        nodeTl.from(card, {
+            x: isLeft ? -100 : 100, // Direção baseada na lateral
+            opacity: 0,
+            scale: 0.9,
+            duration: 1.5,
+            ease: "power4.out"
+        }, "-=0.8");
+    });
+}
+
+// Iniciar Odisseia
+initTimelineOdissey();
 
 initCinematicSection("footer", (tl, section) => {
     tl.from(".container > div > div", {
