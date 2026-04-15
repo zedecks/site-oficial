@@ -4,6 +4,21 @@ Este ficheiro regista a evolução diária do ecossistema digital da Zedecks IT.
 
 ---
 
+## 🌟 [v0.1.5] - 2026-04-15 (Propriedade Intelectual & Refinamento UI)
+
+### 🛡️ Adicionado
+- **Licença Proprietária:** Criação do ficheiro `LICENSE` com restrições totais de cópia e distribuição, garantindo a exclusividade para a Zedecks IT e Edmilson Muacigarro.
+- **Proteção de Publicação:** Adição da flag `"private": true` no `package.json` para evitar a publicação acidental em repositórios públicos.
+
+### 🔄 Alterado
+- **Reconfiguração Legal:** Atualização dos metadados no `package.json` alterando a licença de `ISC` para `UNLICENSED` e oficializando os autores detentores dos direitos.
+- **Refinamento do Ecossistema Social:** Reestruturação visual da secção "Social Ecosystem" no rodapé de todas as 5 páginas ativas. Os ícones sociais foram ajustados à estética premium "Dogma Zedecks" (redução rigorosa para `w-8 h-8`) e reorganizados numa grelha simétrica e perfeitamente centralizada (3x2).
+
+### 🔧 Corrigido
+- **Integridade HTML:** Correção de quebra estrutural nas tags finais de `hosting.html`, onde existiam fechos redundantes e aninhamento inválido da tag `</footer>`.
+
+---
+
 ## 🌟 [v0.1.4] - 2026-04-14 (Identidade Premium Institucional)
 
 ### ✨ Adicionado

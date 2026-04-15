@@ -1,5 +1,5 @@
 {
-  "name": "zedecks-it-v1",
+  "name": "zedecks-it",
   "version": "1.0.1",
   "description": "Zedecks IT Digital Ecosystem",
   "main": "index.html",
@@ -7,8 +7,9 @@
     "build:css": "tailwindcss -i ./src/input.css -o ./dist/output.css --watch"
   },
   "keywords": [],
-  "author": "Zedecks AI Squad",
-  "license": "ISC",
+  "author": "Zedecks IT & Edmilson Muacigarro <info@zedecks.com>",
+  "license": "UNLICENSED",
+  "private": true,
   "devDependencies": {
     "tailwindcss": "^3.4.1"
   },

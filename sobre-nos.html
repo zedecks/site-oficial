@@ -318,126 +318,128 @@
             </div>
         </section>
 
-        <!-- 5. Linha do Tempo -->
-        <section class="py-32 bg-transparent relative">
-            <div class="container mx-auto px-6 max-w-5xl relative z-10">
-                <div class="text-center mb-24 pipeline-stage">
-                    <div class="inline-flex items-center gap-3 mb-6 px-5 py-2 rounded-full border border-gray-200 dark:border-white/10 bg-white/50 dark:bg-white/5 backdrop-blur-md">
+        <!-- 5. Linha do Tempo: A Odisseia Tecnológica -->
+        <section id="timeline-odyssey" class="py-32 bg-transparent relative overflow-hidden">
+            <!-- Background Decorative Glows -->
+            <div class="absolute top-0 left-1/4 w-96 h-96 bg-tech-blue/10 blur-[120px] rounded-full pointer-events-none"></div>
+            <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-purple-500/10 blur-[120px] rounded-full pointer-events-none"></div>
+
+            <div class="container mx-auto px-6 relative z-10">
+                <!-- Header -->
+                <div class="max-w-4xl mx-auto text-center mb-32">
+                    <div class="inline-flex items-center gap-3 mb-8 px-6 py-2 rounded-full border border-gray-200 dark:border-white/10 bg-white/50 dark:bg-white/5 backdrop-blur-xl">
                         <span class="w-2 h-2 rounded-full bg-tech-blue animate-pulse"></span>
-                        <span class="text-gray-900 dark:text-gray-300 text-xs font-black tracking-[0.2em] uppercase">Evolução desde INF. TECH</span>
+                        <span class="text-gray-900 dark:text-gray-300 text-[10px] font-black tracking-[0.3em] uppercase">Evolução desde INF. TECH</span>
                     </div>
-                    <h2 class="text-4xl md:text-5xl lg:text-7xl font-black mb-6 text-gray-900 dark:text-white tracking-tight leading-[1.1]">
-                        Nosso ecossistema,<br class="hidden md:block" /> o seu <span class="text-transparent bg-clip-text bg-gradient-to-r from-tech-blue to-purple-500">crescimento infinito.</span>
+                    <h2 class="text-5xl md:text-7xl lg:text-8xl font-black text-gray-900 dark:text-white mb-8 tracking-tighter leading-none">
+                        Nosso ecossistema,<br class="hidden md:block" /> o seu <span class="text-transparent bg-clip-text bg-gradient-to-r from-tech-blue via-blue-400 to-purple-500">crescimento infinito.</span>
                     </h2>
                 </div>
-                
-                <!-- High-tech Timeline Container -->
-                <div class="relative max-w-4xl mx-auto">
-                    <!-- Glowing Vertical Line -->
-                    <div class="absolute left-6 md:left-1/2 top-4 bottom-4 w-[2px] bg-gradient-to-b from-tech-blue/5 via-tech-blue/50 to-transparent ml-[0px]"></div>
 
-                    <!-- Items -->
-                    <div class="space-y-20">
-                        <!-- Item 1 -->
-                        <div class="relative flex items-center md:items-start md:justify-between w-full pipeline-stage group">
-                            <!-- Timeline Dot for Desktop -->
-                            <div class="hidden md:flex absolute left-1/2 w-4 h-4 border-2 border-white dark:border-zedecks-dark bg-tech-blue rounded-full ml-[-0.4375rem] shadow-[0_0_15px_rgba(37,99,235,0.6)] group-hover:scale-125 group-hover:shadow-[0_0_20px_rgba(37,99,235,1)] transition-all z-10 mt-2"></div>
-                            <!-- Timeline Dot for Mobile -->
-                            <div class="md:hidden absolute left-[19px] w-4 h-4 border-2 border-white dark:border-zedecks-dark bg-tech-blue rounded-full shadow-[0_0_15px_rgba(37,99,235,0.6)] group-hover:scale-125 group-hover:shadow-[0_0_20px_rgba(37,99,235,1)] transition-all z-10 mt-2"></div>
-
-                            <!-- Content Left -->
-                            <div class="md:w-[45%] w-full pl-16 md:pl-0 text-left md:text-right">
-                                <span class="text-tech-blue font-black tracking-widest uppercase text-[10px] block mb-2 opacity-80 mt-1.5">Abril de 2024</span>
-                                <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">Criação da Ideia</h3>
-                                <p class="text-gray-600 dark:text-gray-400 font-light text-sm bg-white/10 dark:bg-white/5 md:bg-transparent md:dark:bg-transparent backdrop-blur-xl md:backdrop-blur-none p-5 md:p-0 rounded-2xl border border-gray-200/50 dark:border-white/5 md:border-transparent md:dark:border-transparent">
+                <!-- Architectural Timeline Container -->
+                <div class="relative max-w-5xl mx-auto pb-20">
+                    <!-- The Animated Path (Desktop: Center | Mobile: Left) -->
+                    <div class="absolute left-8 md:left-1/2 top-0 bottom-0 md:-ml-[1px] w-[2px] bg-gray-200 dark:bg-white/5 overflow-hidden">
+                        <div id="timeline-progress-line" class="absolute top-0 left-0 w-full h-0 bg-gradient-to-b from-tech-                    <!-- Milestone 1 -->
+                    <div class="relative flex items-center justify-start md:justify-between w-full mb-32 timeline-node group">
+                        <div class="hidden md:block md:w-[42%]"></div>
+                        <div class="absolute left-8 md:left-1/2 w-6 h-6 rounded-full border-4 border-white dark:border-zedecks-dark bg-gray-200 dark:bg-gray-800 md:-ml-3 z-20 transition-all duration-500 timeline-dot">
+                            <div class="absolute inset-0 rounded-full bg-tech-blue opacity-0 scale-50 transition-all duration-700 dot-inner shadow-[0_0_20px_rgba(37,99,235,0.8)]"></div>
+                        </div>
+                        <div class="w-full md:w-[42%] pl-20 md:pl-0">
+                            <div class="timeline-card p-8 rounded-3xl border border-gray-200/50 dark:border-white/5 bg-white/40 dark:bg-white/5 backdrop-blur-2xl hover:border-tech-blue/30 transition-all duration-500">
+                                <span class="text-tech-blue font-black tracking-widest uppercase text-[10px] block mb-4">Abril de 2024</span>
+                                <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Criação da Ideia</h3>
+                                <p class="text-gray-600 dark:text-gray-400 font-light leading-relaxed">
                                     Concepção da Zedecks IT no papel como evolução unida da INF. TECH, que já operava desde 2018.
                                 </p>
                             </div>
-                            <!-- Spacer for Right -->
-                            <div class="hidden md:block md:w-[45%]"></div>
                         </div>
+                    </div>
 
-                        <!-- Item 2 -->
-                        <div class="relative flex items-center md:items-start md:justify-between w-full pipeline-stage group">
-                            <div class="hidden md:flex absolute left-1/2 w-3 h-3 border-2 border-white dark:border-zedecks-dark bg-gray-300 dark:bg-gray-600 rounded-full ml-[-0.3125rem] group-hover:bg-purple-500 group-hover:shadow-[0_0_15px_rgba(168,85,247,0.6)] transition-all z-10 mt-2"></div>
-                            <div class="md:hidden absolute left-[21px] w-3 h-3 border-2 border-white dark:border-zedecks-dark bg-gray-300 dark:bg-gray-600 rounded-full group-hover:bg-purple-500 group-hover:shadow-[0_0_15px_rgba(168,85,247,0.6)] transition-all z-10 mt-2"></div>
-
-                            <!-- Spacer -->
-                            <div class="hidden md:block md:w-[45%]"></div>
-                            
-                            <!-- Content Right -->
-                            <div class="md:w-[45%] w-full pl-16 md:pl-0 text-left">
-                                <span class="text-gray-500 group-hover:text-purple-500 font-black tracking-widest uppercase text-[10px] block mb-2 transition-colors mt-1.5">Junho de 2024</span>
-                                <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">Lançamento do ZStock</h3>
-                                <p class="text-gray-600 dark:text-gray-400 font-light text-sm bg-white/10 dark:bg-white/5 md:bg-transparent md:dark:bg-transparent backdrop-blur-xl md:backdrop-blur-none p-5 md:p-0 rounded-2xl border border-gray-200/50 dark:border-white/5 md:border-transparent md:dark:border-transparent">
+                    <!-- Milestone 2 -->
+                    <div class="relative flex items-center justify-start md:justify-between w-full mb-32 timeline-node group">
+                        <div class="w-full md:w-[42%] pl-20 md:pl-0 md:text-right order-2 md:order-1">
+                            <div class="timeline-card p-8 rounded-3xl border border-gray-200/50 dark:border-white/5 bg-white/40 dark:bg-white/5 backdrop-blur-2xl hover:border-purple-500/30 transition-all duration-500">
+                                <span class="text-purple-500 font-black tracking-widest uppercase text-[10px] block mb-4">Junho de 2024</span>
+                                <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Lançamento do ZStock</h3>
+                                <p class="text-gray-600 dark:text-gray-400 font-light leading-relaxed">
                                     Lançamento oficial do ZStock, nosso ERP herdado da INF. TECH que operava com sucesso desde 2020.
                                 </p>
                             </div>
                         </div>
+                        <div class="absolute left-8 md:left-1/2 w-6 h-6 rounded-full border-4 border-white dark:border-zedecks-dark bg-gray-200 dark:bg-gray-800 md:-ml-3 z-20 transition-all duration-500 timeline-dot order-1 md:order-2">
+                            <div class="absolute inset-0 rounded-full bg-purple-500 opacity-0 scale-50 transition-all duration-700 dot-inner shadow-[0_0_20px_rgba(168,85,247,0.8)]"></div>
+                        </div>
+                        <div class="hidden md:block md:w-[42%] order-3"></div>
+                    </div>
 
-                        <!-- Item 3 -->
-                        <div class="relative flex items-center md:items-start md:justify-between w-full pipeline-stage group">
-                            <div class="hidden md:flex absolute left-1/2 w-3 h-3 border-2 border-white dark:border-zedecks-dark bg-gray-300 dark:bg-gray-600 rounded-full ml-[-0.3125rem] group-hover:bg-purple-500 group-hover:shadow-[0_0_15px_rgba(168,85,247,0.6)] transition-all z-10 mt-2"></div>
-                            <div class="md:hidden absolute left-[21px] w-3 h-3 border-2 border-white dark:border-zedecks-dark bg-gray-300 dark:bg-gray-600 rounded-full group-hover:bg-purple-500 group-hover:shadow-[0_0_15px_rgba(168,85,247,0.6)] transition-all z-10 mt-2"></div>
-
-                            <div class="md:w-[45%] w-full pl-16 md:pl-0 text-left md:text-right">
-                                <span class="text-gray-500 group-hover:text-purple-500 font-black tracking-widest uppercase text-[10px] block mb-2 transition-colors mt-1.5">Novembro de 2024</span>
-                                <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">Decisão de Escala</h3>
-                                <p class="text-gray-600 dark:text-gray-400 font-light text-sm bg-white/10 dark:bg-white/5 md:bg-transparent md:dark:bg-transparent backdrop-blur-xl md:backdrop-blur-none p-5 md:p-0 rounded-2xl border border-gray-200/50 dark:border-white/5 md:border-transparent md:dark:border-transparent">
+                    <!-- Milestone 3 -->
+                    <div class="relative flex items-center justify-start md:justify-between w-full mb-32 timeline-node group">
+                        <div class="hidden md:block md:w-[42%]"></div>
+                        <div class="absolute left-8 md:left-1/2 w-6 h-6 rounded-full border-4 border-white dark:border-zedecks-dark bg-gray-200 dark:bg-gray-800 md:-ml-3 z-20 transition-all duration-500 timeline-dot">
+                            <div class="absolute inset-0 rounded-full bg-tech-blue opacity-0 scale-50 transition-all duration-700 dot-inner shadow-[0_0_20px_rgba(37,99,235,0.8)]"></div>
+                        </div>
+                        <div class="w-full md:w-[42%] pl-20 md:pl-0">
+                            <div class="timeline-card p-8 rounded-3xl border border-gray-200/50 dark:border-white/5 bg-white/40 dark:bg-white/5 backdrop-blur-2xl hover:border-tech-blue/30 transition-all duration-500">
+                                <span class="text-tech-blue font-black tracking-widest uppercase text-[10px] block mb-4">Novembro de 2024</span>
+                                <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Decisão de Escala</h3>
+                                <p class="text-gray-600 dark:text-gray-400 font-light leading-relaxed">
                                     Criação das bases da Zedecks com foco em marketing tecnológico e software enterprise B2B.
                                 </p>
                             </div>
-                            <div class="hidden md:block md:w-[45%]"></div>
                         </div>
+                    </div>
 
-                        <!-- Item 4 -->
-                        <div class="relative flex items-center md:items-start md:justify-between w-full pipeline-stage group">
-                            <div class="hidden md:flex absolute left-1/2 w-4 h-4 border-2 border-white dark:border-zedecks-dark bg-tech-blue rounded-full ml-[-0.4375rem] shadow-[0_0_15px_rgba(37,99,235,0.6)] transition-all z-10 group-hover:scale-125 mt-2"></div>
-                            <div class="md:hidden absolute left-[19px] w-4 h-4 border-2 border-white dark:border-zedecks-dark bg-tech-blue rounded-full shadow-[0_0_15px_rgba(37,99,235,0.6)] transition-all z-10 group-hover:scale-125 mt-2"></div>
-
-                            <div class="hidden md:block md:w-[45%]"></div>
-                            <div class="md:w-[45%] w-full pl-16 md:pl-0 text-left">
-                                <span class="text-tech-blue font-black tracking-widest uppercase text-[10px] block mb-2 mt-1.5">Março de 2025</span>
-                                <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">Fundação da Empresa-Mãe</h3>
-                                <p class="text-gray-600 dark:text-gray-400 font-light text-sm bg-white/10 dark:bg-white/5 md:bg-transparent md:dark:bg-transparent backdrop-blur-xl md:backdrop-blur-none p-5 md:p-0 rounded-2xl border border-gray-200/50 dark:border-white/5 md:border-transparent md:dark:border-transparent">
-                                    A Zedecks IT torna-se a base corporativa orquestradora da INF. TECH e de todas as suas submarcas.
-                                </p>
+                    <!-- Milestone 4 -->
+                    <div class="relative flex items-center justify-start md:justify-between w-full mb-32 timeline-node group">
+                        <div class="w-full md:w-[42%] pl-20 md:pl-0 md:text-right order-2 md:order-1">
+                            <div class="timeline-card p-[2px] rounded-3xl bg-gradient-to-br from-tech-blue to-purple-600 shadow-2xl shadow-tech-blue/20">
+                                <div class="bg-white/10 dark:bg-zedecks-dark p-8 rounded-[22px] backdrop-blur-xl">
+                                    <span class="text-tech-blue font-black tracking-widest uppercase text-[10px] block mb-4">Março de 2025</span>
+                                    <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Fundação da Empresa-Mãe</h3>
+                                    <p class="text-gray-600 dark:text-gray-300 font-light leading-relaxed">
+                                        A Zedecks IT torna-se a base corporativa orquestradora da INF. TECH e de todas as suas submarcas.
+                                    </p>
+                                </div>
                             </div>
                         </div>
+                        <div class="absolute left-8 md:left-1/2 w-8 h-8 rounded-full border-4 border-white dark:border-zedecks-dark bg-tech-blue md:-ml-4 z-20 shadow-[0_0_25px_rgba(37,99,235,1)] timeline-dot active-now order-1 md:order-2">
+                             <div class="absolute inset-0 rounded-full bg-white animate-ping opacity-20"></div>
+                        </div>
+                        <div class="hidden md:block md:w-[42%] order-3"></div>
+                    </div>
 
-                        <!-- Item 5 -->
-                        <div class="relative flex items-center md:items-start md:justify-between w-full pipeline-stage group">
-                            <div class="hidden md:flex absolute left-1/2 w-3 h-3 border-2 border-white dark:border-zedecks-dark bg-gray-300 dark:bg-gray-600 rounded-full ml-[-0.3125rem] group-hover:bg-purple-500 group-hover:shadow-[0_0_15px_rgba(168,85,247,0.6)] transition-all z-10 mt-2"></div>
-                            <div class="md:hidden absolute left-[21px] w-3 h-3 border-2 border-white dark:border-zedecks-dark bg-gray-300 dark:bg-gray-600 rounded-full group-hover:bg-purple-500 group-hover:shadow-[0_0_15px_rgba(168,85,247,0.6)] transition-all z-10 mt-2"></div>
-
-                            <div class="md:w-[45%] w-full pl-16 md:pl-0 text-left md:text-right">
-                                <span class="text-gray-500 group-hover:text-purple-500 font-black tracking-widest uppercase text-[10px] block mb-2 transition-colors mt-1.5">Maio de 2025</span>
-                                <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">Consolidação Híbrida</h3>
-                                <p class="text-gray-600 dark:text-gray-400 font-light text-sm bg-white/10 dark:bg-white/5 md:bg-transparent md:dark:bg-transparent backdrop-blur-xl md:backdrop-blur-none p-5 md:p-0 rounded-2xl border border-gray-200/50 dark:border-white/5 md:border-transparent md:dark:border-transparent">
+                    <!-- Milestone 5 -->
+                    <div class="relative flex items-center justify-start md:justify-between w-full mb-32 timeline-node group">
+                        <div class="hidden md:block md:w-[42%]"></div>
+                        <div class="absolute left-8 md:left-1/2 w-6 h-6 rounded-full border-4 border-white dark:border-zedecks-dark bg-gray-200 dark:bg-gray-800 md:-ml-3 z-20 transition-all duration-500 timeline-dot">
+                            <div class="absolute inset-0 rounded-full bg-tech-blue opacity-0 scale-50 transition-all duration-700 dot-inner shadow-[0_0_20px_rgba(37,99,235,0.8)]"></div>
+                        </div>
+                        <div class="w-full md:w-[42%] pl-20 md:pl-0">
+                            <div class="timeline-card p-8 rounded-3xl border border-gray-200/50 dark:border-white/5 bg-white/40 dark:bg-white/5 backdrop-blur-2xl hover:border-tech-blue/30 transition-all duration-500">
+                                <span class="text-tech-blue font-black tracking-widest uppercase text-[10px] block mb-4">Maio de 2025</span>
+                                <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Consolidação Híbrida</h3>
+                                <p class="text-gray-600 dark:text-gray-400 font-light leading-relaxed">
                                     Escalabilidade em B2B combinando infraestrutura (Zedecks Host) e dev house unificada.
                                 </p>
                             </div>
-                            <div class="hidden md:block md:w-[45%]"></div>
                         </div>
+                    </div>
 
-                        <!-- Item 6: Glow Final -->
-                        <div class="relative flex items-center md:items-start md:justify-between w-full pipeline-stage group">
-                            <div class="hidden md:flex absolute left-1/2 w-6 h-6 border-2 border-white dark:border-zedecks-dark bg-white rounded-full ml-[-0.6875rem] shadow-[0_0_30px_rgba(37,99,235,0.8)] z-10 mt-1">
-                                <div class="w-full h-full rounded-full bg-tech-blue animate-ping opacity-60"></div>
-                            </div>
-                            <div class="md:hidden absolute left-[15px] w-6 h-6 border-2 border-white dark:border-zedecks-dark bg-white rounded-full shadow-[0_0_30px_rgba(37,99,235,0.8)] z-10 mt-1">
-                                <div class="w-full h-full rounded-full bg-tech-blue animate-ping opacity-60"></div>
-                            </div>
-
-                            <div class="hidden md:block md:w-[45%]"></div>
-                            <div class="md:w-[45%] w-full pl-20 md:pl-0 text-left">
-                                <div class="inline-block px-3 py-1 mb-3 rounded-md bg-tech-blue/10 border border-tech-blue/30 text-tech-blue font-black tracking-[0.2em] uppercase text-[10px] mt-0.5">Alvo Futuro</div>
-                                <h3 class="text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-gray-900 to-gray-500 dark:from-white dark:to-gray-400 mb-2">Janeiro de 2026</h3>
-                                <p class="text-gray-600 dark:text-gray-400 font-light text-sm bg-white/10 dark:bg-white/5 md:bg-transparent md:dark:bg-transparent backdrop-blur-xl md:backdrop-blur-none p-5 md:p-0 rounded-2xl border border-gray-200/50 dark:border-white/5 md:border-transparent md:dark:border-transparent">
+                    <!-- Milestone 6 -->
+                    <div class="relative flex items-center justify-start md:justify-between w-full timeline-node group">
+                        <div class="w-full md:w-[42%] pl-20 md:pl-0 md:text-right order-2 md:order-1">
+                            <div class="timeline-card p-8 rounded-3xl border border-dashed border-gray-300 dark:border-white/10 bg-transparent">
+                                <span class="text-gray-400 font-black tracking-widest uppercase text-[10px] block mb-4">Janeiro de 2026</span>
+                                <h3 class="text-2xl font-bold text-gray-400 dark:text-gray-500 mb-4">Alvo Futuro</h3>
+                                <p class="text-gray-500 dark:text-gray-600 font-light leading-relaxed italic">
                                     A Era da abstração. Lançamento de IA e gestão autônoma sobre a nossa espinha dorsal empresarial.
                                 </p>
                             </div>
                         </div>
+                        <div class="absolute left-8 md:left-1/2 w-6 h-6 rounded-full border-2 border-dashed border-tech-blue/50 bg-transparent md:-ml-3 z-20 timeline-dot order-1 md:order-2"></div>
+                        <div class="hidden md:block md:w-[42%] order-3"></div>
                     </div>
                 </div>
             </div>
@@ -672,14 +674,14 @@
                             </div>
 
                             <!-- Coluna 4: Social -->
-                            <div class="flex flex-col items-center lg:items-end text-center lg:text-right">
+                            <div class="flex flex-col items-center text-center">
                                 <h4 class="text-xs uppercase tracking-widest font-black text-tech-blue mb-6">Social
                                     Ecosystem</h4>
-                                <div class="flex gap-4 mb-6">
+                                <div class="grid grid-cols-3 gap-4 mb-6">
                                     <a href="https://facebook.com/zedecksit" target="_blank" rel="noopener noreferrer"
-                                        class="w-10 h-10 rounded-full border border-gray-200 dark:border-white/10 flex items-center justify-center text-gray-400 hover:text-tech-blue hover:border-tech-blue transition-all"
+                                        class="w-8 h-8 rounded-full border border-gray-200 dark:border-white/10 flex items-center justify-center text-gray-400 hover:text-tech-blue hover:border-tech-blue transition-all"
                                         aria-label="Facebook">
-                                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="currentColor"
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="currentColor"
                                             viewBox="0 0 24 24">
                                             <path
                                                 d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"
@@ -687,9 +689,9 @@
                                         </svg>
                                     </a>
                                     <a href="https://instagram.com/zedecksit" target="_blank" rel="noopener noreferrer"
-                                        class="w-10 h-10 rounded-full border border-gray-200 dark:border-white/10 flex items-center justify-center text-gray-400 hover:text-tech-blue hover:border-tech-blue transition-all"
+                                        class="w-8 h-8 rounded-full border border-gray-200 dark:border-white/10 flex items-center justify-center text-gray-400 hover:text-tech-blue hover:border-tech-blue transition-all"
                                         aria-label="Instagram">
-                                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="currentColor"
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="currentColor"
                                             viewBox="0 0 24 24">
                                             <path fill-rule="evenodd"
                                                 d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 011.772 1.153 4.902 4.902 0 011.153 1.772c.247.636.416 1.363.465 2.427.048 1.067.06 1.407.06 4.123v.08c0 2.643-.012 2.987-.06 4.043-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-1.153 1.772 4.902 4.902 0 01-1.772 1.153c-.636.247-1.363.416-2.427.465-1.067.048-1.407.06-4.123.06h-.08c-2.643 0-2.987-.012-4.043-.06-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-1.772-1.153 4.902 4.902 0 01-1.153-1.772c-.247-.636-.416-1.363-.465-2.427-.047-1.024-.06-1.379-.06-3.808v-.63c0-2.43.013-2.784.06-3.808.049-1.064.218-1.791.465-2.427a4.902 4.902 0 011.153-1.772A4.902 4.902 0 015.45 2.525c.636-.247 1.363-.416 2.427-.465C8.901 2.013 9.256 2 11.685 2h.63zm-.081 1.802h-.468c-2.456 0-2.784.011-3.807.058-.975.045-1.504.207-1.857.344-.467.182-.8.398-1.15.748-.35.35-.566.683-.748 1.15-.137.353-.3.882-.344 1.857-.047 1.023-.058 1.351-.058 3.807v.468c0 2.456.011 2.784.058 3.807.045.975.207 1.504.344 1.857.182.466.399.8.748 1.15.35.35.683.566 1.15.748.353.137.882.3 1.857.344 1.054.048 1.37.058 4.041.058h.08c2.597 0 2.917-.01 3.96-.058.976-.045 1.505-.207 1.858-.344.466-.182.8-.398 1.15-.748.35-.35.566-.683.748-1.15.137-.353.3-.882.344-1.857.048-1.055.058-1.37.058-4.041v-.08c0-2.597-.01-2.917-.058-3.96-.045-.976-.207-1.505-.344-1.858a3.097 3.097 0 00-.748-1.15 3.098 3.098 0 00-1.15-.748c-.353-.137-.882-.3-1.857-.344-1.023-.047-1.351-.058-3.807-.058zM12 6.865a5.135 5.135 0 110 10.27 5.135 5.135 0 010-10.27zm0 1.802a3.333 3.333 0 100 6.666 3.333 3.333 0 000-6.666zm5.338-3.205a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4z"
@@ -697,32 +699,32 @@
                                         </svg>
                                     </a>
                                     <a href="https://linkedin.com/company/zedecksit" target="_blank" rel="noopener noreferrer"
-                                        class="w-10 h-10 rounded-full border border-gray-200 dark:border-white/10 flex items-center justify-center text-gray-400 hover:text-tech-blue hover:border-tech-blue transition-all"
+                                        class="w-8 h-8 rounded-full border border-gray-200 dark:border-white/10 flex items-center justify-center text-gray-400 hover:text-tech-blue hover:border-tech-blue transition-all"
                                         aria-label="LinkedIn">
-                                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="currentColor"
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="currentColor"
                                             viewBox="0 0 24 24">
                                             <path
                                                 d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
                                         </svg>
                                     </a>
                                     <a href="https://youtube.com/@zedecksit" target="_blank" rel="noopener noreferrer"
-                                        class="w-10 h-10 rounded-full border border-gray-200 dark:border-white/10 flex items-center justify-center text-gray-400 hover:text-tech-blue hover:border-tech-blue transition-all"
+                                        class="w-8 h-8 rounded-full border border-gray-200 dark:border-white/10 flex items-center justify-center text-gray-400 hover:text-tech-blue hover:border-tech-blue transition-all"
                                         aria-label="YouTube">
-                                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
                                             <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
                                         </svg>
                                     </a>
                                     <a href="https://tiktok.com/@zedecksit" target="_blank" rel="noopener noreferrer"
-                                        class="w-10 h-10 rounded-full border border-gray-200 dark:border-white/10 flex items-center justify-center text-gray-400 hover:text-tech-blue hover:border-tech-blue transition-all"
+                                        class="w-8 h-8 rounded-full border border-gray-200 dark:border-white/10 flex items-center justify-center text-gray-400 hover:text-tech-blue hover:border-tech-blue transition-all"
                                         aria-label="TikTok">
-                                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
                                             <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.27 8.27 0 0 0 4.84 1.56V6.79a4.85 4.85 0 0 1-1.07-.1z"/>
                                         </svg>
                                     </a>
                                     <a href="https://x.com/zedecksit" target="_blank" rel="noopener noreferrer"
-                                        class="w-10 h-10 rounded-full border border-gray-200 dark:border-white/10 flex items-center justify-center text-gray-400 hover:text-tech-blue hover:border-tech-blue transition-all"
+                                        class="w-8 h-8 rounded-full border border-gray-200 dark:border-white/10 flex items-center justify-center text-gray-400 hover:text-tech-blue hover:border-tech-blue transition-all"
                                         aria-label="X (Twitter)">
-                                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
                                             <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
                                         </svg>
                                     </a>

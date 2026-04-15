@@ -268,6 +268,69 @@ initCinematicSection("#contato", (tl, section) => {
         }, "-=0.8");
 });
 
+// 6. LINHA DO TEMPO (v4.3.0) - Odisseia Arquitetónica
+function initTimelineOdissey() {
+    const section = document.querySelector('#timeline-odyssey');
+    if (!section) return;
+
+    // A. Linha de Progresso (Desenho Vertical)
+    gsap.to("#timeline-progress-line", {
+        height: "100%",
+        ease: "none",
+        scrollTrigger: {
+            trigger: "#timeline-odyssey .relative.max-w-5xl",
+            start: "top 60%",
+            end: "bottom 80%",
+            scrub: 1.5
+        }
+    });
+
+    // B. Animação de cada Nó (Dot + Card)
+    const nodes = document.querySelectorAll('.timeline-node');
+    nodes.forEach((node, index) => {
+        const dot = node.querySelector('.timeline-dot');
+        const dotInner = node.querySelector('.dot-inner');
+        const card = node.querySelector('.timeline-card');
+        const isLeft = node.querySelector('.md\\:text-right'); // Identifica cartões à esquerda no desktop
+
+        const nodeTl = gsap.timeline({
+            scrollTrigger: {
+                trigger: node,
+                start: "top 75%",
+                toggleActions: "play none none reverse"
+            }
+        });
+
+        // 1. Activar Dot (Expande e acende)
+        nodeTl.to(dot, { 
+            borderColor: "rgba(37, 99, 235, 1)", 
+            duration: 0.8, 
+            ease: "power2.out" 
+        });
+        
+        if (dotInner) {
+            nodeTl.to(dotInner, { 
+                scale: 1, 
+                opacity: 1, 
+                duration: 1, 
+                ease: "back.out(2)" 
+            }, "-=0.4");
+        }
+
+        // 2. Revelar Card
+        nodeTl.from(card, {
+            x: isLeft ? -100 : 100, // Direção baseada na lateral
+            opacity: 0,
+            scale: 0.9,
+            duration: 1.5,
+            ease: "power4.out"
+        }, "-=0.8");
+    });
+}
+
+// Iniciar Odisseia
+initTimelineOdissey();
+
 initCinematicSection("footer", (tl, section) => {
     tl.from(".container > div > div", {
         y: 30, opacity: 0, duration: 1, stagger: 0.1, ease: "power3.out"
