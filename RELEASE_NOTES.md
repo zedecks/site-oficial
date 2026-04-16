@@ -4,19 +4,55 @@ Este ficheiro regista a evolução diária do ecossistema digital da Zedecks IT.
 
 ---
 
-## 🌟 [v0.1.7] - 2026-04-15 (Higiene Digital & Sanitização "Dogma Zedecks")
+## 🌟 [v0.1.9] - 2026-04-16 (ZedecksNotifier & Elite User Feedback)
+ 
+ ### ✨ Adicionado
+ - **ZedecksNotifier (Elite Feedback):** Implementação de um sistema global de notificações *glassmorphic* ultra-premium, eliminando o uso de `alert()` genéricos do browser em todo o ecossistema.
+ - **Glassmorphism High-Fidelity:** Toasts com desfoque de fundo profundo (`backdrop-blur-xl`), bordas de cristal e sombreados sutis para feedback visual de alta fidelidade.
+ - **GSAP Animation Engine:** Notificações animadas com transições de entrada elásticas (*Elastic.out*), empilhamento automático e *auto-dismissal* inteligente.
+ - **Persistent Error Handling:** Diferenciação visual entre sucessos (emerald/tech-blue) e erros críticos de segurança (firewall alerts).
+ 
+ ### 🔄 Alterado
+ - **Refatoração de Comunicação:** Migração total da lógica de feedback em `js/app_motion.js`. Agora todas as respostas de submissão de formulários utilizam a nova API `window.ZedecksNotifier`.
+ - **Arquitetura de Scripts:** Injeção estratégica do utilitário `zedecks_notifier.js` antes do motor de movimento em todas as páginas do projeto.
+ 
+ ### 🔧 Corrigido
+ - **UX Não Obstrutiva:** Eliminação total das janelas modais nativas do sistema (`alert`), garantindo que o fluxo do utilizador não seja interrompido por pop-ups cinzentos.
+ 
+ ---
+ 
+ ## 🌟 [v0.1.8] - 2026-04-16 (Portfolio Ultra-Premium & Digital Ether)
 
-### 🧹 Limpeza & Otimização
-- **Unificação Linguística:** Realizada a padronização meticulosa de todos os ficheiros HTML (`index`, `sobre-nos`, `solucoes`, `hosting`, `portfolio`) para a tag `lang="pt-MZ"`, assegurando conformidade com o mercado moçambicano.
-- **Higiene do Cabeçalho:** Remoção de comentários redundantes e tags duplicadas (como a dupla inclusão do `particles.js`) em múltiplos ficheiros, reduzindo o ruído estrutural.
-- **Eficiência de Navegação:** Refatorização dos links internos no ecossistema. Âncoras que apontavam para `index.html#hash` dentro da própria página principal foram simplificadas para `#hash`, eliminando recarregamentos desnecessários do browser e suavizando o fluxo de navegação single-page. Adicionalmente, o botão "Ver Arquivo Completo" no showcase de portfólio foi redirecionado para a página dedicada `portfolio.html`.
+### ✨ Adicionado
+- **Showcase Ultra-Premium:** Implementaçao de uma experiência imersiva em `portfolio.html` com foco em autoridade B2B e segmentação B2C.
+- **Micro-interações de Elite:** Lógica de **Magnetic Hover** em CTAs e Manchetes que reagem dinamicamente ao cursor.
+- **Spotlight Glow System:** Efeito de iluminação táctil nos cards de projeto que segue o movimento do rato sobre o "vidro" (glassmorphism).
+- **Digital Ether Background:** Adição de elementos de paralaxe sutil (Ether Orbs) que criam profundidade visual 3D durante o scroll.
+- **Cinematic Reveal:** Sequenciamento avançado via GSAP para entrada de elementos e animações de filtragem elásticas.
+- **WhatsApp Contextual:** Links de conversão com mensagens pré-configuradas para identificação de leads do portfólio.
 
-### 🛡️ Segurança & Auditoria
-- **Links Blindados:** Auditoria completa de todos os links externos e sociais. Garantida a presença obrigatória do atributo `rel="noopener noreferrer"` em todos os destinos de saída para proteção contra ataques de *reverse tabnabbing*.
-- **Silenciamento de Debug:** Limpeza profunda no motor `js/app_motion.js`. Eliminados todos os `console.log`, `console.error` e `console.warn` de desenvolvimento, resultando numa consola de browser limpa e profissional.
+### 🔄 Alterado
+- **Motor de Interação (v0.1.8-fix):** Refinamento do `js/app_motion.js` com física de movimento otimizada. Aumento do *damping* (0.8s) para eliminar trepidação (*jitter*) em monitores de alta frequência (120Hz+).
+- **Navegação Inteligente:** Portfólio agora comunica com a Homepage via parâmetros URL (`?contact=briefing`), garantindo abertura automática do formulário correto após o clique.
+- **Arquitetura de Camadas:** Implementação do `#dogma-bg-system` com isolamento total de eventos (`pointer-events: none`), garantindo que o éter digital não bloqueie a usabilidade da interface.
 
 ### 🔧 Corrigido
-- **Integridade de Roteamento:** Correção de um erro sintático na lógica de submissão de formulários após a remoção dos logs, garantindo que o processamento PHP e as notificações de erro continuam operacionais.
+- **Restauração de Interatividade:** Correção tática de `z-index` e fluxos de eventos que impediam cliques em botões e filtros no portfólio.
+- **Limpeza de Console:** Silenciamento de avisos de elementos não encontrados em páginas secundárias.
+
+---
+
+## 🌟 [v0.1.7] - 2026-04-15 (Higiene Digital & Sanitização "Dogma Zedecks")
+
+### 🔄 Alterado
+- **Unificação Linguística:** Padronização de todos os ficheiros HTML para `lang="pt-MZ"`.
+- **Higiene Estrutural:** Remoção de comentários redundantes e tags duplicadas em todo o ecossistema.
+- **Eficiência de Navegação:** Refatorização de links internos (âncoras relativas) e redirecionamento do botão de portfólio na index para `portfolio.html`.
+- **Segurança de Saída:** Auditoria de links externos com adição mandatória de `rel="noopener noreferrer"`.
+- **Silenciamento de Debug:** Limpeza de todos os `console.log/warn/error` em `js/app_motion.js`.
+
+### 🔧 Corrigido
+- **Integridade de Roteamento:** Correção de erro sintático na lógica de submissão de formulários pós-sanitização.
 
 ---
 

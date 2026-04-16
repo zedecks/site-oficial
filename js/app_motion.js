@@ -703,7 +703,10 @@ window.switchContactTab = function (tabId) {
     const panelContato = document.getElementById('panel-contato');
     const panelBriefing = document.getElementById('panel-briefing');
 
-    if (!btnContato || !btnBriefing || !panelContato || !panelBriefing) return;
+    if (!btnContato || !btnBriefing || !panelContato || !panelBriefing) {
+        console.warn('Elements for switchContactTab not found. This is expected if not on the Homepage.');
+        return;
+    }
 
     if (tabId === 'contato') {
         btnContato.className = "tab-contact-btn px-6 py-2 rounded-full text-sm font-bold bg-tech-blue text-white shadow-md transition-all active:scale-95";
@@ -797,13 +800,12 @@ window.sendZedecksForm = async function (formType, formElement) {
         const result = await response.json();
 
         if (!result.success || !response.ok) {
-            alert("Aviso de Sistema [Zedecks Firewall]:\n" + (result.message || "A sua mensagem foi rejeitada pelo servidor."));
+            window.ZedecksNotifier.error("Zedecks Firewall", result.message || "A sua mensagem foi rejeitada pelos protocolos de segurança.");
         } else {
 
         }
     } catch (e) {
-
-        alert("Ocorreu uma falha nativa no servidor local de destino. A equipa foi notificada.");
+        window.ZedecksNotifier.error("Falha de Conexão", "Ocorreu uma falha na comunicação com o servidor. A nossa equipa técnica foi alertada automaticamente.");
     }
 
     submitBtn.innerHTML = ogText;
@@ -818,7 +820,7 @@ document.addEventListener('DOMContentLoaded', () => {
         leadForm.addEventListener('submit', async (e) => {
             e.preventDefault();
             await sendZedecksForm('Contato Rapido', leadForm);
-            alert('A sua mensagem foi canalisada para a Zedecks IT. Entraremos em contacto brevemente!');
+            window.ZedecksNotifier.success("Mensagem Recebida", "A sua mensagem foi canalisada para o nosso ecossistema. Entraremos em contacto brevemente!");
             leadForm.reset();
         });
     }
@@ -891,7 +893,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         await window.sendZedecksForm('Briefing Multistep', briefingForm);
 
-        alert('Briefing Submetido com Sucesso. A documentação do seu projeto foi entregue aos engenheiros e arquitetos da Zedecks IT com prioridade.');
+        window.ZedecksNotifier.success("Architectural Odyssey", "Briefing submetido com sucesso. Os nossos arquitetos já iniciaram a análise de viabilidade do seu projeto.");
         briefingForm.reset();
         currentStep = 0;
         updateBriefingUI();
@@ -983,5 +985,174 @@ function initDogmaParticles() {
 document.addEventListener('DOMContentLoaded', () => {
     initDogmaParticles();
     
-    // Re-inicializar em caso de mudança brusca de tema (opcional, partículas cor fixa)
+    // Iniciar Motor de Portfólio se estivermos na página correta
+    if (document.getElementById('projects-grid')) {
+        initPortfolioExperience();
+    }
 });
+
+/**
+ * --- PORTFOLIO EXPERIENCE ENGINE (v5.0.0) ---
+ * Gestão de filtragem dinâmica e animações imersivas GSAP.
+ */
+function initPortfolioExperience() {
+    const grid = document.getElementById('projects-grid');
+    const cards = document.querySelectorAll('.portfolio-card');
+    const filters = document.querySelectorAll('.portfolio-filter');
+
+    // 1. Reveal Inicial Portfólio
+    const portTl = gsap.timeline({ defaults: { ease: "power4.out" } });
+    
+    portTl.from(".hero-badge", { y: -20, opacity: 0, duration: 1.2 })
+          .from(".hero-line", { y: 50, opacity: 0, duration: 1.5, stagger: 0.2 }, "-=0.8")
+          .from("#hero-desc", { y: 30, opacity: 0, duration: 1.2 }, "-=1")
+          .from(".portfolio-filter", { y: 20, opacity: 0, duration: 0.8, stagger: 0.05 }, "-=0.8")
+          .from(cards, { 
+              y: 60, opacity: 0, duration: 1.2, stagger: 0.1, 
+              scrollTrigger: {
+                  trigger: grid,
+                  start: "top 85%"
+              }
+          }, "-=0.4");
+
+    // 2. Lógica de Filtragem (Dogma Fast-Switch)
+    filters.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const filter = btn.getAttribute('data-filter');
+
+            // Atualizar UI de Botões
+            filters.forEach(f => f.classList.remove('active', 'bg-tech-blue', 'text-white'));
+            filters.forEach(f => f.classList.add('border-gray-200', 'dark:border-white/10', 'dark:text-gray-400'));
+            
+            btn.classList.add('active', 'bg-tech-blue', 'text-white');
+            btn.classList.remove('border-gray-200', 'dark:border-white/10', 'dark:text-gray-400');
+
+            // Animar Saída -> Filtrar -> Animar Entrada
+            gsap.to(cards, {
+                scale: 0.9,
+                opacity: 0,
+                duration: 0.3,
+                stagger: 0.02,
+                onComplete: () => {
+                    cards.forEach(card => {
+                        const categories = card.getAttribute('data-category').split(' ');
+                        if (filter === 'all' || categories.includes(filter)) {
+                            card.classList.remove('hidden');
+                        } else {
+                            card.classList.add('hidden');
+                        }
+                    });
+
+                    // Reveal dos itens filtrados
+                    const visibleCards = Array.from(cards).filter(c => !c.classList.contains('hidden'));
+                    gsap.to(visibleCards, {
+                        scale: 1,
+                        opacity: 1,
+                        duration: 0.6,
+                        stagger: 0.08,
+                        ease: "back.out(1.2)"
+                    });
+                }
+            });
+        });
+    });
+
+    // 3. ScrollReveal para Case Highlight & CTA
+    initCinematicSection("section.bg-gray-50", (tl) => {
+        tl.from(".pipeline-stage h2, .pipeline-stage p", {
+            y: 40, opacity: 0, duration: 1.2, stagger: 0.2
+        })
+        .from(".grid-cols-2 > div", {
+            scale: 0.8, opacity: 0, duration: 1, stagger: 0.2
+        }, "-=0.8")
+        .from(".relative.pipeline-stage", {
+            x: 50, opacity: 0, duration: 1.5
+        }, "-=1");
+    });
+    
+    // 4. Iniciar Interações Ultra-Premium (v0.1.8)
+    initUltraPremiumInteractions();
+}
+
+/**
+ * --- ULTRA-PREMIUM INTERACTION ENGINE ---
+ * Lógica para Magnetic Buttons, Spotlight Glow e Paralaxe de Fundo.
+ */
+function initUltraPremiumInteractions() {
+    // A. Magnetic Effect (Dogma Physics)
+    const magneticElements = document.querySelectorAll('.magnetic-target');
+    
+    magneticElements.forEach(el => {
+        el.addEventListener('mousemove', (e) => {
+            const speed = el.getAttribute('data-magnetic-speed') || 0.35;
+            const rect = el.getBoundingClientRect();
+            // Usar coordenadas relativas consistentes
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+            const deltaX = (e.clientX - centerX) * speed;
+            const deltaY = (e.clientY - centerY) * speed;
+            
+            gsap.to(el, {
+                x: deltaX,
+                y: deltaY,
+                duration: 0.8, // Damping aumentado para v0.1.8-fix
+                ease: "power2.out", // Suavidade extra para ecrãs High-Refresh
+                overwrite: "auto"
+            });
+        });
+
+        el.addEventListener('mouseleave', () => {
+            gsap.to(el, {
+                x: 0,
+                y: 0,
+                duration: 1.2, // Retorno mais elegante (Dogma Physics)
+                ease: "elastic.out(1.1, 0.4)",
+                overwrite: "auto"
+            });
+        });
+    });
+
+    // B. Spotlight Glow for Cards
+    const glowContainers = document.querySelectorAll('.glow-container');
+    
+    glowContainers.forEach(container => {
+        container.addEventListener('mousemove', (e) => {
+            const rect = container.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            
+            container.style.setProperty('--x', `${x}px`);
+            container.style.setProperty('--y', `${y}px`);
+        });
+    });
+
+    // C. Digital Ether Background Parallax
+    const orbs = document.querySelectorAll(".ether-orb");
+    if (orbs.length > 0) {
+        gsap.to(orbs, {
+            y: (i) => (i + 1) * 80,
+            x: (i) => (i % 2 === 0) ? 30 : -30,
+            ease: "none",
+            scrollTrigger: {
+                trigger: "body",
+                start: "top top",
+                end: "bottom bottom",
+                scrub: 2 // Scrub mais lento para efeito flutuante
+            }
+        });
+    }
+
+    // D. Cinematic Case Parallax
+    if (document.querySelector('.aspect-video')) {
+        gsap.to(".aspect-video span", {
+            y: -30,
+            opacity: 0.3,
+            scrollTrigger: {
+                trigger: ".aspect-video",
+                start: "top 80%",
+                scrub: true
+            }
+        });
+    }
+}
+
