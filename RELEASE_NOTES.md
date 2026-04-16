@@ -4,7 +4,25 @@ Este ficheiro regista a evolução diária do ecossistema digital da Zedecks IT.
 
 ---
 
-## 🌟 [v0.1.9] - 2026-04-16 (ZedecksNotifier & Elite User Feedback)
+## 🌟 [v0.1.10] - 2026-04-16 (B2B Authority Portfolio & Interactive Showcase)
+
+ ### ✨ Adicionado
+ - **B2B Authority Redesign:** Reconstrução total do `portfolio.html` com uma arquitetura focada em autoridade técnica e conversão de leads empresariais.
+ - **Interactive Project Engine:** Sistema de filtragem dinâmica via GSAP que reorganiza os projetos instantaneamente por categoria (Sistemas, Automação, Mobile, Web).
+ - **High-Fidelity Mockups:** Integração de 4 novos ativos visuais de alta resolução para projetos estratégicos como ZStocky e Hub Corporativo.
+ - **Data-Driven Success:** Inclusão de métricas de impacto real nos cards de projeto (ex: "+120% conversão", "99.9% precisão").
+ - **Spotlight Interactivity:** Efeito de iluminação "Spotlight" reativo à posição do cursor, elevando a experiência táctil dos componentes glassmorphic.
+ 
+ ### 🔄 Alterado
+ - **Estratégia de Hero:** Headline reformulada para "Projetos que Transformam Empresas", alinhando a comunicação verbal com a ambição B2B.
+ - **UX de Filtros:** Migração de navegação externa para um sistema de controle de estado em página única, eliminando saltos de scroll desnecessários.
+ 
+ ### 🔧 Corrigido
+ - **SEO Audit:** Otimização de meta-tags e hierarquia de headers (H1-H3) para melhor indexação de casos de estudo.
+ 
+ ---
+
+ ## 🌟 [v0.1.9] - 2026-04-16 (ZedecksNotifier & Elite User Feedback)
  
  ### ✨ Adicionado
  - **ZedecksNotifier (Elite Feedback):** Implementação de um sistema global de notificações *glassmorphic* ultra-premium, eliminando o uso de `alert()` genéricos do browser em todo o ecossistema.
