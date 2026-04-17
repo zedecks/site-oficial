@@ -58,18 +58,18 @@ O ecossistema segue uma estrutura de "Raíz Limpa", otimizada para performance, 
 ### 🗺️ Mapa Visual
 ```mermaid
 graph TD
-    Root[Root /] --> Pages[Páginas Públicas .html]
-    Root --> Docs["docs / - Documentação Estratégica"]
-    Root --> Lab["lab / - Demos e Experimentos"]
-    Root --> Assets["assets / - Recursos Visuais"]
-    Root --> JS["js / - Lógica de Negócio"]
-    Root --> PHP["php / - Backend Microservices"]
-    Root --> Src["src / - Código Fonte"]
+    Root["Root /"] --> Pages["Páginas Públicas (.html)"]
+    Root --> Docs["docs/ (Documentação)"]
+    Root --> Lab["lab/ (Demos e Experimentos)"]
+    Root --> Assets["assets/ (Recursos Visuais)"]
+    Root --> JS["js/ (Lógica de Negócio)"]
+    Root --> PHP["php/ (Backend Microservices)"]
+    Root --> Src["src/ (Código Fonte)"]
 
-    Docs --> Philo[FILOSOFIA_ZEDECKS.md]
-    Docs --> Release[RELEASE_NOTES.md]
-    Lab --> Demo[demo-notification.html]
-    Lab --> Scratch["scratch / - Dev Tools"]
+    Docs --> Philo["FILOSOFIA_ZEDECKS.md"]
+    Docs --> Release["RELEASE_NOTES.md"]
+    Lab --> Demo["demo-notification.html"]
+    Lab --> Scratch["scratch/ (Dev Tools)"]
 ```
 
 ### 📦 Estrutura de Diretórios
