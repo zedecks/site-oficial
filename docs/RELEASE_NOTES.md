@@ -4,6 +4,23 @@ Este ficheiro regista a evolução diária do ecossistema digital da Zedecks IT.
 
 ---
 
+## 🌟 [v0.2.1] - 2026-04-17 (Responsive Stability & Breakpoint Refinement)
+
+ ### ✨ Adicionado
+ - **Responsive Stabilization (v2.1.0):** Eliminação sistémica de sobreposições de layout em dispositivos móveis através de um novo regime de espaçamento vertical.
+ - **Breakpoint Refinement (lg+ Transition):** Migração do menu desktop e das grelhas de duas colunas para o breakpoint `lg` (1024px), garantindo uma experiência estável em tablets e janelas redimensionadas.
+ - **Anchor Navigation Precision:** Implementação de `scroll-padding-top` no `:root` para garantir que a navegação por âncoras não esconda títulos sob o cabeçalho fixo.
+ 
+ ### 🔄 Alterado
+ - **Fluid Section Padding:** Otimização dos paddings superiores (`pt-32` a `pt-44` no mobile) para compensar fisicamente a altura do cabeçalho fixo (Sticky Header).
+ - **Marquee Breathing Room:** Aumento do espaçamento vertical na seção de tecnologias para evitar "invasões" visuais entre blocos de conteúdo.
+
+ ### 🔧 Corrigido
+ - **GSAP Synchronization:** Injeção de `ScrollTrigger.refresh()` global para recalcular disparos de animação após ajustes de altura do layout.
+ - **Desktop Hamburger Bug:** Correção da visibilidade do botão de menu mobile em resoluções ultra-desktop através de utilitários `!important`.
+
+ ---
+
 ## 🌟 [v0.2.0] - 2026-04-17 (SEO-First & Clean Root Architecture)
 
  ### ✨ Adicionado

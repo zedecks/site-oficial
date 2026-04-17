@@ -421,6 +421,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- Init Hero 3D Carousel (v2.0.2) ---
     initHeroCarousel();
+    // --- Global Refresh (v4.3.5) ---
+    // Recalcular gatilhos após ajustes de layout responsivo
+    ScrollTrigger.refresh();
 });
 
 // --- Hero Carousel Controller (v2.0.2 Quantum Transition) ---
