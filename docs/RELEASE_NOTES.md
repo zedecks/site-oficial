@@ -4,7 +4,25 @@ Este ficheiro regista a evolução diária do ecossistema digital da Zedecks IT.
 
 ---
 
-## 🌟 [v0.1.10] - 2026-04-16 (B2B Authority Portfolio & Interactive Showcase)
+## 🌟 [v0.2.0] - 2026-04-17 (SEO-First & Clean Root Architecture)
+
+ ### ✨ Adicionado
+ - **SEO & GEO Global Strategy:** Implementação completa de Meta Tags Open Graph e Twitter Cards em todo o ecossistema (`index`, `solucoes`, `hosting`, `portfolio`, `sobre-nos`).
+ - **Structured Data (Schema.org):** Injeção de dados estruturados JSON-LD (`Organization`, `Service`, `Product`) para maximizar a visibilidade e citabilidade por motores de IA (ChatGPT, Gemini, Perplexity).
+ - **Arquitetura "Clean Root":** Reorganização sistemática do diretório raíz com criação de espaços isolados para Documentação e Laboratório.
+ - **Acessibilidade Universal:** Sincronização mandatória de atributos `alt` em todos os ativos visuais, incluindo bandeiras de geolocalização.
+ - **Digital Assets:** Geração e integração de Social Preview image premium (`og-image.png`) alinhada ao design dogma.
+
+ ### 🔄 Alterado
+ - **Governança de Diretórios:** Migração de recursos de demonstração (`demo-notification.html`) e documentação interna (`FILOSOFIA_ZEDECKS.md`, `RELEASE_NOTES.md`) para os novos diretórios `/lab` e `/docs`.
+ - **Otimização de Root:** Purificação da raíz do projeto, mantendo apenas ficheiros essenciais de execução e configuração.
+
+ ### 🔧 Corrigido
+ - **Higiene Estrutural:** Eliminação de diretórios órfãos e redundantes (`assets/icons`, `assets/img`) identificados na auditoria técnica.
+
+ ---
+
+ ## 🌟 [v0.1.10] - 2026-04-16 (B2B Authority Portfolio & Interactive Showcase)
 
  ### ✨ Adicionado
  - **B2B Authority Redesign:** Reconstrução total do `portfolio.html` com uma arquitetura focada em autoridade técnica e conversão de leads empresariais.

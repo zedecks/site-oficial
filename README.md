@@ -5,7 +5,7 @@
   
   **Arquitetura de Alta Performance | Soluções Tecnológicas | Branding Cinematográfico**
   
-  [![Versão](https://img.shields.io/badge/Versão-v0.1.0_Feature-FFD700?style=for-the-badge&logo=appveyor)](#)
+  [![Versão](https://img.shields.io/badge/Versão-v0.2.0_Standard-FFD700?style=for-the-badge&logo=appveyor)](#)
   [![Status](https://img.shields.io/badge/Status-Estável-00FF00?style=for-the-badge)](#)
   [![Localização](https://img.shields.io/badge/Nampula-Moçambique-e91111?style=for-the-badge)](#)
 </div>
