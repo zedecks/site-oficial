@@ -1,0 +1,20 @@
+# Zedecks IT - Digital Ecosystem Robots Control
+# Purpose: Prevent indexing of internal docs, demos and system folders.
+
+User-agent: *
+
+# Disallow crawling of internal/system directories
+Disallow: /docs/
+Disallow: /lab/
+Disallow: /php/
+Disallow: /src/
+Disallow: /.agent/
+Disallow: /node_modules/
+Disallow: /scripts/
+
+# Allow indexing of main project assets
+Allow: /assets/images/
+Allow: /dist/
+
+# Sitemap location
+Sitemap: https://zedecks.com/sitemap.xml

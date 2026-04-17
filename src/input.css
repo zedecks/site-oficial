@@ -23,6 +23,50 @@
   .btn-outline {
     @apply border border-tech-blue/50 bg-transparent text-gray-900 dark:text-white font-grotesk font-bold rounded-full transition-all duration-300 hover:bg-tech-blue hover:text-zedecks-dark hover:border-tech-blue;
   }
+
+  /* --- ZEDECKS NOTIFIER (v1.0.0) --- */
+  .zedecks-notification-container {
+    @apply fixed top-6 right-6 z-[9999] flex flex-col gap-4 pointer-events-none w-full max-w-[400px] px-4 md:px-0;
+  }
+
+  .zedecks-toast {
+    @apply pointer-events-auto relative overflow-hidden rounded-2xl border p-5 backdrop-blur-2xl transition-all duration-500 shadow-2xl flex gap-4 items-start;
+    @apply bg-white/90 border-gray-200 text-gray-900 dark:bg-zedecks-dark/90 dark:border-white/10 dark:text-white;
+    transform: translateX(100%);
+    opacity: 0;
+  }
+
+  .zedecks-toast-success {
+    @apply border-tech-blue/40 shadow-[0_10px_40px_rgba(0,194,255,0.15)];
+  }
+
+  .zedecks-toast-error {
+    @apply border-red-500/40 shadow-[0_10px_40px_rgba(239,68,68,0.15)];
+  }
+
+  .zedecks-toast-info {
+    @apply border-blue-500/40 shadow-[0_10px_40px_rgba(59,130,246,0.15)];
+  }
+
+  .zedecks-toast-icon {
+    @apply w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-transform duration-500;
+  }
+
+  .zedecks-toast-success .zedecks-toast-icon { @apply bg-tech-blue/10 text-tech-blue; }
+  .zedecks-toast-error .zedecks-toast-icon { @apply bg-red-500/10 text-red-500; }
+  .zedecks-toast-info .zedecks-toast-icon { @apply bg-blue-500/10 text-blue-500; }
+
+  .zedecks-toast-content { @apply flex flex-col gap-1; }
+  .zedecks-toast-title { @apply font-grotesk font-bold text-lg leading-tight; }
+  .zedecks-toast-message { @apply text-sm text-gray-600 dark:text-gray-400 font-medium; }
+
+  .zedecks-toast-close {
+    @apply absolute top-3 right-3 p-1.5 rounded-lg opacity-40 hover:opacity-100 hover:bg-gray-100 dark:hover:bg-white/5 transition-all;
+  }
+
+  .zedecks-toast-progress {
+    @apply absolute bottom-0 left-0 h-1 bg-current opacity-20 transition-all duration-[linear];
+  }
 }
 
 @layer utilities {

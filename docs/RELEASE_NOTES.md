@@ -4,6 +4,95 @@ Este ficheiro regista a evolução diária do ecossistema digital da Zedecks IT.
 
 ---
 
+## 🌟 [v0.2.0] - 2026-04-17 (SEO-First & Clean Root Architecture)
+
+ ### ✨ Adicionado
+ - **SEO & GEO Global Strategy:** Implementação completa de Meta Tags Open Graph e Twitter Cards em todo o ecossistema (`index`, `solucoes`, `hosting`, `portfolio`, `sobre-nos`).
+ - **Structured Data (Schema.org):** Injeção de dados estruturados JSON-LD (`Organization`, `Service`, `Product`) para maximizar a visibilidade e citabilidade por motores de IA (ChatGPT, Gemini, Perplexity).
+ - **Arquitetura "Clean Root":** Reorganização sistemática do diretório raíz com criação de espaços isolados para Documentação e Laboratório.
+ - **Acessibilidade Universal:** Sincronização mandatória de atributos `alt` em todos os ativos visuais, incluindo bandeiras de geolocalização.
+ - **Digital Assets:** Geração e integração de Social Preview image premium (`og-image.png`) alinhada ao design dogma.
+ - **Escudos de Invisibilidade:** Implementação de `robots.txt` para governança de indexação e `.htaccess` para proteção profunda do servidor (bloqueio de browsing e arquivos sensíveis).
+
+ ### 🔄 Alterado
+ - **Governança de Diretórios:** Migração de recursos de demonstração (`demo-notification.html`) e documentação interna (`FILOSOFIA_ZEDECKS.md`, `RELEASE_NOTES.md`) para os novos diretórios `/lab` e `/docs`.
+ - **Otimização de Root:** Purificação da raíz do projeto, mantendo apenas ficheiros essenciais de execução e configuração.
+
+ ### 🔧 Corrigido
+ - **Higiene Estrutural:** Eliminação de diretórios órfãos e redundantes (`assets/icons`, `assets/img`) identificados na auditoria técnica.
+
+ ---
+
+ ## 🌟 [v0.1.10] - 2026-04-16 (B2B Authority Portfolio & Interactive Showcase)
+
+ ### ✨ Adicionado
+ - **B2B Authority Redesign:** Reconstrução total do `portfolio.html` com uma arquitetura focada em autoridade técnica e conversão de leads empresariais.
+ - **Interactive Project Engine:** Sistema de filtragem dinâmica via GSAP que reorganiza os projetos instantaneamente por categoria (Sistemas, Automação, Mobile, Web).
+ - **High-Fidelity Mockups:** Integração de 4 novos ativos visuais de alta resolução para projetos estratégicos como ZStocky e Hub Corporativo.
+ - **Data-Driven Success:** Inclusão de métricas de impacto real nos cards de projeto (ex: "+120% conversão", "99.9% precisão").
+ - **Spotlight Interactivity:** Efeito de iluminação "Spotlight" reativo à posição do cursor, elevando a experiência táctil dos componentes glassmorphic.
+ 
+ ### 🔄 Alterado
+ - **Estratégia de Hero:** Headline reformulada para "Projetos que Transformam Empresas", alinhando a comunicação verbal com a ambição B2B.
+ - **UX de Filtros:** Migração de navegação externa para um sistema de controle de estado em página única, eliminando saltos de scroll desnecessários.
+ 
+ ### 🔧 Corrigido
+ - **SEO Audit:** Otimização de meta-tags e hierarquia de headers (H1-H3) para melhor indexação de casos de estudo.
+ 
+ ---
+
+ ## 🌟 [v0.1.9] - 2026-04-16 (ZedecksNotifier & Elite User Feedback)
+ 
+ ### ✨ Adicionado
+ - **ZedecksNotifier (Elite Feedback):** Implementação de um sistema global de notificações *glassmorphic* ultra-premium, eliminando o uso de `alert()` genéricos do browser em todo o ecossistema.
+ - **Glassmorphism High-Fidelity:** Toasts com desfoque de fundo profundo (`backdrop-blur-xl`), bordas de cristal e sombreados sutis para feedback visual de alta fidelidade.
+ - **GSAP Animation Engine:** Notificações animadas com transições de entrada elásticas (*Elastic.out*), empilhamento automático e *auto-dismissal* inteligente.
+ - **Persistent Error Handling:** Diferenciação visual entre sucessos (emerald/tech-blue) e erros críticos de segurança (firewall alerts).
+ 
+ ### 🔄 Alterado
+ - **Refatoração de Comunicação:** Migração total da lógica de feedback em `js/app_motion.js`. Agora todas as respostas de submissão de formulários utilizam a nova API `window.ZedecksNotifier`.
+ - **Arquitetura de Scripts:** Injeção estratégica do utilitário `zedecks_notifier.js` antes do motor de movimento em todas as páginas do projeto.
+ 
+ ### 🔧 Corrigido
+ - **UX Não Obstrutiva:** Eliminação total das janelas modais nativas do sistema (`alert`), garantindo que o fluxo do utilizador não seja interrompido por pop-ups cinzentos.
+ 
+ ---
+ 
+ ## 🌟 [v0.1.8] - 2026-04-16 (Portfolio Ultra-Premium & Digital Ether)
+
+### ✨ Adicionado
+- **Showcase Ultra-Premium:** Implementaçao de uma experiência imersiva em `portfolio.html` com foco em autoridade B2B e segmentação B2C.
+- **Micro-interações de Elite:** Lógica de **Magnetic Hover** em CTAs e Manchetes que reagem dinamicamente ao cursor.
+- **Spotlight Glow System:** Efeito de iluminação táctil nos cards de projeto que segue o movimento do rato sobre o "vidro" (glassmorphism).
+- **Digital Ether Background:** Adição de elementos de paralaxe sutil (Ether Orbs) que criam profundidade visual 3D durante o scroll.
+- **Cinematic Reveal:** Sequenciamento avançado via GSAP para entrada de elementos e animações de filtragem elásticas.
+- **WhatsApp Contextual:** Links de conversão com mensagens pré-configuradas para identificação de leads do portfólio.
+
+### 🔄 Alterado
+- **Motor de Interação (v0.1.8-fix):** Refinamento do `js/app_motion.js` com física de movimento otimizada. Aumento do *damping* (0.8s) para eliminar trepidação (*jitter*) em monitores de alta frequência (120Hz+).
+- **Navegação Inteligente:** Portfólio agora comunica com a Homepage via parâmetros URL (`?contact=briefing`), garantindo abertura automática do formulário correto após o clique.
+- **Arquitetura de Camadas:** Implementação do `#dogma-bg-system` com isolamento total de eventos (`pointer-events: none`), garantindo que o éter digital não bloqueie a usabilidade da interface.
+
+### 🔧 Corrigido
+- **Restauração de Interatividade:** Correção tática de `z-index` e fluxos de eventos que impediam cliques em botões e filtros no portfólio.
+- **Limpeza de Console:** Silenciamento de avisos de elementos não encontrados em páginas secundárias.
+
+---
+
+## 🌟 [v0.1.7] - 2026-04-15 (Higiene Digital & Sanitização "Dogma Zedecks")
+
+### 🔄 Alterado
+- **Unificação Linguística:** Padronização de todos os ficheiros HTML para `lang="pt-MZ"`.
+- **Higiene Estrutural:** Remoção de comentários redundantes e tags duplicadas em todo o ecossistema.
+- **Eficiência de Navegação:** Refatorização de links internos (âncoras relativas) e redirecionamento do botão de portfólio na index para `portfolio.html`.
+- **Segurança de Saída:** Auditoria de links externos com adição mandatória de `rel="noopener noreferrer"`.
+- **Silenciamento de Debug:** Limpeza de todos os `console.log/warn/error` em `js/app_motion.js`.
+
+### 🔧 Corrigido
+- **Integridade de Roteamento:** Correção de erro sintático na lógica de submissão de formulários pós-sanitização.
+
+---
+
 ## 🌟 [v0.1.6] - 2026-04-15 (Odisséia Arquitetónica & Liderança B2B)
 
 ### ✨ Adicionado

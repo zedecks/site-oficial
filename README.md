@@ -5,7 +5,7 @@
   
   **Arquitetura de Alta Performance | Soluções Tecnológicas | Branding Cinematográfico**
   
-  [![Versão](https://img.shields.io/badge/Versão-v0.1.0_Feature-FFD700?style=for-the-badge&logo=appveyor)](#)
+  [![Versão](https://img.shields.io/badge/Versão-v0.2.0_Standard-FFD700?style=for-the-badge&logo=appveyor)](#)
   [![Status](https://img.shields.io/badge/Status-Estável-00FF00?style=for-the-badge)](#)
   [![Localização](https://img.shields.io/badge/Nampula-Moçambique-e91111?style=for-the-badge)](#)
 </div>
@@ -51,23 +51,49 @@ Adotamos um sistema de versionamento proprietário para garantir clareza e trans
 
 ---
 
-## 📂 Arquitetura Organizada
+## 📂 Arquitetura Padrão (Clean Root)
 
+O ecossistema segue uma estrutura de "Raíz Limpa", otimizada para performance, SEO e organização modular.
+
+### 🗺️ Mapa Visual
+```mermaid
+graph TD
+    Root["Root /"] --> Pages["Páginas Públicas (.html)"]
+    Root --> Docs["docs/ (Documentação)"]
+    Root --> Lab["lab/ (Demos e Experimentos)"]
+    Root --> Assets["assets/ (Recursos Visuais)"]
+    Root --> JS["js/ (Lógica de Negócio)"]
+    Root --> PHP["php/ (Backend Microservices)"]
+    Root --> Src["src/ (Código Fonte)"]
+
+    Docs --> Philo["FILOSOFIA_ZEDECKS.md"]
+    Docs --> Release["RELEASE_NOTES.md"]
+    Lab --> Demo["demo-notification.html"]
+    Lab --> Scratch["scratch/ (Dev Tools)"]
+```
+
+### 📦 Estrutura de Diretórios
 ```text
 📦 Zedecks-IT
- ┣ 📂 assets/
- ┃ ┣ 📂 images/    # Branding e assets visuais
- ┃ ┗ 📂 css/       # Output CSS compilado do Tailwind
- ┣ 📂 js/
- ┃ ┗ 📜 app_motion.js (O "Cérebro" do Movimento e Interações)
- ┣ 📂 php/
- ┃ ┗ 📜 process_mail.php (Duto Seguro para Contactos)
- ┣ 📂 scripts/
- ┃ ┣ 📜 sync_layout.js (Sincronizador de Header/Footer Global)
- ┃ ┗ 📜 inject_gsap.js (Injetor Seguro de Código GSAP)
- ┣ 📜 index.html (A Base do Ecossistema)
- ┣ 📜 RELEASE_NOTES.md (Registro Histórico)
- ┗ 📜 README.md (Este Centro de Comando)
+ ┣ 📂 assets/       # Branding e assets visuais (Imagens, CSS)
+ ┣ 📂 dist/         # Output otimizado (Tailwind compilado)
+ ┣ 📂 docs/         # Documentação e Histórico
+ ┃ ┣ 📜 FILOSOFIA_ZEDECKS.md
+ ┃ ┗ 📜 RELEASE_NOTES.md
+ ┣ 📂 js/           # Motores de Movimento e Interações (GSAP Core)
+ ┣ 📂 lab/          # Laboratório e Demos Técnicas
+ ┃ ┣ 📜 demo-notification.html
+ ┃ ┗ 📂 scratch/    # Scripts e ferramentas de desenvolvimento
+ ┣ 📂 php/          # Backend de Micro-Serviços (SMTP/Mail)
+ ┣ 📂 scripts/      # Scripts de build e utilitários de sistema
+ ┣ 📂 src/          # Códigos fonte originais (JS/CSS base)
+ ┣ 📜 index.html    # A Base do Ecossistema (Produção)
+ ┣ 📜 hosting.html  # Landing Page de Hosting
+ ┣ 📜 portfolio.html # Galeria de Projectos
+ ┣ 📜 sobre-nos.html # Identidade Corporativa
+ ┣ 📜 solucoes.html  # Portfólio de Serviços
+ ┣ 📜 package.json  # Gestão de dependências
+ ┗ 📜 README.md     # Este Centro de Comando
 ```
 
 ---
