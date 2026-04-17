@@ -12,6 +12,7 @@ Este ficheiro regista a evolução diária do ecossistema digital da Zedecks IT.
  - **Arquitetura "Clean Root":** Reorganização sistemática do diretório raíz com criação de espaços isolados para Documentação e Laboratório.
  - **Acessibilidade Universal:** Sincronização mandatória de atributos `alt` em todos os ativos visuais, incluindo bandeiras de geolocalização.
  - **Digital Assets:** Geração e integração de Social Preview image premium (`og-image.png`) alinhada ao design dogma.
+ - **Escudos de Invisibilidade:** Implementação de `robots.txt` para governança de indexação e `.htaccess` para proteção profunda do servidor (bloqueio de browsing e arquivos sensíveis).
 
  ### 🔄 Alterado
  - **Governança de Diretórios:** Migração de recursos de demonstração (`demo-notification.html`) e documentação interna (`FILOSOFIA_ZEDECKS.md`, `RELEASE_NOTES.md`) para os novos diretórios `/lab` e `/docs`.
