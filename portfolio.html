@@ -142,6 +142,52 @@
         .project-card:hover .monumental-title {
             color: #00c2ff;
         }
+
+        /* --- Portfolio Identity Badge (v0.3.0) --- */
+        .portfolio-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.5rem 1.25rem;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-blur: 12px;
+            -webkit-backdrop-blur: 12px;
+            border: 1px solid rgba(0, 194, 255, 0.2);
+            border-radius: 9999px;
+            margin-bottom: 2rem;
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        .portfolio-badge:hover {
+            background: rgba(0, 194, 255, 0.05);
+            border-color: rgba(0, 194, 255, 0.4);
+            box-shadow: 0 0 20px rgba(0, 194, 255, 0.1);
+        }
+
+        .badge-dot {
+            width: 6px;
+            height: 6px;
+            background: #00c2ff;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #00c2ff;
+            animation: pulse-dot 2s infinite;
+        }
+
+        @keyframes pulse-dot {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.5); opacity: 0.5; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .badge-text {
+            font-size: 10px;
+            font-weight: 900;
+            letter-spacing: 0.4em;
+            text-transform: uppercase;
+            color: #00c2ff;
+        }
     </style>
 </head>
 
@@ -315,6 +361,10 @@
     <main class="pt-32 relative z-10">
         <!-- Hero Section Cinematográfica -->
         <section class="pt-24 lg:pt-32 pb-24 container mx-auto px-6 text-center relative z-10">
+            <div class="portfolio-badge">
+                <span class="badge-dot"></span>
+                <span class="badge-text">Nosso Portfólio — Engenharia de Impacto</span>
+            </div>
             <h1 class="text-5xl md:text-8xl font-black mb-8 tracking-tighter leading-[1] max-w-5xl mx-auto">
                 Trabalhos de <span class="text-transparent bg-clip-text bg-gradient-to-r from-tech-blue to-blue-400">Alto Calibre.</span>
             </h1>
@@ -343,10 +393,10 @@
 
         <!-- Seção de Testemunhos — Circular Carousel (v0.3.0) -->
         <section class="container mx-auto px-6 mb-32">
-            <div style="display:flex;align-items:center;gap:1rem;margin-bottom:3rem;">
-                <span style="height:1px;width:3rem;background:#00c2ff;"></span>
-                <span style="font-size:10px;font-weight:900;letter-spacing:0.5em;text-transform:uppercase;color:#00c2ff;">Testemunhos Certificados</span>
-                <span style="height:1px;flex-grow:1;background:rgba(255,255,255,0.06);"></span>
+            <div style="display:flex;align-items:center;justify-content:center;gap:1.5rem;margin-bottom:3rem;">
+                <span style="height:1px;width:4rem;background:linear-gradient(to right, transparent, #00c2ff);"></span>
+                <span style="font-size:11px;font-weight:900;letter-spacing:0.4em;text-transform:uppercase;color:#00c2ff;">Testemunhos Certificados</span>
+                <span style="height:1px;width:4rem;background:linear-gradient(to left, transparent, #00c2ff);"></span>
             </div>
 
             <div id="testimonial-carousel" style="max-width:56rem;margin:0 auto;">
@@ -611,6 +661,15 @@
     <!-- JS Logic for Portfolio -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
+            // Animação da Badge (v0.3.0)
+            gsap.to('.portfolio-badge', {
+                opacity: 1,
+                y: 0,
+                duration: 1.2,
+                ease: "power4.out",
+                delay: 0.5
+            });
+
             const projects = [
                 {
                     id: 1,
