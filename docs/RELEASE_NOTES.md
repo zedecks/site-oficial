@@ -4,6 +4,55 @@ Este ficheiro regista a evolução diária do ecossistema digital da Zedecks IT.
 
 ---
 
+## 🌟 [v0.2.5] - 2026-04-18 (CTA Estratégico & Tipografia Unificada)
+
+ ### ✨ Adicionado
+ - **CTA Estratégico Centralizado:** Secção de fecho com dois CTAs — WhatsApp directo (verde #25D366) e Enviar Briefing (outline tech-blue) — com indicadores de confiança na base (Resposta <2h, 15+ Projectos, Nampula).
+
+ ### 🔄 Alterado
+ - **Tipografia Unificada:** Todos os títulos da página agora seguem o padrão do hero "Trabalhos de Alto Calibre" — `font-weight: 900`, `letter-spacing: -0.05em`, `line-height: 1`.
+ - **CTA Centralizado:** Migração do layout do CTA de alinhamento à esquerda para centralizado, com linhas decorativas simétricas e título na mesma escala monumental do hero (`text-5xl md:text-8xl`).
+
+ ---
+
+## 🌟 [v0.2.4] - 2026-04-18 (Circular Testimonials Carousel)
+
+ ### ✨ Adicionado
+ - **Circular Testimonials Carousel:** Implementação vanilla JS de carrossel circular 3D inspirado em componente React, com rotação `rotateY(±12deg)`, perspectiva de 1000px e empilhamento tridimensional de imagens.
+ - **Word-by-Word Animation:** Animação de texto onde cada palavra do testemunho aparece sequencialmente com desfoque progressivo (`blur(8px)` → `blur(0)`) e atraso incremental de 30ms.
+ - **Autoplay & Navigation:** Rotação automática a cada 5 segundos com suporte a setas de navegação e teclas ← →, parando o autoplay na interação manual.
+ - **Smart Photo Fallback:** Sistema automático onde o `src` aponta para `assets/images/testimonials/{nome}.jpg` com `onerror` fallback para avatares de iniciais coloridos. Basta colocar as fotos e dar F5.
+
+ ### 🔄 Alterado
+ - **Trilogia de Testemunhos:** Dados reais dos clientes — Nietzsche D'Crista Nicolau (Nicol Store), Justin P. Rui (Sabores da Terra), Agostinho Nronga (Zaizah Fragrances) — com cores de avatar extraídas dos logótipos oficiais.
+
+ ---
+
+## 🌟 [v0.2.3] - 2026-04-18 (Architectural Gallery & Spotlight)
+
+ ### ✨ Adicionado
+ - **Estética "Architectural Gallery":** Purificação total do portfólio para uma estética de Galeria de Arte/Arquitetura com linhas retas, tipografia monumental e simetria perfeita de retângulos.
+ - **Master Spotlight Effect:** Efeito imersivo de foco onde, ao pairar sobre um projecto, toda a grelha recua (`opacity: 0.15`, `grayscale`) deixando apenas o projecto activo em destaque pleno.
+ - **Gallery Frame System:** Molduras de precisão de 1px com `aspect-ratio: 16/9` rigoroso, preview em escala de cinza que ganha cor no hover, e logótipo como marcador de canto.
+
+ ### 🔧 Corrigido
+ - **Conflito CSS Crítico:** Resolução de sobreposição total do layout causada por duas definições conflitantes de `.project-card` e `.project-card:hover`. Unificação num único bloco CSS puro (Single Source of Truth).
+ - **Alinhamento de Cards:** Correcção de desalinhamento vertical entre os 3 cards via `display: flex; flex-direction: column; height: 100%` e `margin-top: auto` nas tech specs.
+
+ ---
+
+## 🌟 [v0.2.2] - 2026-04-17 (Portfolio Elite Trilogy & Asset Migration)
+
+ ### ✨ Adicionado
+ - **Trilogia de Elite:** Redução estratégica do portfólio a 3 projectos de alto calibre: Nicol Store (Sistemas), Sabores da Terra (Mobile) e Zaizah Fragrances (Web).
+ - **Asset Migration:** Migração dos logótipos de projectos da raiz para `assets/images/portfolio/` (zstocky.png, saboresdaterra.png, zaizah.png).
+
+ ### 🔄 Alterado
+ - **Preview Real Zaizah:** Substituição do placeholder Unsplash pela preview real `zaizahp.png` fornecida pelo cliente.
+ - **Versão do README:** Manutenção da regra de ouro — `vZ.Y` no README, patches apenas no RELEASE_NOTES.
+
+ ---
+
 ## 🌟 [v0.2.1] - 2026-04-17 (Responsive Stability & Breakpoint Refinement)
 
  ### ✨ Adicionado

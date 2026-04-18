@@ -60,31 +60,83 @@
             @apply bg-tech-blue text-white shadow-lg shadow-tech-blue/20;
         }
 
+        /* Architectural Gallery (v0.3.0) — Single Source of Truth */
         .project-card {
-            transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.6s ease;
+            transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+            border: 1px solid transparent;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
         }
 
         .project-card:hover {
-            transform: translateY(-12px) scale(1.01);
-            box-shadow: 0 40px 80px -20px rgba(0, 194, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.1);
+            transform: translateY(-8px);
+            z-index: 20;
         }
 
-        .glass-card {
-            @apply bg-white/5 backdrop-blur-xl border border-white/10 rounded-[2.5rem] overflow-hidden relative;
+        #portfolio-grid:hover .project-card {
+            opacity: 0.15;
+            filter: grayscale(1);
         }
 
-        .ferida-tag {
-            @apply px-3 py-1 bg-red-500/10 text-red-500 text-[10px] font-black uppercase tracking-widest rounded-full border border-red-500/20;
+        #portfolio-grid .project-card:hover {
+            opacity: 1;
+            filter: none;
         }
 
-        .category-badge {
-            @apply px-3 py-1 bg-tech-blue/10 text-tech-blue text-[10px] font-black uppercase tracking-widest rounded-full border border-tech-blue/20;
+        .gallery-frame {
+            position: relative;
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            margin-bottom: 2.5rem;
+            transition: border-color 0.7s ease;
         }
 
-        /* Dogma Grid Pattern Overlay */
-        .grid-overlay {
-            background-image: radial-gradient(circle at 2px 2px, rgba(255,255,255,0.05) 1px, transparent 0);
-            background-size: 40px 40px;
+        .project-card:hover .gallery-frame {
+            border-color: rgba(0, 194, 255, 0.3);
+        }
+
+        .gallery-frame img.gallery-preview {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(0.6);
+            transition: all 1s ease;
+        }
+
+        .project-card:hover .gallery-frame img.gallery-preview {
+            filter: grayscale(0);
+            transform: scale(1.05);
+        }
+
+        .gallery-logo-anchor {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            width: 2.5rem;
+            height: 2.5rem;
+            z-index: 10;
+            opacity: 0.25;
+            transition: opacity 0.7s ease;
+        }
+
+        .project-card:hover .gallery-logo-anchor {
+            opacity: 1;
+        }
+
+        .monumental-title {
+            font-size: clamp(1.5rem, 3vw, 2.5rem);
+            font-weight: 900;
+            letter-spacing: -0.05em;
+            line-height: 1;
+            margin-bottom: 1.25rem;
+            transition: color 0.5s ease;
+        }
+
+        .project-card:hover .monumental-title {
+            color: #00c2ff;
         }
     </style>
 </head>
@@ -289,42 +341,268 @@
             </div>
         </section>
 
-        <!-- Seção de Testemunhos Cinematográficos -->
+        <!-- Seção de Testemunhos — Circular Carousel (v0.3.0) -->
         <section class="container mx-auto px-6 mb-32">
-            <div class="glass-card p-12 md:p-20 relative overflow-hidden group">
-                <div class="absolute top-0 right-0 w-96 h-96 bg-tech-blue/5 blur-[120px] rounded-full -translate-y-1/2 translate-x-1/2"></div>
-                <div class="max-w-4xl">
-                    <div class="flex items-center gap-3 mb-8">
-                        <span class="w-12 h-[2px] bg-tech-blue"></span>
-                        <span class="text-tech-blue text-[10px] font-black uppercase tracking-[0.4em]">Testemunho Certificado</span>
-                    </div>
-                    <p class="text-2xl md:text-4xl font-black mb-12 italic leading-tight tracking-tighter">
-                        "A Zedecks IT não entregou apenas um sistema de faturamento. Eles nos deram o controle total da nossa operação que antes era um caos."
-                    </p>
-                    <div class="flex items-center gap-6">
-                        <div class="w-16 h-16 rounded-full bg-gray-200 dark:bg-white/10 overflow-hidden">
-                            <!-- Placeholder ou Foto -->
-                            <img src="https://ui-avatars.com/api/?name=Director+Nicol&background=00c2ff&color=fff" alt="Cliente">
-                        </div>
+            <div style="display:flex;align-items:center;gap:1rem;margin-bottom:3rem;">
+                <span style="height:1px;width:3rem;background:#00c2ff;"></span>
+                <span style="font-size:10px;font-weight:900;letter-spacing:0.5em;text-transform:uppercase;color:#00c2ff;">Testemunhos Certificados</span>
+                <span style="height:1px;flex-grow:1;background:rgba(255,255,255,0.06);"></span>
+            </div>
+
+            <div id="testimonial-carousel" style="max-width:56rem;margin:0 auto;">
+                <div style="display:grid;grid-template-columns:1fr;gap:3rem;" id="testimonial-grid">
+                    <!-- Image Stack -->
+                    <div id="testimonial-images" style="position:relative;width:100%;height:20rem;perspective:1000px;"></div>
+
+                    <!-- Content -->
+                    <div id="testimonial-content" style="display:flex;flex-direction:column;justify-content:space-between;min-height:14rem;">
                         <div>
-                            <h5 class="font-black text-lg tracking-tight">Director Nicol Store</h5>
-                            <p class="text-xs text-gray-500 uppercase tracking-widest font-black">Nicol Store Group</p>
+                            <h3 id="t-name" style="font-weight:900;font-size:1.5rem;margin-bottom:0.25rem;color:#fff;"></h3>
+                            <p id="t-designation" style="font-size:0.925rem;color:#9ca3af;margin-bottom:1.5rem;"></p>
+                            <p id="t-quote" style="font-size:1.125rem;color:#d1d5db;line-height:1.75;min-height:5rem;"></p>
+                        </div>
+                        <div style="display:flex;gap:1rem;padding-top:2rem;">
+                            <button id="t-prev" aria-label="Anterior" style="width:2.75rem;height:2.75rem;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;border:1px solid rgba(255,255,255,0.1);background:transparent;color:#fff;transition:all 0.3s;font-size:1.2rem;">
+                                ←
+                            </button>
+                            <button id="t-next" aria-label="Próximo" style="width:2.75rem;height:2.75rem;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;border:1px solid rgba(255,255,255,0.1);background:transparent;color:#fff;transition:all 0.3s;font-size:1.2rem;">
+                                →
+                            </button>
                         </div>
                     </div>
                 </div>
             </div>
+
+            <script>
+            (function() {
+                const testimonials = [
+                    {
+                        quote: "A Zedecks IT não entregou apenas um sistema de faturamento. Eles nos deram o controle total da nossa operação que antes era um caos.",
+                        name: "Nietzsche D'Crista Nicolau",
+                        designation: "Empreendedor — Nicol Store",
+                        src: "./assets/images/testimonials/nietzsche.jpg",
+                        fallback: "https://ui-avatars.com/api/?name=Nietzsche+Nicolau&background=7C3AED&color=fff&size=400"
+                    },
+                    {
+                        quote: "O aplicativo Sabores da Terra transformou o nosso delivery. A eficiência triplicou e os nossos clientes agora acompanham tudo em tempo real.",
+                        name: "Justin P. Rui",
+                        designation: "CEO — Sabores da Terra",
+                        src: "./assets/images/testimonials/justin.jpg",
+                        fallback: "https://ui-avatars.com/api/?name=Justin+Rui&background=6B1D1D&color=F4C430&size=400"
+                    },
+                    {
+                        quote: "A plataforma da Zaizah unificou as nossas 3 filiais num único sistema. Agora o nosso stock é sincronizado automaticamente em tempo real.",
+                        name: "Agostinho Nronga",
+                        designation: "Sócio — Zaizah Fragrances",
+                        src: "./assets/images/testimonials/agostinho.jpg",
+                        fallback: "https://ui-avatars.com/api/?name=Agostinho+Nronga&background=1B2A4A&color=F97316&size=400"
+                    }
+                ];
+
+                let active = 0;
+                let autoplayTimer = null;
+                const container = document.getElementById('testimonial-images');
+                const nameEl = document.getElementById('t-name');
+                const desigEl = document.getElementById('t-designation');
+                const quoteEl = document.getElementById('t-quote');
+                const prevBtn = document.getElementById('t-prev');
+                const nextBtn = document.getElementById('t-next');
+                const len = testimonials.length;
+
+                // Create image elements
+                testimonials.forEach((t, i) => {
+                    const img = document.createElement('img');
+                    img.src = t.src;
+                    img.alt = t.name;
+                    img.onerror = function() { this.onerror = null; this.src = t.fallback; };
+                    img.style.cssText = 'position:absolute;width:100%;height:100%;object-fit:cover;border-radius:1rem;box-shadow:0 10px 40px rgba(0,0,0,0.4);transition:all 0.8s cubic-bezier(.4,2,.3,1);';
+                    img.dataset.index = i;
+                    container.appendChild(img);
+                });
+
+                function getGap() {
+                    const w = container.offsetWidth;
+                    const min = 50, max = 80;
+                    if (w <= 400) return min;
+                    if (w >= 700) return max;
+                    return min + (max - min) * ((w - 400) / 300);
+                }
+
+                function updateImages() {
+                    const gap = getGap();
+                    const rise = gap * 0.7;
+                    const imgs = container.querySelectorAll('img');
+                    imgs.forEach((img, i) => {
+                        const isActive = i === active;
+                        const isLeft = (active - 1 + len) % len === i;
+                        const isRight = (active + 1) % len === i;
+
+                        if (isActive) {
+                            img.style.zIndex = 3;
+                            img.style.opacity = 1;
+                            img.style.transform = 'translateX(0) translateY(0) scale(1) rotateY(0deg)';
+                            img.style.pointerEvents = 'auto';
+                        } else if (isLeft) {
+                            img.style.zIndex = 2;
+                            img.style.opacity = 0.7;
+                            img.style.transform = `translateX(-${gap}px) translateY(-${rise}px) scale(0.82) rotateY(12deg)`;
+                            img.style.pointerEvents = 'none';
+                        } else if (isRight) {
+                            img.style.zIndex = 2;
+                            img.style.opacity = 0.7;
+                            img.style.transform = `translateX(${gap}px) translateY(-${rise}px) scale(0.82) rotateY(-12deg)`;
+                            img.style.pointerEvents = 'none';
+                        } else {
+                            img.style.zIndex = 1;
+                            img.style.opacity = 0;
+                            img.style.pointerEvents = 'none';
+                        }
+                    });
+                }
+
+                function animateQuote(text) {
+                    quoteEl.innerHTML = '';
+                    const words = text.split(' ');
+                    words.forEach((word, i) => {
+                        const span = document.createElement('span');
+                        span.textContent = word + '\u00A0';
+                        span.style.cssText = `display:inline-block;opacity:0;filter:blur(8px);transform:translateY(4px);transition:all 0.25s ease ${i * 0.03}s;`;
+                        quoteEl.appendChild(span);
+                        requestAnimationFrame(() => {
+                            requestAnimationFrame(() => {
+                                span.style.opacity = 1;
+                                span.style.filter = 'blur(0)';
+                                span.style.transform = 'translateY(0)';
+                            });
+                        });
+                    });
+                }
+
+                function updateContent() {
+                    const t = testimonials[active];
+                    nameEl.style.opacity = 0;
+                    desigEl.style.opacity = 0;
+                    nameEl.style.transition = 'opacity 0.3s';
+                    desigEl.style.transition = 'opacity 0.3s';
+
+                    setTimeout(() => {
+                        nameEl.textContent = t.name;
+                        desigEl.textContent = t.designation;
+                        nameEl.style.opacity = 1;
+                        desigEl.style.opacity = 1;
+                        animateQuote(t.quote);
+                    }, 200);
+                }
+
+                function goTo(index) {
+                    active = (index + len) % len;
+                    updateImages();
+                    updateContent();
+                }
+
+                function startAutoplay() {
+                    autoplayTimer = setInterval(() => goTo(active + 1), 5000);
+                }
+
+                function stopAutoplay() {
+                    if (autoplayTimer) clearInterval(autoplayTimer);
+                }
+
+                prevBtn.addEventListener('click', () => { stopAutoplay(); goTo(active - 1); });
+                nextBtn.addEventListener('click', () => { stopAutoplay(); goTo(active + 1); });
+
+                prevBtn.addEventListener('mouseenter', () => { prevBtn.style.background = '#00c2ff'; prevBtn.style.borderColor = '#00c2ff'; });
+                prevBtn.addEventListener('mouseleave', () => { prevBtn.style.background = 'transparent'; prevBtn.style.borderColor = 'rgba(255,255,255,0.1)'; });
+                nextBtn.addEventListener('mouseenter', () => { nextBtn.style.background = '#00c2ff'; nextBtn.style.borderColor = '#00c2ff'; });
+                nextBtn.addEventListener('mouseleave', () => { nextBtn.style.background = 'transparent'; nextBtn.style.borderColor = 'rgba(255,255,255,0.1)'; });
+
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'ArrowLeft') { stopAutoplay(); goTo(active - 1); }
+                    if (e.key === 'ArrowRight') { stopAutoplay(); goTo(active + 1); }
+                });
+
+                window.addEventListener('resize', updateImages);
+
+                // Responsive grid
+                const grid = document.getElementById('testimonial-grid');
+                function checkLayout() {
+                    if (window.innerWidth >= 768) {
+                        grid.style.gridTemplateColumns = '1fr 1fr';
+                    } else {
+                        grid.style.gridTemplateColumns = '1fr';
+                    }
+                }
+                checkLayout();
+                window.addEventListener('resize', checkLayout);
+
+                // Init
+                updateImages();
+                updateContent();
+                startAutoplay();
+            })();
+            </script>
         </section>
 
-        <!-- CTA Final -->
+
+        <!-- CTA Final — Architectural Gallery (v0.3.0) -->
         <section class="container mx-auto px-6 mb-32">
-            <div class="bg-tech-blue/5 border border-tech-blue/10 rounded-[4rem] p-12 md:p-24 text-center relative overflow-hidden group">
-                <div class="absolute -bottom-48 -left-48 w-96 h-96 bg-tech-blue/10 blur-[120px] rounded-full group-hover:bg-tech-blue/20 transition-all duration-1000"></div>
-                <h2 class="text-4xl md:text-7xl font-black mb-10 tracking-tighter leading-none">
-                    Sua visão, <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-tech-blue to-blue-400">nossa engenharia.</span>
+            <div style="border:1px solid rgba(255,255,255,0.06);padding:4rem 3rem;position:relative;overflow:hidden;text-align:center;" class="md:p-24">
+                
+                <!-- Ambient Glow -->
+                <div style="position:absolute;bottom:-12rem;left:-12rem;width:24rem;height:24rem;background:rgba(0,194,255,0.06);filter:blur(120px);border-radius:50%;pointer-events:none;"></div>
+                <div style="position:absolute;top:-8rem;right:-8rem;width:16rem;height:16rem;background:rgba(0,194,255,0.04);filter:blur(100px);border-radius:50%;pointer-events:none;"></div>
+
+                <!-- Header -->
+                <div style="display:flex;align-items:center;gap:1rem;margin-bottom:3rem;justify-content:center;">
+                    <span style="height:1px;width:3rem;background:#00c2ff;"></span>
+                    <span style="font-size:10px;font-weight:900;letter-spacing:0.5em;text-transform:uppercase;color:#00c2ff;">Próximo Passo</span>
+                    <span style="height:1px;width:3rem;background:#00c2ff;"></span>
+                </div>
+
+                <h2 class="text-5xl md:text-8xl font-black tracking-tighter leading-[1]" style="margin-bottom:1.5rem;">
+                    Sua visão,<br>
+                    <span style="color:#00c2ff;">nossa engenharia.</span>
                 </h2>
-                <div class="flex flex-col sm:flex-row justify-center gap-6">
-                    <a href="index.html#contato" class="btn-primary px-16 py-6 text-xs font-black tracking-[0.3em] uppercase shadow-2xl hover:shadow-tech-blue/40 transform hover:-translate-y-2 transition-all">Engage Now</a>
-                    <a href="hosting.html" class="px-16 py-6 text-xs font-black tracking-[0.3em] uppercase border border-gray-200 dark:border-white/10 rounded-xl hover:bg-white dark:hover:bg-white/5 transition-all">Explore Hosting</a>
+
+                <p style="font-size:15px;color:#9ca3af;font-weight:300;line-height:1.8;max-width:32rem;margin:0 auto 3rem;">
+                    Cada projecto começa com uma conversa. Conte-nos a ferida do seu negócio e nós desenhamos a solução técnica sob medida.
+                </p>
+
+                <!-- CTA Buttons -->
+                <div style="display:flex;flex-wrap:wrap;gap:1.5rem;margin-bottom:3rem;justify-content:center;">
+                    <!-- WhatsApp Direct -->
+                    <a href="https://wa.me/message/B6KUROA4OG4PG1" target="_blank" rel="noopener noreferrer"
+                       style="display:inline-flex;align-items:center;gap:0.75rem;background:#25D366;color:#fff;padding:1.25rem 2.5rem;font-size:11px;font-weight:900;letter-spacing:0.2em;text-transform:uppercase;text-decoration:none;transition:all 0.3s;"
+                       onmouseenter="this.style.transform='translateY(-4px)';this.style.boxShadow='0 20px 40px rgba(37,211,102,0.3)'"
+                       onmouseleave="this.style.transform='translateY(0)';this.style.boxShadow='none'">
+                        <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                        Falar via WhatsApp
+                    </a>
+
+                    <!-- Briefing Form -->
+                    <a href="index.html#contato" onclick="if(typeof switchContactTab==='function')switchContactTab('briefing')"
+                       style="display:inline-flex;align-items:center;gap:0.75rem;border:1px solid rgba(255,255,255,0.1);color:#fff;padding:1.25rem 2.5rem;font-size:11px;font-weight:900;letter-spacing:0.2em;text-transform:uppercase;text-decoration:none;transition:all 0.3s;"
+                       onmouseenter="this.style.transform='translateY(-4px)';this.style.borderColor='#00c2ff';this.style.color='#00c2ff'"
+                       onmouseleave="this.style.transform='translateY(0)';this.style.borderColor='rgba(255,255,255,0.1)';this.style.color='#fff'">
+                        <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                        Enviar Briefing
+                    </a>
+                </div>
+
+                <!-- Trust Indicators -->
+                <div style="display:flex;flex-wrap:wrap;gap:3rem;opacity:0.4;justify-content:center;">
+                    <div style="display:flex;align-items:center;gap:0.5rem;">
+                        <span style="width:6px;height:6px;background:#25D366;border-radius:50%;display:inline-block;"></span>
+                        <span style="font-size:10px;font-weight:900;letter-spacing:0.15em;text-transform:uppercase;">Resposta em &lt;2h</span>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:0.5rem;">
+                        <span style="width:6px;height:6px;background:#00c2ff;border-radius:50%;display:inline-block;"></span>
+                        <span style="font-size:10px;font-weight:900;letter-spacing:0.15em;text-transform:uppercase;">15+ Projectos Entregues</span>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:0.5rem;">
+                        <span style="width:6px;height:6px;background:#F97316;border-radius:50%;display:inline-block;"></span>
+                        <span style="font-size:10px;font-weight:900;letter-spacing:0.15em;text-transform:uppercase;">Nampula, Moçambique</span>
+                    </div>
                 </div>
             </div>
         </section>
@@ -341,7 +619,8 @@
                     desc: "Sistema de gestão de inventário robusto com Stocky integrado e Terminal POS para operações de alta rotatividade.",
                     tech: ["Laravel", "Vue", "PHP", "Python"],
                     category: "sistemas",
-                    image: "./assets/images/portfolio/zstocky.png",
+                    preview: "./assets/images/portfolio/zstocky.png",
+                    logo: "./assets/images/portfolio/zstocky.png",
                     link: "index.html#contato"
                 },
                 {
@@ -351,7 +630,8 @@
                     desc: "Ecossistema de FastFood com aplicativo móvel nativo, rastreamento em tempo real via Google Maps e gestão centralizada.",
                     tech: ["Flutter", "Laravel", "Google Maps", "Firebase"],
                     category: "mobile",
-                    image: "./assets/images/portfolio/saboresdaterra.png",
+                    preview: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=800&q=80",
+                    logo: "./assets/images/portfolio/saboresdaterra.png",
                     link: "https://play.google.com/store/apps/details?id=mz.co.saboresdaterra.beta&hl=pt"
                 },
                 {
@@ -361,7 +641,8 @@
                     desc: "Plataforma de e-commerce premium com stock unificado para múltiplas filiais e integração automática com POS físico.",
                     tech: ["Next.js", "TypeScript", "PHP", "Python"],
                     category: "web",
-                    image: "./assets/images/portfolio/zaizah.png",
+                    preview: "./assets/images/portfolio/zaizahp.png",
+                    logo: "./assets/images/portfolio/zaizah.png",
                     link: "https://zaizahfragrances.co.mz"
                 }
             ];
@@ -375,24 +656,30 @@
 
                 filtered.forEach(p => {
                     const card = document.createElement('article');
-                    card.className = `project-card glass-card group`;
+                    card.className = 'project-card group cursor-pointer p-6';
                     card.innerHTML = `
-                        <div class="aspect-video relative overflow-hidden">
-                            <img src="${p.image}" alt="${p.title}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
-                            <div class="absolute top-4 right-4 flex flex-col gap-2 items-end">
-                                <span class="category-badge backdrop-blur-md">${p.category}</span>
-                                <span class="ferida-tag backdrop-blur-md">${p.ferida}</span>
+                        <div class="gallery-frame">
+                            <div class="gallery-logo-anchor">
+                                <img src="${p.logo}" alt="${p.title}" style="width:100%;height:100%;object-fit:contain;">
                             </div>
+                            <img src="${p.preview}" alt="${p.title}" class="gallery-preview">
                         </div>
-                        <div class="p-8">
-                            <div class="flex gap-4 mb-6 opacity-40 grayscale group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-500">
-                                ${p.tech.map(t => `<span class="text-[10px] font-black border border-white/10 px-2 py-1 rounded">${t}</span>`).join('')}
+                        
+                        <div style="flex-grow:1;display:flex;flex-direction:column;">
+                            <h3 class="monumental-title">${p.title}</h3>
+                            
+                            <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem;">
+                                <span style="font-size:10px;font-weight:900;letter-spacing:0.5em;text-transform:uppercase;color:#00c2ff;">Architecture</span>
+                                <span style="height:1px;flex-grow:1;background:rgba(255,255,255,0.08);"></span>
                             </div>
-                            <h3 class="text-2xl font-black mb-3 tracking-tighter uppercase">${p.title}</h3>
-                            <p class="text-sm text-gray-500 dark:text-gray-400 mb-8 leading-relaxed font-light line-clamp-2">
+
+                            <p style="font-size:14px;color:#9ca3af;font-weight:300;line-height:1.7;margin-bottom:2rem;max-width:24rem;">
                                 ${p.desc}
                             </p>
-                            <a href="${p.link}" class="btn-outline w-full py-4 block text-center text-[10px] font-black tracking-[0.3em] uppercase">Analyze Case</a>
+                            
+                            <div style="display:flex;flex-wrap:wrap;gap:1.5rem;opacity:0.3;transition:opacity 0.7s;margin-top:auto;" class="group-hover:opacity-100">
+                                ${p.tech.map(t => `<span style="font-size:9px;font-weight:900;letter-spacing:0.15em;text-transform:uppercase;">${t}</span>`).join('<span style="color:#00c2ff;">/</span>')}
+                            </div>
                         </div>
                     `;
                     grid.appendChild(card);
