@@ -4,6 +4,26 @@ Este ficheiro regista a evolução diária do ecossistema digital da Zedecks IT.
 
 ---
 
+## 🌟 [v0.2.6] - 2026-04-18 (Portfolio Polish & ScrollTrigger)
+
+ ### ✨ Adicionado
+ - **ScrollTrigger Reveal:** Cards de projecto agora entram com animação `gsap.from` vinculada ao scroll — fade-up de 60px com delay escalonado (0.15s por card) ao atingir 85% do viewport.
+ - **Cards Clicáveis:** Cada card agora abre o projecto real — Sabores da Terra → Play Store, Zaizah → site oficial, Nicol Store → formulário de contacto.
+ - **Preview Sabores da Terra:** Imagem composta gerada a partir dos 4 screenshots reais do app (Entregue, Menu, Localização, Cardápio) em `saboresdaterra-preview.png`.
+
+ ### 🚀 Melhorado
+ - **Ferida Real:** Substituição do label genérico "Architecture" pelo campo `ferida` específico de cada cliente (ex: "Descontrolo de Stock & Vendas"), dando contexto imediato ao problema resolvido.
+ - **OG Image Absoluta:** URLs das meta tags Open Graph e Twitter Cards migradas de relativas para absolutas (`https://zedecks.com/assets/images/og-image.png`), garantindo compatibilidade com crawlers sociais.
+
+ ### 🔄 Alterado
+ - **Dogma de Versionamento:** Regra `vZ.Y.X` documentada como lei dogmática em `README.md` e `FILOSOFIA_ZEDECKS.md`, com as 5 categorias oficiais do changelog (Adicionado, Melhorado, Alterado, Corrigido, Removido).
+
+ ### 🗑️ Removido
+ - **Badge Desatualizada:** Eliminação do badge "Portfolio v0.2.1" do hero que ficava desatualizado a cada patch.
+ - **Filtros Vazios:** Remoção dos botões "Automação" e "Outra" que não retornavam projectos. Comentário HTML preservado para reactivação futura.
+
+ ---
+
 ## 🌟 [v0.2.5] - 2026-04-18 (CTA Estratégico & Tipografia Unificada)
 
  ### ✨ Adicionado
