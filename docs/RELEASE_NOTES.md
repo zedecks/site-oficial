@@ -4,6 +4,21 @@ Este ficheiro regista a evolução diária do ecossistema digital da Zedecks IT.
 
 ---
 
+## 🌟 [v0.2.7] - 2026-04-18
+
+### ✨ Adicionado
+- **Blindagem JavaScript:** Encapsulamento do motor `app_motion.js` em scope de bloco para evitar conflitos de redeclaração de variáveis.
+- **Avatares de Iniciais:** Sistema de placeholders dinâmicos (UI Avatars) para testemunhos sem foto oficial, garantindo integridade visual e ausência de erros 404 na consola.
+
+### 🚀 Melhorado
+- **Navegação Unificada:** Sincronizados os pontos de transição (breakpoints) para 1024px (`lg`) em todas as páginas (`index`, `portfolio`, `solucoes`, `hosting`).
+- **Blindagem de UI:** Implementada regra de CSS nativo (@media) para garantir a ocultação do hambúrguer em desktop, mitigando falhas de cache do Tailwind.
+- **Higiene de Raiz:** Removidos ficheiros temporários do app *Sabores da Terra*.
+
+### 🔧 Corrigido
+- **Bug da Consola:** Resolvido o erro `Identifier 'header' has already been declared` causado por carregamento duplicado de scripts no portfólio.
+- **Consistência de Botões:** Ajustada visibilidade do botão "Fale Connosco" para o novo padrão desktop.
+
 ## 🌟 [v0.2.6] - 2026-04-18 (Portfolio Polish & ScrollTrigger)
 
  ### ✨ Adicionado

@@ -1,6 +1,4 @@
-
-
-// --- Lógica de Navegação (v1.0.3) ---
+{
 
 const header = document.querySelector('#main-header');
 const navContainer = document.querySelector('#nav-container');
@@ -1159,3 +1157,4 @@ function initUltraPremiumInteractions() {
     }
 }
 
+}
