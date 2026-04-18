@@ -62,5 +62,35 @@ Liderada por uma equipa focada em inovação, estratégia e execução, combinan
 - **Slogan Central:** *"Sua Operação em Potência Digital. Escalamos negócios e pessoas."*
 - **Headline Oficial:** *"Construindo o futuro digital das empresas em Moçambique."*
 
+## 🔢 DOGMA DE VERSIONAMENTO
+
+O versionamento do ecossistema Zedecks IT segue um sistema proprietário **inviolável** que é lei dogmática para todo o projecto.
+
+### Formato: `vZ.Y.X`
+
+| Componente | Nome | Papel |
+| :---: | :--- | :--- |
+| **Z** | Versão | Release major. Cresce livremente, sem limite de reset. |
+| **Y** | Nível | Feature level. Incrementa automaticamente quando X atinge 10. |
+| **X** | Patch | Evolução incremental/diária. Reseta a 0 quando transborda. |
+
+### Regras de Progressão (Lei Dogmática)
+
+```
+v0.0.9  → v0.0.10 (NÃO! X=10 dispara overflow)
+v0.0.9  → v0.1.0  ✅ (X transbordou → Y+1, X=0)
+
+v0.9.9  → v0.9.10 (NÃO!)
+v0.9.9  → v0.10.0 (NÃO! Y=10 dispara overflow)
+v0.9.9  → v1.0.0  ✅ (X transbordou → Y+1 → Y transbordou → Z+1)
+```
+
+### Regra do README (Inviolável)
+- **No README e badges:** Exibir **apenas `vZ.Y`** — nunca referenciar o patch.
+- **No RELEASE_NOTES.md:** Registar **`vZ.Y.X`** completo com cada patch documentado.
+- **Exemplo:** Se a versão actual é `v0.2.5`, o README mostra `v0.2` e o RELEASE_NOTES tem `v0.2.5`.
+
+> **Esta regra existe para separar a comunicação pública (estável, limpa) do registo técnico (granular, detalhado).**
+
 ---
-*V0.2.0 - Atualizado em Direção à v0.1.4 do Ecossistema Web*
+*v0.2 - Atualizado em Direção à v0.2.5 do Ecossistema Web*

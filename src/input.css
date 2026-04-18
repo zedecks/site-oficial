@@ -184,3 +184,10 @@
     opacity: 0;
     transform: translateY(10px);
   }
+
+  /* --- FIX NAVEGAÇÃO DESKTOP (v0.2.8) --- */
+  @media (min-width: 1024px) {
+    #mobile-menu-btn {
+      display: none !important;
+    }
+  }

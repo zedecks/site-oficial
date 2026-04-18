@@ -4,6 +4,109 @@ Este ficheiro regista a evolução diária do ecossistema digital da Zedecks IT.
 
 ---
 
+## 🌟 [v0.2.7] - 2026-04-18
+
+### ✨ Adicionado
+- **Bandeira de Identidade (Portfolio Badge):** Implementada insígnia monumental "NOSSO PORTFÓLIO — ENGENHARIA DE IMPACTO" no Hero do portfólio, com estilo Glassmorphism e indicador de status pulsante em `tech-blue`.
+- **Blindagem JavaScript:** Encapsulamento do motor `app_motion.js` em scope de bloco para evitar conflitos de redeclaração de variáveis.
+- **Avatares de Iniciais:** Sistema de placeholders dinâmicos (UI Avatars) para testemunhos sem foto oficial, garantindo integridade visual e ausência de erros 404 na consola.
+
+### 🚀 Melhorado
+- **Navegação Unificada:** Sincronizados os pontos de transição (breakpoints) para 1024px (`lg`) em todas as páginas (`index`, `portfolio`, `solucoes`, `hosting`).
+- **Simetria de Testemunhos:** Centralização monumental do cabeçalho de testemunhos com gradientes dinâmicos, alinhando com a nova identidade visual.
+- **Blindagem de UI Redundante:** Implementada regra de CSS nativo (@media) para garantir a ocultação do hambúrguer em desktop, mitigando falhas de cache do Tailwind.
+- **Higiene de Raiz:** Removidos ficheiros temporários do app *Sabores da Terra*.
+
+### 🔧 Corrigido
+- **Bug da Consola:** Resolvido o erro `Identifier 'header' has already been declared` causado por carregamento duplicado de scripts no portfólio.
+- **Consistência de Botões:** Ajustada visibilidade do botão "Fale Connosco" para o novo padrão desktop.
+
+## 🌟 [v0.2.6] - 2026-04-18 (Portfolio Polish & ScrollTrigger)
+
+ ### ✨ Adicionado
+ - **ScrollTrigger Reveal:** Cards de projecto agora entram com animação `gsap.from` vinculada ao scroll — fade-up de 60px com delay escalonado (0.15s por card) ao atingir 85% do viewport.
+ - **Cards Clicáveis:** Cada card agora abre o projecto real — Sabores da Terra → Play Store, Zaizah → site oficial, Nicol Store → formulário de contacto.
+ - **Preview Sabores da Terra:** Imagem composta gerada a partir dos 4 screenshots reais do app (Entregue, Menu, Localização, Cardápio) em `saboresdaterra-preview.png`.
+
+ ### 🚀 Melhorado
+ - **Ferida Real:** Substituição do label genérico "Architecture" pelo campo `ferida` específico de cada cliente (ex: "Descontrolo de Stock & Vendas"), dando contexto imediato ao problema resolvido.
+ - **OG Image Absoluta:** URLs das meta tags Open Graph e Twitter Cards migradas de relativas para absolutas (`https://zedecks.com/assets/images/og-image.png`), garantindo compatibilidade com crawlers sociais.
+
+ ### 🔄 Alterado
+ - **Dogma de Versionamento:** Regra `vZ.Y.X` documentada como lei dogmática em `README.md` e `FILOSOFIA_ZEDECKS.md`, com as 5 categorias oficiais do changelog (Adicionado, Melhorado, Alterado, Corrigido, Removido).
+
+ ### 🗑️ Removido
+ - **Badge Desatualizada:** Eliminação do badge "Portfolio v0.2.1" do hero que ficava desatualizado a cada patch.
+ - **Filtros Vazios:** Remoção dos botões "Automação" e "Outra" que não retornavam projectos. Comentário HTML preservado para reactivação futura.
+
+ ---
+
+## 🌟 [v0.2.5] - 2026-04-18 (CTA Estratégico & Tipografia Unificada)
+
+ ### ✨ Adicionado
+ - **CTA Estratégico Centralizado:** Secção de fecho com dois CTAs — WhatsApp directo (verde #25D366) e Enviar Briefing (outline tech-blue) — com indicadores de confiança na base (Resposta <2h, 15+ Projectos, Nampula).
+
+ ### 🔄 Alterado
+ - **Tipografia Unificada:** Todos os títulos da página agora seguem o padrão do hero "Trabalhos de Alto Calibre" — `font-weight: 900`, `letter-spacing: -0.05em`, `line-height: 1`.
+ - **CTA Centralizado:** Migração do layout do CTA de alinhamento à esquerda para centralizado, com linhas decorativas simétricas e título na mesma escala monumental do hero (`text-5xl md:text-8xl`).
+
+ ---
+
+## 🌟 [v0.2.4] - 2026-04-18 (Circular Testimonials Carousel)
+
+ ### ✨ Adicionado
+ - **Circular Testimonials Carousel:** Implementação vanilla JS de carrossel circular 3D inspirado em componente React, com rotação `rotateY(±12deg)`, perspectiva de 1000px e empilhamento tridimensional de imagens.
+ - **Word-by-Word Animation:** Animação de texto onde cada palavra do testemunho aparece sequencialmente com desfoque progressivo (`blur(8px)` → `blur(0)`) e atraso incremental de 30ms.
+ - **Autoplay & Navigation:** Rotação automática a cada 5 segundos com suporte a setas de navegação e teclas ← →, parando o autoplay na interação manual.
+ - **Smart Photo Fallback:** Sistema automático onde o `src` aponta para `assets/images/testimonials/{nome}.jpg` com `onerror` fallback para avatares de iniciais coloridos. Basta colocar as fotos e dar F5.
+
+ ### 🔄 Alterado
+ - **Trilogia de Testemunhos:** Dados reais dos clientes — Nietzsche D'Crista Nicolau (Nicol Store), Justin P. Rui (Sabores da Terra), Agostinho Nronga (Zaizah Fragrances) — com cores de avatar extraídas dos logótipos oficiais.
+
+ ---
+
+## 🌟 [v0.2.3] - 2026-04-18 (Architectural Gallery & Spotlight)
+
+ ### ✨ Adicionado
+ - **Estética "Architectural Gallery":** Purificação total do portfólio para uma estética de Galeria de Arte/Arquitetura com linhas retas, tipografia monumental e simetria perfeita de retângulos.
+ - **Master Spotlight Effect:** Efeito imersivo de foco onde, ao pairar sobre um projecto, toda a grelha recua (`opacity: 0.15`, `grayscale`) deixando apenas o projecto activo em destaque pleno.
+ - **Gallery Frame System:** Molduras de precisão de 1px com `aspect-ratio: 16/9` rigoroso, preview em escala de cinza que ganha cor no hover, e logótipo como marcador de canto.
+
+ ### 🔧 Corrigido
+ - **Conflito CSS Crítico:** Resolução de sobreposição total do layout causada por duas definições conflitantes de `.project-card` e `.project-card:hover`. Unificação num único bloco CSS puro (Single Source of Truth).
+ - **Alinhamento de Cards:** Correcção de desalinhamento vertical entre os 3 cards via `display: flex; flex-direction: column; height: 100%` e `margin-top: auto` nas tech specs.
+
+ ---
+
+## 🌟 [v0.2.2] - 2026-04-17 (Portfolio Elite Trilogy & Asset Migration)
+
+ ### ✨ Adicionado
+ - **Trilogia de Elite:** Redução estratégica do portfólio a 3 projectos de alto calibre: Nicol Store (Sistemas), Sabores da Terra (Mobile) e Zaizah Fragrances (Web).
+ - **Asset Migration:** Migração dos logótipos de projectos da raiz para `assets/images/portfolio/` (zstocky.png, saboresdaterra.png, zaizah.png).
+
+ ### 🔄 Alterado
+ - **Preview Real Zaizah:** Substituição do placeholder Unsplash pela preview real `zaizahp.png` fornecida pelo cliente.
+ - **Versão do README:** Manutenção da regra de ouro — `vZ.Y` no README, patches apenas no RELEASE_NOTES.
+
+ ---
+
+## 🌟 [v0.2.1] - 2026-04-17 (Responsive Stability & Breakpoint Refinement)
+
+ ### ✨ Adicionado
+ - **Responsive Stabilization (v2.1.0):** Eliminação sistémica de sobreposições de layout em dispositivos móveis através de um novo regime de espaçamento vertical.
+ - **Breakpoint Refinement (lg+ Transition):** Migração do menu desktop e das grelhas de duas colunas para o breakpoint `lg` (1024px), garantindo uma experiência estável em tablets e janelas redimensionadas.
+ - **Anchor Navigation Precision:** Implementação de `scroll-padding-top` no `:root` para garantir que a navegação por âncoras não esconda títulos sob o cabeçalho fixo.
+ 
+ ### 🔄 Alterado
+ - **Fluid Section Padding:** Otimização dos paddings superiores (`pt-32` a `pt-44` no mobile) para compensar fisicamente a altura do cabeçalho fixo (Sticky Header).
+ - **Marquee Breathing Room:** Aumento do espaçamento vertical na seção de tecnologias para evitar "invasões" visuais entre blocos de conteúdo.
+
+ ### 🔧 Corrigido
+ - **GSAP Synchronization:** Injeção de `ScrollTrigger.refresh()` global para recalcular disparos de animação após ajustes de altura do layout.
+ - **Desktop Hamburger Bug:** Correção da visibilidade do botão de menu mobile em resoluções ultra-desktop através de utilitários `!important`.
+
+ ---
+
 ## 🌟 [v0.2.0] - 2026-04-17 (SEO-First & Clean Root Architecture)
 
  ### ✨ Adicionado

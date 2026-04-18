@@ -1,6 +1,4 @@
-
-
-// --- Lógica de Navegação (v1.0.3) ---
+{
 
 const header = document.querySelector('#main-header');
 const navContainer = document.querySelector('#nav-container');
@@ -421,6 +419,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- Init Hero 3D Carousel (v2.0.2) ---
     initHeroCarousel();
+    // --- Global Refresh (v4.3.5) ---
+    // Recalcular gatilhos após ajustes de layout responsivo
+    ScrollTrigger.refresh();
 });
 
 // --- Hero Carousel Controller (v2.0.2 Quantum Transition) ---
@@ -1156,3 +1157,4 @@ function initUltraPremiumInteractions() {
     }
 }
 
+}

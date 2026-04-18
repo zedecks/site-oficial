@@ -5,7 +5,7 @@
   
   **Arquitetura de Alta Performance | Soluções Tecnológicas | Branding Cinematográfico**
   
-  [![Versão](https://img.shields.io/badge/Versão-v0.2.0_Standard-FFD700?style=for-the-badge&logo=appveyor)](#)
+  [![Versão](https://img.shields.io/badge/Versão-v0.2.0-FFD700?style=for-the-badge&logo=appveyor)](#)
   [![Status](https://img.shields.io/badge/Status-Estável-00FF00?style=for-the-badge)](#)
   [![Localização](https://img.shields.io/badge/Nampula-Moçambique-e91111?style=for-the-badge)](#)
 </div>
@@ -37,17 +37,40 @@ Este repositório contém a infraestrutura web nativa da Zedecks IT. Construído
 
 ---
 
-## 📊 Gestão de Versões e Ciclo de Vida
+## 📊 Gestão de Versões — Dogma de Versionamento
 
-Adotamos um sistema de versionamento proprietário para garantir clareza e transparência no desenvolvimento:
+Adotamos um sistema de versionamento proprietário **`vZ.Y.X`** que é lei dogmática para todo o projecto.
 
-| Bandeira | Tipo | Lógica de Versão | Descrição |
-| :--- | :--- | :--- | :--- |
-| 🟢 **Estável** | Full Release | `vX.0.0` | Versões estáveis e consolidadas para produção. |
-| 🟡 **Patch** | Atualização Diária | `v0.X.Y` | Evolução diária (Y) dentro de um Nível de Feature (X). |
+### Formato Oficial: `vZ.Y.X`
 
-> [!TIP]
-> **Progressão Sequencial:** A cada 10 patches (ex: `v0.0.10`), a versão sobe para o próximo nível (ex: `v0.1.0`) e o contador de patch retorna a zero.
+| Componente | Nome | Descrição |
+| :---: | :--- | :--- |
+| **Z** | Versão | Release major. Incrementa quando Y atinge 10. |
+| **Y** | Nível | Feature level. Incrementa quando X atinge 10. |
+| **X** | Patch | Evolução diária/incremental. Contador contínuo. |
+
+### Regras de Progressão
+
+| Regra | Condição | Resultado |
+| :--- | :--- | :--- |
+| **Patch Overflow** | Quando `X = 10` | `Y += 1`, `X` retorna a `0` |
+| **Nível Overflow** | Quando `Y = 10` | `Z += 1`, `Y` retorna a `0` |
+| **Versão** | `Z` não tem limite de reset | Cresce livremente |
+
+> [!IMPORTANT]
+> **Regra do README:** A versão exibida no README e nos badges é **sempre `vZ.Y`** (sem patch). O patch (`X`) existe **apenas** no `RELEASE_NOTES.md`. Esta regra é inviolável.
+
+### Categorias do Changelog (RELEASE_NOTES)
+
+Cada entrada no `RELEASE_NOTES.md` deve usar exclusivamente estas 5 categorias:
+
+| Ícone | Categoria | Quando Usar |
+| :---: | :--- | :--- |
+| ✨ | **Adicionado** | Funcionalidades, secções ou componentes completamente novos. |
+| 🚀 | **Melhorado** | Optimizações de performance, UX ou qualidade em features existentes. |
+| 🔄 | **Alterado** | Mudanças de comportamento, refatorações ou migrações estruturais. |
+| 🔧 | **Corrigido** | Resolução de bugs, conflitos ou erros técnicos. |
+| 🗑️ | **Removido** | Eliminação de ficheiros, funcionalidades ou dependências obsoletas. |
 
 ---
 
