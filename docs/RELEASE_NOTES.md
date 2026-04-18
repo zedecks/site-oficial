@@ -7,6 +7,7 @@ Este ficheiro regista a evolução diária do ecossistema digital da Zedecks IT.
 ## 🌟 [v0.2.7] - 2026-04-18
 
 ### ✨ Adicionado
+- **Governança Pro-Max:** Implementação dos pilares de gestão interna (`CONTRIBUTING.md`, `SECURITY.md` e `CODE_OF_CONDUCT.md`), adaptados para um ambiente de Código Fechado e alinhados com o Dogma de Versionamento.
 - **Bandeira de Identidade (Portfolio Badge):** Implementada insígnia monumental "NOSSO PORTFÓLIO — ENGENHARIA DE IMPACTO" no Hero do portfólio, com estilo Glassmorphism e indicador de status pulsante em `tech-blue`.
 - **Blindagem JavaScript:** Encapsulamento do motor `app_motion.js` em scope de bloco para evitar conflitos de redeclaração de variáveis.
 - **Avatares de Iniciais:** Sistema de placeholders dinâmicos (UI Avatars) para testemunhos sem foto oficial, garantindo integridade visual e ausência de erros 404 na consola.
