@@ -3,6 +3,14 @@
 
 <head>
     <meta charset="UTF-8">
+    <script>
+        // GATEKEEPER: Redireciona para o coming-soon se ainda não for a hora
+        const launchDate = new Date("April 28, 2026 01:35:00").getTime();
+        const portalOpenTime = launchDate + (2 * 60 * 1000); // 01:37:00
+        if (new Date().getTime() < portalOpenTime) {
+            window.location.href = "coming-soon.html";
+        }
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Zedecks IT | Soluções Digitais & Corporativas</title>
     <meta name="description"
