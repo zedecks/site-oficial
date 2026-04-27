@@ -5,14 +5,19 @@ Este ficheiro regista a evolução diária do ecossistema digital da Zedecks IT.
 ---
 
 ## 🚀 [v0.3.1] - 2026-04-27
+
 ### 🏛️ Unificação do Dogma (Layout Refinement)
 - **Standardized Top Spacing:** Unificação do afastamento superior em todas as páginas (`index`, `portfolio`, `solucoes`, `hosting`).
-- **Ideal UX Reference:** Implementado o padrão de `sobre-nos.html` (`pt-32` no `main` + `pt-12` na primeira secção).
-- **Hero Consistency:** Ajuste das seções Hero para manter o equilíbrio visual com o novo espaçamento de cabeçalho.
+- **Standardized Rhythm:** Redução sistémica do afastamento superior em todas as secções secundárias do `index.html` (de `pt-44/pt-60` para `py-16 md:py-24`).
+- **Ideal UX Reference:** Implementado o padrão de `sobre-nos.html` (`pt-32` no `main` + `pt-12` na primeira secção de páginas secundárias).
+- **Compact Hero:** Ajuste do Hero principal para `pt-4` (acumulado com `main.pt-32`), eliminando "espaços mortos" no *Above-the-Fold*.
+- **Bug Fix Crítico (CSS):** Remoção de regras legacy `!important` no `input.css` que forçavam paddings excessivos no `#hero`, restaurando o controlo via utilitários Tailwind.
+- **Higiene Estrutural:** Correção de erro de aninhamento (extra `</div>`) que comprometia a hierarquia do DOM no cabeçalho da `index.html`.
 
 ---
 
 ## 🚀 [v0.3.0] - 2026-04-27
+
 ### 🏛️ Novo Dogma Visual (Major Upgrade)
 - **Unificação Estética:** Todo o ecossistema agora segue o padrão abissal ultra-premium da `coming-soon.html`.
 - **Paleta Abissal:** Atualização das cores fundamentais para `#0a0f1c` (Dark) e `#00c2ff` (Tech Blue Neon).

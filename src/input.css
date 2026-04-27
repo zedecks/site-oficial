@@ -142,25 +142,7 @@
   }
 }
 
-  /* --- OTIMIZAÇÃO ABOVE-THE-FOLD (v4.3.0) --- */
-  @media (max-height: 850px) and (min-width: 1024px) {
-    #hero {
-      padding-top: 10rem !important; /* Respeita o Header flutuante */
-      padding-bottom: 2rem !important;
-    }
-    #hero h1 {
-      font-size: 4.5rem !important; /* xl:text-7.5xl aprox */
-      margin-bottom: 1rem !important;
-      line-height: 1.1 !important;
-    }
-    #hero p {
-      font-size: 1.125rem !important;
-      margin-bottom: 1.5rem !important;
-    }
-    .hero-triade-reveal {
-      margin-bottom: 1.5rem !important;
-    }
-  }
+
 
   /* --- ESTADOS INTERATIVOS (v4.4.0) --- */
   .core-active {
