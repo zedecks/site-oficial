@@ -4,6 +4,14 @@ Este ficheiro regista a evolução diária do ecossistema digital da Zedecks IT.
 
 ---
 
+## 🌟 [v0.2.8] - 2026-04-27
+
+### ✨ Adicionado
+- **Portal de Lançamento (Coming Soon):** Implementação de página de pré-lançamento ultra-premium com motor de partículas interativo (`particles.js`), contagem regressiva dinâmica para 28 de Abril e sistema de tradução instantânea (PT/EN) para audiência global.
+- **Micro-Interações de Conversão:** Inclusão de CTA do WhatsApp com animação de pulsação e efeito neon, focado em retenção de leads durante a fase de pré-lançamento.
+
+---
+
 ## 🌟 [v0.2.7] - 2026-04-18
 
 ### ✨ Adicionado
