@@ -4,13 +4,21 @@ Este ficheiro regista a evolução diária do ecossistema digital da Zedecks IT.
 
 ---
 
-## 🚀 [v0.3.0] - 2026-04-27
+## 🚀 [v0.3.1] - 2026-04-27
+### 🏛️ Unificação do Dogma (Layout Refinement)
+- **Standardized Top Spacing:** Unificação do afastamento superior em todas as páginas (`index`, `portfolio`, `solucoes`, `hosting`).
+- **Ideal UX Reference:** Implementado o padrão de `sobre-nos.html` (`pt-32` no `main` + `pt-12` na primeira secção).
+- **Hero Consistency:** Ajuste das seções Hero para manter o equilíbrio visual com o novo espaçamento de cabeçalho.
 
+---
+
+## 🚀 [v0.3.0] - 2026-04-27
 ### 🏛️ Novo Dogma Visual (Major Upgrade)
 - **Unificação Estética:** Todo o ecossistema agora segue o padrão abissal ultra-premium da `coming-soon.html`.
 - **Paleta Abissal:** Atualização das cores fundamentais para `#0a0f1c` (Dark) e `#00c2ff` (Tech Blue Neon).
-- **Default Dark Mode:** O site agora carrega por padrão no modo escuro, respeitando a preferência do utilizador via `localStorage`.
-- **Motor de Partículas Dogma:** Padronização das partículas interativas em todas as páginas para uma experiência imersiva e consistente.
+- **Persistent Theme Engine:** Lógica de persistência para temas Dark/Light via `localStorage`.
+- **Motor de Partículas Dogma:** Padronização das partículas interativas (distância de 150px) em todas as páginas.
+
 
 ---
 
