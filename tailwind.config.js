@@ -5,8 +5,8 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        'tech-blue': '#005CE6', // Azul principal ligeiramente mais refinado e vibrante
-        'zedecks-dark': '#0B0D14', // Um preto/abissal com toque azulado
+        'tech-blue': '#00c2ff', // Novo Tech Blue Neon do Dogma v0.3.0
+        'zedecks-dark': '#0a0f1c', // Novo Abissal do Dogma v0.3.0
         'zedecks-card': '#141824', // Card escuro e sofisticado
       },
       fontFamily: {

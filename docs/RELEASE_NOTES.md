@@ -4,6 +4,16 @@ Este ficheiro regista a evolução diária do ecossistema digital da Zedecks IT.
 
 ---
 
+## 🚀 [v0.3.0] - 2026-04-27
+
+### 🏛️ Novo Dogma Visual (Major Upgrade)
+- **Unificação Estética:** Todo o ecossistema agora segue o padrão abissal ultra-premium da `coming-soon.html`.
+- **Paleta Abissal:** Atualização das cores fundamentais para `#0a0f1c` (Dark) e `#00c2ff` (Tech Blue Neon).
+- **Default Dark Mode:** O site agora carrega por padrão no modo escuro, respeitando a preferência do utilizador via `localStorage`.
+- **Motor de Partículas Dogma:** Padronização das partículas interativas em todas as páginas para uma experiência imersiva e consistente.
+
+---
+
 ## 🌟 [v0.2.8] - 2026-04-27
 
 ### ✨ Adicionado
