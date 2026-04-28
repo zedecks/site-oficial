@@ -33,4 +33,4 @@ Agradecemos a tua ajuda em manter a Zedecks IT segura para todos.
 
 ---
 
-*v0.1 - Emitido pela Equipa Core da Zedecks IT*
+*v0.3 - Emitido pela Equipa Core da Zedecks IT*
