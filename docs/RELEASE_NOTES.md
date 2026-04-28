@@ -4,9 +4,47 @@ Este ficheiro regista a evolução diária do ecossistema digital da Zedecks IT.
 
 ---
 
+## 🚀 [v0.3.1] - 2026-04-27
+
+### 🏛️ Unificação do Dogma (Layout Refinement)
+- **Standardized Top Spacing:** Unificação do afastamento superior em todas as páginas (`index`, `portfolio`, `solucoes`, `hosting`).
+- **Standardized Rhythm:** Redução sistémica do afastamento superior em todas as secções secundárias do `index.html` (de `pt-44/pt-60` para `py-16 md:py-24`).
+- **Ideal UX Reference:** Implementado o padrão de `sobre-nos.html` (`pt-32` no `main` + `pt-12` na primeira secção de páginas secundárias).
+- **Compact Hero:** Ajuste do Hero principal para `pt-4` (acumulado com `main.pt-32`), eliminando "espaços mortos" no *Above-the-Fold*.
+- **Bug Fix Crítico (CSS):** Remoção de regras legacy `!important` no `input.css` que forçavam paddings excessivos no `#hero`, restaurando o controlo via utilitários Tailwind.
+- **Higiene Estrutural:** Correção de erro de aninhamento (extra `</div>`) que comprometia a hierarquia do DOM no cabeçalho da `index.html`.
+
+### 🛡️ Arquitetura de Deploy (Pre-Launch)
+- **Gatekeeper Ativo (`index.html`):** Injeção de script de segurança que impede o acesso prematuro ao portal oficial, forçando o redirecionamento para a página de suspense até a hora exata do lançamento.
+- **Lógica de Suspense (`coming-soon.html`):** Implementação de uma "Janela de Apresentação" de 2 minutos pós-contagem, exibindo a visão da Zedecks IT antes da abertura automática das portas (redirecionamento dinâmico).
+- **Páginas Bloqueadas ("Brevemente"):** Transformação das páginas `solucoes.html` e `hosting.html` em *landing pages* estáticas ultra-premium, sem lógicas temporais, blindando as secções em desenvolvimento.
+- **Auditoria Zedecks IT & Higiene:** Resolução de alertas da Checklist Pre-Deploy. Injeção de Meta Tags de SEO (`description`, `og:title`, etc.) e remoção de dívida técnica pesada (como ficheiros CSS órfãos e scripts de auditoria temporários).
+
+---
+
+## 🚀 [v0.3.0] - 2026-04-27
+
+### 🏛️ Novo Dogma Visual (Major Upgrade)
+- **Unificação Estética:** Todo o ecossistema agora segue o padrão abissal ultra-premium da `coming-soon.html`.
+- **Paleta Abissal:** Atualização das cores fundamentais para `#0a0f1c` (Dark) e `#00c2ff` (Tech Blue Neon).
+- **Persistent Theme Engine:** Lógica de persistência para temas Dark/Light via `localStorage`.
+- **Motor de Partículas Dogma:** Padronização das partículas interativas (distância de 150px) em todas as páginas.
+
+
+---
+
+## 🌟 [v0.2.8] - 2026-04-27
+
+### ✨ Adicionado
+- **Portal de Lançamento (Coming Soon):** Implementação de página de pré-lançamento ultra-premium com motor de partículas interativo (`particles.js`), contagem regressiva dinâmica para 28 de Abril e sistema de tradução instantânea (PT/EN) para audiência global.
+- **Micro-Interações de Conversão:** Inclusão de CTA do WhatsApp com animação de pulsação e efeito neon, focado em retenção de leads durante a fase de pré-lançamento.
+
+---
+
 ## 🌟 [v0.2.7] - 2026-04-18
 
 ### ✨ Adicionado
+- **Governança Pro-Max:** Implementação dos pilares de gestão interna (`CONTRIBUTING.md`, `SECURITY.md` e `CODE_OF_CONDUCT.md`), adaptados para um ambiente de Código Fechado e alinhados com o Dogma de Versionamento.
 - **Bandeira de Identidade (Portfolio Badge):** Implementada insígnia monumental "NOSSO PORTFÓLIO — ENGENHARIA DE IMPACTO" no Hero do portfólio, com estilo Glassmorphism e indicador de status pulsante em `tech-blue`.
 - **Blindagem JavaScript:** Encapsulamento do motor `app_motion.js` em scope de bloco para evitar conflitos de redeclaração de variáveis.
 - **Avatares de Iniciais:** Sistema de placeholders dinâmicos (UI Avatars) para testemunhos sem foto oficial, garantindo integridade visual e ausência de erros 404 na consola.

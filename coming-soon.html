@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zedeck's IT | Brevemente</title>
+    <meta name="description" content="Estamos a preparar algo grande na Zedecks IT. Tecnologia, Contabilidade e Marketing. A nova era da Engenharia de Impacto começa em breve.">
+    <meta property="og:title" content="Zedeck's IT | Brevemente">
+    <meta property="og:description" content="Estamos a preparar algo grande na Zedecks IT. Tecnologia, Contabilidade e Marketing.">
+    <meta property="og:type" content="website">
+
+    <script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            background: #0a0f1c;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        #particles-js {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 650px;
+            padding: 20px;
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: bold;
+            color: #00c2ff;
+            text-shadow: 0 0 25px #00c2ff;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-size: 42px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #aaa;
+            margin-bottom: 20px;
+        }
+
+        .lang-switch button {
+            margin: 5px;
+            padding: 6px 12px;
+            border: none;
+            background: #111;
+            color: #fff;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        /* 🔥 COUNTDOWN MODERNO */
+        .countdown-modern {
+            margin: 25px 0;
+            font-size: 38px;
+            font-weight: bold;
+            color: #00c2ff;
+            letter-spacing: 2px;
+            text-shadow: 0 0 15px #00c2ff;
+        }
+
+        .countdown-modern small {
+            font-size: 12px;
+            margin: 0 8px 0 2px;
+            color: #888;
+        }
+
+        .sep {
+            margin: 0 5px;
+            color: #555;
+        }
+
+        .countdown-modern span {
+            display: inline-block;
+            min-width: 35px;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(5px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 📲 WHATSAPP */
+        .whatsapp-btn {
+            margin-top: 25px;
+            padding: 15px 25px;
+            font-size: 18px;
+            border: none;
+            border-radius: 50px;
+            background: #25D366;
+            color: #000;
+            cursor: pointer;
+            font-weight: bold;
+            animation: pulse 1.5s infinite;
+            box-shadow: 0 0 20px #25D366;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 0 15px #25D366;
+            }
+
+            50% {
+                transform: scale(1.08);
+                box-shadow: 0 0 35px #25D366;
+            }
+
+            100% {
+                transform: scale(1);
+                box-shadow: 0 0 15px #25D366;
+            }
+        }
+
+        .footer {
+            margin-top: 25px;
+            font-size: 13px;
+            color: #555;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="particles-js"></div>
+
+    <div class="container">
+
+        <div class="logo">Zedeck's IT</div>
+
+        <div class="lang-switch">
+            <button onclick="setLang('pt')">PT</button>
+            <button onclick="setLang('en')">EN</button>
+        </div>
+
+        <h1 id="title"></h1>
+        <p id="desc"></p>
+
+        <!-- 🔥 NOVO COUNTDOWN -->
+        <div class="countdown-modern">
+            <span id="days">00</span><small id="dTxt"></small>
+            <span class="sep">:</span>
+            <span id="hours">00</span><small id="hTxt"></small>
+            <span class="sep">:</span>
+            <span id="minutes">00</span><small id="mTxt"></small>
+            <span class="sep">:</span>
+            <span id="seconds">00</span><small id="sTxt"></small>
+        </div>
+
+        <!-- 📲 WHATSAPP -->
+        <button class="whatsapp-btn" onclick="goWhats()" id="waBtn">
+            Falar no WhatsApp
+        </button>
+
+        <div class="footer">© 2026 Zedeck's IT</div>
+
+    </div>
+
+    <script>
+        // 🌍 MULTILINGUE
+        const texts = {
+            pt: {
+                title: "Estamos a preparar algo grande 🚀",
+                desc: "Tecnologia, Contabilidade e Inovação. Aguarde.",
+                days: "Dias", hours: "Horas", minutes: "Min", seconds: "Seg",
+                whatsapp: "Falar no WhatsApp"
+            },
+            en: {
+                title: "We are building something big 🚀",
+                desc: "Technology, Accounting and Innovation. Stay tuned.",
+                days: "Days", hours: "Hours", minutes: "Min", seconds: "Sec",
+                whatsapp: "Chat on WhatsApp"
+            }
+        };
+
+        function setLang(lang) {
+            const t = texts[lang];
+            document.getElementById("title").innerText = t.title;
+            document.getElementById("desc").innerText = t.desc;
+            document.getElementById("dTxt").innerText = t.days;
+            document.getElementById("hTxt").innerText = t.hours;
+            document.getElementById("mTxt").innerText = t.minutes;
+            document.getElementById("sTxt").innerText = t.seconds;
+            document.getElementById("waBtn").innerText = t.whatsapp;
+        }
+        setLang('pt');
+
+        // ⏳ COUNTDOWN
+        const launchDate = new Date("April 28, 2026 01:35:00").getTime();
+
+        setInterval(() => {
+            const now = new Date().getTime();
+            const d = launchDate - now;
+
+            if (d <= 0) {
+                // Passou da hora do lançamento (01:00:00)
+                const timePassed = now - launchDate;
+                
+                // Redirecionar após 2 minutos (01:02:00)
+                if (timePassed >= 2 * 60 * 1000) {
+                    window.location.href = "index.html";
+                    return;
+                }
+
+                // Esconder countdown e mostrar mensagem de perspetivas
+                document.querySelector('.countdown-modern').style.display = 'none';
+                
+                // Apresentação digna da Zedecks IT (Durante 2 minutos)
+                if (document.documentElement.lang === 'en') {
+                    document.getElementById("title").innerText = "The Wait is Over. The Future Begins Now. 🚀";
+                    document.getElementById("desc").innerHTML = "Welcome to the new era of Impact Engineering.<br><br>We are synchronizing our ecosystem of <strong>Technology, Accounting, and Marketing</strong>. Preparing a world-class digital experience to scale your business.<br><br><em>Redirecting to the portal in a few seconds...</em>";
+                } else {
+                    document.getElementById("title").innerText = "A Espera Acabou. O Futuro Começa Agora. 🚀";
+                    document.getElementById("desc").innerHTML = "Bem-vindo à nova era da Engenharia de Impacto.<br><br>Estamos a sincronizar o nosso ecossistema de <strong>Tecnologia, Contabilidade e Marketing</strong>. A preparar uma experiência digital de classe mundial para escalar o seu negócio.<br><br><em>A redirecionar para o portal em instantes...</em>";
+                }
+            } else {
+                // Contagem normal
+                document.getElementById("days").innerText = Math.floor(d / (1000 * 60 * 60 * 24)).toString().padStart(2, '0');
+                document.getElementById("hours").innerText = Math.floor((d / (1000 * 60 * 60)) % 24).toString().padStart(2, '0');
+                document.getElementById("minutes").innerText = Math.floor((d / (1000 * 60)) % 60).toString().padStart(2, '0');
+                document.getElementById("seconds").innerText = Math.floor((d / 1000) % 60).toString().padStart(2, '0');
+            }
+        }, 1000);
+
+        // 📲 WHATSAPP
+        function goWhats() {
+            const phone = "258877703308";
+            const msg = "Olá, quero saber mais sobre a Zedeck's IT";
+            window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`);
+        }
+
+        // ✨ PARTICLES
+        particlesJS("particles-js", {
+            particles: {
+                number: { value: 80 },
+                color: { value: "#00c2ff" },
+                shape: { type: "circle" },
+                opacity: { value: 0.5 },
+                size: { value: 3 },
+                line_linked: {
+                    enable: true,
+                    distance: 150,
+                    color: "#00c2ff",
+                    opacity: 0.4,
+                    width: 1
+                },
+                move: { enable: true, speed: 2 }
+            }
+        });
+    </script>
+
+</body>
+
+</html>
