@@ -93,4 +93,4 @@ v0.9.9  → v1.0.0  ✅ (X transbordou → Y+1 → Y transbordou → Z+1)
 > **Esta regra existe para separar a comunicação pública (estável, limpa) do registo técnico (granular, detalhado).**
 
 ---
-*v0.2 - Atualizado em Direção à v0.2.5 do Ecossistema Web*
+*v0.3 - Atualizado em Direção à v0.3.1 do Ecossistema Web*

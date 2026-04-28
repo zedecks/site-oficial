@@ -49,4 +49,4 @@ Ao contribuir para este repositório, concordas que os teus contributos serão l
 
 ---
 
-*v0.2 - Mantido pela Equipa Core da Zedecks IT*
+*v0.3 - Mantido pela Equipa Core da Zedecks IT*

@@ -14,6 +14,12 @@ Este ficheiro regista a evolução diária do ecossistema digital da Zedecks IT.
 - **Bug Fix Crítico (CSS):** Remoção de regras legacy `!important` no `input.css` que forçavam paddings excessivos no `#hero`, restaurando o controlo via utilitários Tailwind.
 - **Higiene Estrutural:** Correção de erro de aninhamento (extra `</div>`) que comprometia a hierarquia do DOM no cabeçalho da `index.html`.
 
+### 🛡️ Arquitetura de Deploy (Pre-Launch)
+- **Gatekeeper Ativo (`index.html`):** Injeção de script de segurança que impede o acesso prematuro ao portal oficial, forçando o redirecionamento para a página de suspense até a hora exata do lançamento.
+- **Lógica de Suspense (`coming-soon.html`):** Implementação de uma "Janela de Apresentação" de 2 minutos pós-contagem, exibindo a visão da Zedecks IT antes da abertura automática das portas (redirecionamento dinâmico).
+- **Páginas Bloqueadas ("Brevemente"):** Transformação das páginas `solucoes.html` e `hosting.html` em *landing pages* estáticas ultra-premium, sem lógicas temporais, blindando as secções em desenvolvimento.
+- **Auditoria Zedecks IT & Higiene:** Resolução de alertas da Checklist Pre-Deploy. Injeção de Meta Tags de SEO (`description`, `og:title`, etc.) e remoção de dívida técnica pesada (como ficheiros CSS órfãos e scripts de auditoria temporários).
+
 ---
 
 ## 🚀 [v0.3.0] - 2026-04-27
