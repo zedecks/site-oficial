@@ -4,6 +4,19 @@ Este ficheiro regista a evolução diária do ecossistema digital da Zedecks IT.
 
 ---
 
+## 🚀 [v0.3.2] - 2026-04-28
+
+### ⚡ Otimização de Performance (Image Assets)
+- **Asset Otimizado:** Conversão da imagem da equipa (`assets/images/equipe_edited.png`) de 6.6MB para formato WebP (`assets/images/equipe_edited.webp`), resultando numa redução de peso de ~96% (250KB).
+- **Higiene de Código:** Atualização do `index.html` para servir o novo asset leve.
+
+### 🔍 SEO Técnico (Search Engine Optimization)
+- **Sitemap Oficial:** Criação do ficheiro `sitemap.xml` mapeando as URLs principais (`/`, `/sobre-nos.html`, `/portfolio.html`, etc.).
+- **Tags Canónicas:** Injeção de `<link rel="canonical">` em todas as páginas ativas (`index`, `portfolio`, `sobre-nos`, `solucoes`, `hosting`) para evitar duplicação de conteúdo e consolidar autoridade.
+
+---
+
+
 ## 🚀 [v0.3.1] - 2026-04-27
 
 ### 🏛️ Unificação do Dogma (Layout Refinement)
