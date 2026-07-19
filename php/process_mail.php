@@ -5,7 +5,7 @@
 // =========================================================================
 
 // Configuração Absoluta de Headers e CORS
-header("Access-Control-Allow-Origin: *");
+header("Access-Control-Allow-Origin: https://zedecks.com");
 header("Access-Control-Allow-Methods: POST, OPTIONS");
 header("Access-Control-Allow-Headers: Content-Type");
 header("Content-Type: application/json; charset=UTF-8");
@@ -36,12 +36,12 @@ if (!$dataObj) {
 // ----------------------------------------------------
 // DESTINATÁRIOS BLINDADOS (Não podem ser alterados pelo cliente/browser)
 // ----------------------------------------------------
-$to = "info@zedecks.com";
-$cc = "iradoweck@gmail.com";
+$to = "info@zedecks.com, iradoweck@gmail.com";
+// $cc removido pois alguns servidores/MTAs ignoram ou falham ao processar headers Cc para emails externos (ex: Gmail).
 
 // Sanitizar título principal da rota do Formulário
 $subjectRaw = isset($dataObj['_subject']) ? $dataObj['_subject'] : 'Nova Lead - Website Zedecks';
-$subject = filter_var($subjectRaw, FILTER_SANITIZE_STRING);
+$subject = htmlspecialchars(strip_tags(trim($subjectRaw)), ENT_QUOTES, 'UTF-8');
 
 // ----------------------------------------------------
 // MOTOR ANTI-SPAM & CONSTRUÇÃO DE CORPO DO EMAIL
@@ -57,10 +57,33 @@ foreach ($dataObj as $key => $value) {
     // Ignorar variáveis injetadas via core antigo
     if (strpos($key, '_') === 0 && $key !== '_subject') continue;
     
-    // Purificar chaves e chaves (Proteção XSS / Injection)
-    $safeKey = filter_var(trim($key), FILTER_SANITIZE_STRING);
-    $safeVal = filter_var(trim($value), FILTER_SANITIZE_STRING);
+    // Purificar chaves e valores (Proteção XSS / Injection e compatível com PHP 8.1+)
+    $safeKey = htmlspecialchars(strip_tags(trim($key)), ENT_QUOTES, 'UTF-8');
+    $safeVal = htmlspecialchars(strip_tags(trim($value)), ENT_QUOTES, 'UTF-8');
     
+    // Validações Rígidas de Backend (Segurança Adicional)
+    // 1. Limitar Comprimento de Textos Grandes silenciosamente
+    if(strlen($safeVal) > 1500) {
+        $safeVal = substr($safeVal, 0, 1500);
+    }
+
+    $keyLower = strtolower($safeKey);
+
+    // 2. Bloquear números em campos de Nome e capitalizar
+    if (strpos($keyLower, 'nome') !== false && strpos($keyLower, 'empresa') === false) {
+        $safeVal = preg_replace('/[0-9]+/', '', $safeVal); // Limpa números
+        $safeVal = ucwords(strtolower(trim($safeVal))); // Força Capitalização
+    }
+
+    // 3. Validar Telefone (Apenas números, espaços e +)
+    if (strpos($keyLower, 'telefone') !== false || strpos($keyLower, 'whatsapp') !== false || strpos($keyLower, 'phone') !== false) {
+        $safeVal = preg_replace('/[^0-9+\s]+/', '', $safeVal); // Deixa apenas numeros, + e espaços
+        // Se exceder 25 caracteres (limite razoável para telefones longos)
+        if (strlen($safeVal) > 25) {
+            $safeVal = substr($safeVal, 0, 25);
+        }
+    }
+
     if(empty($safeVal)) continue;
 
     // Monitorizar o rácio de spam do input (Conteúdos da mensagem)
@@ -91,8 +114,7 @@ $headers = "MIME-Version: 1.0\r\n";
 $headers .= "Content-Type: text/plain; charset=UTF-8\r\n";
 // O rementente DEVE utilizar o domínio que enviará (Evita marcação SPAM e Spoofing no Cpanel)
 $headers .= "From: Zedecks Contactos <no-reply@zedecks.com>\r\n";
-$headers .= "Reply-To: $to\r\n";
-$headers .= "Cc: $cc\r\n";
+$headers .= "Reply-To: info@zedecks.com\r\n";
 $headers .= "X-Mailer: PHP/" . phpversion();
 
 // Disparar o core nativo de mailers Cpanel

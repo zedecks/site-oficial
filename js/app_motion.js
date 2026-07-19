@@ -8,17 +8,24 @@ const mobileMenu = document.querySelector('#mobile-menu');
 const mobileLinks = document.querySelectorAll('.mobile-link');
 
 // Cabeçalho Fixo (Sticky Header)
+let ticking = false;
 window.addEventListener('scroll', () => {
-    if (window.scrollY > 50) {
-        header.classList.remove('p-6');
-        header.classList.add('p-2');
-        navContainer.classList.add('bg-zedecks-dark/95', 'shadow-lg');
-        navContainer.classList.remove('bg-zedecks-dark/80', 'backdrop-blur-md');
-    } else {
-        header.classList.add('p-6');
-        header.classList.remove('p-2');
-        navContainer.classList.remove('bg-zedecks-dark/95', 'shadow-lg');
-        navContainer.classList.add('bg-zedecks-dark/80', 'backdrop-blur-md');
+    if (!ticking) {
+        window.requestAnimationFrame(() => {
+            if (window.scrollY > 50) {
+                header.classList.remove('p-6');
+                header.classList.add('p-2');
+                navContainer.classList.add('bg-zedecks-dark/95', 'shadow-lg');
+                navContainer.classList.remove('bg-zedecks-dark/80', 'backdrop-blur-md');
+            } else {
+                header.classList.add('p-6');
+                header.classList.remove('p-2');
+                navContainer.classList.remove('bg-zedecks-dark/95', 'shadow-lg');
+                navContainer.classList.add('bg-zedecks-dark/80', 'backdrop-blur-md');
+            }
+            ticking = false;
+        });
+        ticking = true;
     }
 });
 
@@ -776,7 +783,18 @@ window.sendZedecksForm = async function (formType, formElement) {
                 dataObj['ServicosSelecionados'].push(val);
             }
         } else if (input.value) {
-            dataObj[labelText] = input.value;
+            let finalValue = input.value;
+            
+            // Validação e normalização UX Frontend
+            if (labelText.toLowerCase().includes('nome')) {
+                // Remove números do nome e força Title Case
+                finalValue = finalValue.replace(/[0-9]/g, '')
+                                       .split(' ')
+                                       .map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
+                                       .join(' ')
+                                       .trim();
+            }
+            dataObj[labelText] = finalValue;
         }
     });
 
@@ -827,6 +845,34 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 });
 
+// UX em Tempo Real: Limpeza Imediata de Inputs (Silent Masking)
+document.addEventListener('DOMContentLoaded', () => {
+    const allInputs = document.querySelectorAll('input');
+    
+    allInputs.forEach(input => {
+        input.addEventListener('input', (e) => {
+            const nameLabel = (input.name || input.id || '').toLowerCase();
+            const parentLabel = input.closest('div') ? input.closest('div').innerText.toLowerCase() : '';
+            
+            // Campo de Nome Pessoal (ignorar campos de empresa)
+            const isPersonalName = (nameLabel.includes('nome') || parentLabel.includes('nome')) && !nameLabel.includes('empresa') && !parentLabel.includes('empresa');
+            
+            if (isPersonalName) {
+                // Remove qualquer coisa que não seja letra ou espaço (sem avisos)
+                let cleanVal = e.target.value.replace(/[^A-Za-zÀ-ú\s]/g, '');
+                
+                // Formatar para Iniciais Maiúsculas enquanto escreve
+                e.target.value = cleanVal.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join(' ');
+            }
+            
+            // Campo de Telefone: Remover letras instantaneamente
+            if (nameLabel.includes('phone') || nameLabel.includes('telefone') || input.type === 'tel' || parentLabel.includes('whatsapp')) {
+                e.target.value = e.target.value.replace(/[^0-9+\s]/g, '');
+            }
+        });
+    });
+});
+
 // --- Briefing Multi-Step Form Logic ---
 document.addEventListener('DOMContentLoaded', () => {
     const briefingForm = document.getElementById('briefing-form');
@@ -861,12 +907,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
     nextBtns.forEach(btn => {
         btn.addEventListener('click', () => {
-            const currentInputs = steps[currentStep].querySelectorAll('input[required], textarea[required]');
+            const currentInputs = steps[currentStep].querySelectorAll('input[required], select[required], textarea[required]');
             let isValid = true;
+            
             currentInputs.forEach(input => {
-                if (!input.value) {
+                if (!input.value || !input.checkValidity()) {
                     isValid = false;
                     input.classList.add('border-red-500');
+                    if (!input.value) {
+                        // Empty field error
+                    } else {
+                        // Let the browser show native invalid format alert (like missing @ in email)
+                        input.reportValidity();
+                    }
                 } else {
                     input.classList.remove('border-red-500');
                 }
@@ -1157,4 +1210,13 @@ function initUltraPremiumInteractions() {
     }
 }
 
+    // E. GSAP Global Cleanup (UX Audit Memory Leak Fix)
+    window.addEventListener('beforeunload', () => {
+        if (typeof ScrollTrigger !== 'undefined') {
+            ScrollTrigger.killAll();
+        }
+        if (typeof gsap !== 'undefined') {
+            gsap.killTweensOf('*');
+        }
+    });
 }
