@@ -8,17 +8,24 @@ const mobileMenu = document.querySelector('#mobile-menu');
 const mobileLinks = document.querySelectorAll('.mobile-link');
 
 // Cabeçalho Fixo (Sticky Header)
+let ticking = false;
 window.addEventListener('scroll', () => {
-    if (window.scrollY > 50) {
-        header.classList.remove('p-6');
-        header.classList.add('p-2');
-        navContainer.classList.add('bg-zedecks-dark/95', 'shadow-lg');
-        navContainer.classList.remove('bg-zedecks-dark/80', 'backdrop-blur-md');
-    } else {
-        header.classList.add('p-6');
-        header.classList.remove('p-2');
-        navContainer.classList.remove('bg-zedecks-dark/95', 'shadow-lg');
-        navContainer.classList.add('bg-zedecks-dark/80', 'backdrop-blur-md');
+    if (!ticking) {
+        window.requestAnimationFrame(() => {
+            if (window.scrollY > 50) {
+                header.classList.remove('p-6');
+                header.classList.add('p-2');
+                navContainer.classList.add('bg-zedecks-dark/95', 'shadow-lg');
+                navContainer.classList.remove('bg-zedecks-dark/80', 'backdrop-blur-md');
+            } else {
+                header.classList.add('p-6');
+                header.classList.remove('p-2');
+                navContainer.classList.remove('bg-zedecks-dark/95', 'shadow-lg');
+                navContainer.classList.add('bg-zedecks-dark/80', 'backdrop-blur-md');
+            }
+            ticking = false;
+        });
+        ticking = true;
     }
 });
 

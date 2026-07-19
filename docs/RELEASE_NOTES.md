@@ -4,6 +4,18 @@ Este ficheiro regista a evolução diária do ecossistema digital da Zedecks IT.
 
 ---
 
+## 🚀 [v0.3.4] - 2026-07-19
+
+### 🚀 Melhorado
+- **Performance de Interface:** Implementação de `requestAnimationFrame` no event listener de scroll (`app_motion.js`) para prevenir *stuttering* no cabeçalho fixo durante a navegação.
+
+### 🔧 Corrigido
+- **Processamento de Formulários:** Adição de exceção no backend (`process_mail.php`) para preservar números nos nomes de empresas em envios de formulário.
+- **Política de CORS:** Reforço de segurança no backend alterando a origem permitida de `*` para `https://zedecks.com`.
+- **Dogma Visual (Purple Ban):** Eliminação de classes e sombras baseadas na cor roxa nas páginas `index.html` e `sobre-nos.html`, padronizadas agora para a paleta oficial *cyan-500* e *tech-blue*.
+
+---
+
 ## 🚀 [v0.3.3] - 2026-07-19
 
 ### ✨ Adicionado
