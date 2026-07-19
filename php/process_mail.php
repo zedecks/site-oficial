@@ -41,7 +41,7 @@ $to = "info@zedecks.com, iradoweck@gmail.com";
 
 // Sanitizar título principal da rota do Formulário
 $subjectRaw = isset($dataObj['_subject']) ? $dataObj['_subject'] : 'Nova Lead - Website Zedecks';
-$subject = filter_var($subjectRaw, FILTER_SANITIZE_STRING);
+$subject = htmlspecialchars(strip_tags(trim($subjectRaw)), ENT_QUOTES, 'UTF-8');
 
 // ----------------------------------------------------
 // MOTOR ANTI-SPAM & CONSTRUÇÃO DE CORPO DO EMAIL
@@ -57,9 +57,9 @@ foreach ($dataObj as $key => $value) {
     // Ignorar variáveis injetadas via core antigo
     if (strpos($key, '_') === 0 && $key !== '_subject') continue;
     
-    // Purificar chaves e chaves (Proteção XSS / Injection)
-    $safeKey = filter_var(trim($key), FILTER_SANITIZE_STRING);
-    $safeVal = filter_var(trim($value), FILTER_SANITIZE_STRING);
+    // Purificar chaves e valores (Proteção XSS / Injection e compatível com PHP 8.1+)
+    $safeKey = htmlspecialchars(strip_tags(trim($key)), ENT_QUOTES, 'UTF-8');
+    $safeVal = htmlspecialchars(strip_tags(trim($value)), ENT_QUOTES, 'UTF-8');
     
     if(empty($safeVal)) continue;
 
