@@ -847,8 +847,10 @@ document.addEventListener('DOMContentLoaded', () => {
             const nameLabel = (input.name || input.id || '').toLowerCase();
             const parentLabel = input.closest('div') ? input.closest('div').innerText.toLowerCase() : '';
             
-            // Campo de Nome: Remover números e símbolos instantaneamente, forçar Title Case
-            if (nameLabel.includes('nome') || parentLabel.includes('nome')) {
+            // Campo de Nome Pessoal (ignorar campos de empresa)
+            const isPersonalName = (nameLabel.includes('nome') || parentLabel.includes('nome')) && !nameLabel.includes('empresa') && !parentLabel.includes('empresa');
+            
+            if (isPersonalName) {
                 // Remove qualquer coisa que não seja letra ou espaço (sem avisos)
                 let cleanVal = e.target.value.replace(/[^A-Za-zÀ-ú\s]/g, '');
                 
@@ -857,7 +859,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
             
             // Campo de Telefone: Remover letras instantaneamente
-            if (nameLabel.includes('phone') || nameLabel.includes('telefone') || input.type === 'tel') {
+            if (nameLabel.includes('phone') || nameLabel.includes('telefone') || input.type === 'tel' || parentLabel.includes('whatsapp')) {
                 e.target.value = e.target.value.replace(/[^0-9+\s]/g, '');
             }
         });
@@ -898,12 +900,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
     nextBtns.forEach(btn => {
         btn.addEventListener('click', () => {
-            const currentInputs = steps[currentStep].querySelectorAll('input[required], textarea[required]');
+            const currentInputs = steps[currentStep].querySelectorAll('input[required], select[required], textarea[required]');
             let isValid = true;
+            
             currentInputs.forEach(input => {
-                if (!input.value) {
+                if (!input.value || !input.checkValidity()) {
                     isValid = false;
                     input.classList.add('border-red-500');
+                    if (!input.value) {
+                        // Empty field error
+                    } else {
+                        // Let the browser show native invalid format alert (like missing @ in email)
+                        input.reportValidity();
+                    }
                 } else {
                     input.classList.remove('border-red-500');
                 }
