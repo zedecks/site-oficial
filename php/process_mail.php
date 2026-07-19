@@ -36,8 +36,8 @@ if (!$dataObj) {
 // ----------------------------------------------------
 // DESTINATÁRIOS BLINDADOS (Não podem ser alterados pelo cliente/browser)
 // ----------------------------------------------------
-$to = "info@zedecks.com";
-$cc = "iradoweck@gmail.com";
+$to = "info@zedecks.com, iradoweck@gmail.com";
+// $cc removido pois alguns servidores/MTAs ignoram ou falham ao processar headers Cc para emails externos (ex: Gmail).
 
 // Sanitizar título principal da rota do Formulário
 $subjectRaw = isset($dataObj['_subject']) ? $dataObj['_subject'] : 'Nova Lead - Website Zedecks';
@@ -91,8 +91,7 @@ $headers = "MIME-Version: 1.0\r\n";
 $headers .= "Content-Type: text/plain; charset=UTF-8\r\n";
 // O rementente DEVE utilizar o domínio que enviará (Evita marcação SPAM e Spoofing no Cpanel)
 $headers .= "From: Zedecks Contactos <no-reply@zedecks.com>\r\n";
-$headers .= "Reply-To: $to\r\n";
-$headers .= "Cc: $cc\r\n";
+$headers .= "Reply-To: info@zedecks.com\r\n";
 $headers .= "X-Mailer: PHP/" . phpversion();
 
 // Disparar o core nativo de mailers Cpanel
