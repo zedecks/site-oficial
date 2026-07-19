@@ -61,6 +61,29 @@ foreach ($dataObj as $key => $value) {
     $safeKey = htmlspecialchars(strip_tags(trim($key)), ENT_QUOTES, 'UTF-8');
     $safeVal = htmlspecialchars(strip_tags(trim($value)), ENT_QUOTES, 'UTF-8');
     
+    // Validações Rígidas de Backend (Segurança Adicional)
+    // 1. Limitar Comprimento de Textos Grandes (Evitar Buffer/Memory overflow)
+    if(strlen($safeVal) > 1500) {
+        $safeVal = substr($safeVal, 0, 1500) . "... [TRUNCADO PELO FIREWALL]";
+    }
+
+    $keyLower = strtolower($safeKey);
+
+    // 2. Bloquear números em campos de Nome e capitalizar
+    if (strpos($keyLower, 'nome') !== false) {
+        $safeVal = preg_replace('/[0-9]+/', '', $safeVal); // Limpa números
+        $safeVal = ucwords(strtolower(trim($safeVal))); // Força Capitalização
+    }
+
+    // 3. Validar Telefone (Apenas números, espaços e +)
+    if (strpos($keyLower, 'telefone') !== false || strpos($keyLower, 'whatsapp') !== false || strpos($keyLower, 'phone') !== false) {
+        $safeVal = preg_replace('/[^0-9+\s]+/', '', $safeVal); // Deixa apenas numeros, + e espaços
+        // Se exceder 25 caracteres (limite razoável para telefones longos)
+        if (strlen($safeVal) > 25) {
+            $safeVal = substr($safeVal, 0, 25);
+        }
+    }
+
     if(empty($safeVal)) continue;
 
     // Monitorizar o rácio de spam do input (Conteúdos da mensagem)

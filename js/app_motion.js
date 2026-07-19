@@ -776,7 +776,18 @@ window.sendZedecksForm = async function (formType, formElement) {
                 dataObj['ServicosSelecionados'].push(val);
             }
         } else if (input.value) {
-            dataObj[labelText] = input.value;
+            let finalValue = input.value;
+            
+            // Validação e normalização UX Frontend
+            if (labelText.toLowerCase().includes('nome')) {
+                // Remove números do nome e força Title Case
+                finalValue = finalValue.replace(/[0-9]/g, '')
+                                       .split(' ')
+                                       .map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
+                                       .join(' ')
+                                       .trim();
+            }
+            dataObj[labelText] = finalValue;
         }
     });
 
