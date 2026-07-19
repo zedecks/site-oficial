@@ -4,6 +4,25 @@ Este ficheiro regista a evolução diária do ecossistema digital da Zedecks IT.
 
 ---
 
+## 🚀 [v0.3.3] - 2026-07-19
+
+### ✨ Adicionado
+- **Projetos de Portfólio:** Integração da *Spicy House* (App & Ecossistema) e *NN Agência* (Web Cinematic) ao painel de portfólio completo (`portfolio.html`).
+- **Cards de Destaque:** Inserção dos dois novos projetos no grid interativo da página inicial (`index.html`), mantendo o layout balanceado e responsivo.
+
+### 🚀 Melhorado
+- **Otimização de Imagens (WebP):** Utilização de *scripting* Node.js/Sharp para extrair e converter localmente as imagens base dos novos projetos (logotipos e previews) de PNG para WebP nativo de alta compressão.
+
+### 🔄 Alterado
+- **Sitemap Dinâmico:** Atualização da data de modificação (`<lastmod>`) em todas as rotas ativas no ficheiro `sitemap.xml`.
+- **Arquitetura Visual:** Atualização da `tech stack` da NN Agência para *React 19, Vite 8, Tailwind v4, GSAP e Lenis* na listagem de detalhes.
+
+### 🗑️ Removido
+- **Scripts Obsoletos:** Remoção de um bloco `<script>` gatekeeper obsoleto (`script.js` legacy check) que atrasava a renderização no `index.html`.
+- **Assets Pesados:** Eliminação definitiva das imagens originais em formato pesado (`equipe.png`, `equipe_edited.png`).
+
+---
+
 ## 🚀 [v0.3.2] - 2026-04-28
 
 ### ⚡ Otimização de Performance (Image Assets)

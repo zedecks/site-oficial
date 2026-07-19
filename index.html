@@ -3,14 +3,6 @@
 
 <head>
     <meta charset="UTF-8">
-    <script>
-        // GATEKEEPER: Redireciona para o coming-soon se ainda não for a hora
-        const launchDate = new Date("April 28, 2026 01:35:00").getTime();
-        const portalOpenTime = launchDate + (2 * 60 * 1000); // 01:37:00
-        if (new Date().getTime() < portalOpenTime) {
-            window.location.href = "coming-soon.html";
-        }
-    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Zedecks IT | Soluções Digitais & Corporativas</title>
     <meta name="description"
@@ -25,7 +17,7 @@
     <meta property="og:title" content="Zedecks IT | Soluções Digitais & Corporativas">
     <meta property="og:description"
         content="Inovação e estratégia para o seu negócio. TI, Contabilidade e Marketing de alto desempenho em Moçambique.">
-    <meta property="og:image" content="./assets/images/og-image.png">
+    <meta property="og:image" content="https://zedecks.com/assets/images/og-image.png">
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
@@ -33,7 +25,7 @@
     <meta property="twitter:title" content="Zedecks IT | Soluções Digitais & Corporativas">
     <meta property="twitter:description"
         content="Infraestrutura e estratégia digital premium para empresas que buscam escala.">
-    <meta property="twitter:image" content="./assets/images/og-image.png">
+    <meta property="twitter:image" content="https://zedecks.com/assets/images/og-image.png">
 
     <!-- Schema.org JSON-LD -->
     <script type="application/ld+json">
@@ -1363,6 +1355,96 @@
                     </div>
 
                 </div>
+
+                <!-- Projeto 4: Spicy House (Esquerda, Row 2) -->
+                <div class="group relative rounded-xl overflow-hidden bg-gray-900 border border-gray-200 dark:border-white/10 shadow-lg hover:shadow-2xl hover:shadow-gray-400/20 transition-all duration-500 md:col-span-1 lg:col-span-1"
+                    style="height: 450px;">
+                    <!-- Background Image -->
+                    <div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
+                        style="background-image: url('./assets/images/portfolio/spicyhouse_preview.webp');">
+                    </div>
+
+                    <!-- Overlay escuro dinâmico -->
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-gray-900 via-gray-900/60 to-transparent opacity-50 group-hover:opacity-90 transition-opacity duration-300">
+                    </div>
+
+                    <!-- Content interno -->
+                    <div
+                        class="absolute inset-0 p-8 flex flex-col justify-end transform transition-transform duration-500">
+                        <div class="mb-auto mt-4">
+                            <span
+                                class="px-4 py-2 bg-orange-500/20 text-orange-400 text-xs font-bold tracking-wider uppercase rounded-full border border-orange-500/30 backdrop-blur-md">App & Ecossistema</span>
+                        </div>
+
+                        <h4
+                            class="text-3xl font-black text-white mb-2 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                            Spicy House</h4>
+                        <p
+                            class="text-gray-300 text-sm mb-6 opacity-0 translate-y-8 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500 font-light">
+                            Ecossistema integrado de delivery com apps móveis, painel web e sistema operacional central.
+                        </p>
+
+                        <!-- Botão -->
+                        <div
+                            class="opacity-0 translate-y-8 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500 delay-100">
+                            <a href="https://spicehouses.com" target="_blank" rel="noopener noreferrer"
+                                class="inline-flex items-center gap-2 text-orange-400 font-bold hover:text-white transition-colors">
+                                Ver Ecossistema <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none"
+                                    viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projeto 5: NN Agencia (Direita, Row 2 - Expandido) -->
+                <div class="group relative rounded-xl overflow-hidden bg-gray-900 border border-gray-200 dark:border-white/10 shadow-lg hover:shadow-2xl hover:shadow-tech-blue/20 transition-all duration-500 md:col-span-1 lg:col-span-2"
+                    style="height: 450px;">
+                    <!-- Background Image -->
+                    <div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
+                        style="background-image: url('./assets/images/portfolio/nn_preview.webp');">
+                    </div>
+
+                    <!-- Overlay escuro dinâmico -->
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-gray-900 via-gray-900/60 to-transparent opacity-50 group-hover:opacity-90 transition-opacity duration-300">
+                    </div>
+
+                    <!-- Content interno -->
+                    <div
+                        class="absolute inset-0 p-8 flex flex-col justify-end transform transition-transform duration-500">
+                        <div class="mb-auto mt-4">
+                            <span
+                                class="px-4 py-2 bg-tech-blue/20 text-tech-blue text-xs font-bold tracking-wider uppercase rounded-full border border-tech-blue/30 backdrop-blur-md">Web & Cinematic</span>
+                        </div>
+
+                        <h4
+                            class="text-3xl font-black text-white mb-2 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                            NN Agência</h4>
+                        <p
+                            class="text-gray-300 text-sm mb-6 opacity-0 translate-y-8 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500 font-light">
+                            Presença digital premium através de um site corporativo imersivo, alinhado ao posicionamento e conversão.
+                        </p>
+
+                        <!-- Botão -->
+                        <div
+                            class="opacity-0 translate-y-8 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500 delay-100">
+                            <a href="https://nietzchenicolau.com" target="_blank" rel="noopener noreferrer"
+                                class="inline-flex items-center gap-2 text-tech-blue font-bold hover:text-white transition-colors">
+                                Explorar Agência <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none"
+                                    viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
 
                 <!-- Footer Base Actions -->
                 <div class="mt-24 text-center">
