@@ -5,7 +5,7 @@
 // =========================================================================
 
 // Configuração Absoluta de Headers e CORS
-header("Access-Control-Allow-Origin: *");
+header("Access-Control-Allow-Origin: https://zedecks.com");
 header("Access-Control-Allow-Methods: POST, OPTIONS");
 header("Access-Control-Allow-Headers: Content-Type");
 header("Content-Type: application/json; charset=UTF-8");
@@ -70,7 +70,7 @@ foreach ($dataObj as $key => $value) {
     $keyLower = strtolower($safeKey);
 
     // 2. Bloquear números em campos de Nome e capitalizar
-    if (strpos($keyLower, 'nome') !== false) {
+    if (strpos($keyLower, 'nome') !== false && strpos($keyLower, 'empresa') === false) {
         $safeVal = preg_replace('/[0-9]+/', '', $safeVal); // Limpa números
         $safeVal = ucwords(strtolower(trim($safeVal))); // Força Capitalização
     }

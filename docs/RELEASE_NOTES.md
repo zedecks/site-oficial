@@ -11,11 +11,17 @@ Este ficheiro regista a evolução diária do ecossistema digital da Zedecks IT.
 - **Cards de Destaque:** Inserção dos dois novos projetos no grid interativo da página inicial (`index.html`), mantendo o layout balanceado e responsivo.
 
 ### 🚀 Melhorado
+- **Performance de Interface:** Implementação de `requestAnimationFrame` no event listener de scroll (`app_motion.js`) para prevenir *stuttering* no cabeçalho fixo durante a navegação.
 - **Otimização de Imagens (WebP):** Utilização de *scripting* Node.js/Sharp para extrair e converter localmente as imagens base dos novos projetos (logotipos e previews) de PNG para WebP nativo de alta compressão.
 
 ### 🔄 Alterado
 - **Sitemap Dinâmico:** Atualização da data de modificação (`<lastmod>`) em todas as rotas ativas no ficheiro `sitemap.xml`.
 - **Arquitetura Visual:** Atualização da `tech stack` da NN Agência para *React 19, Vite 8, Tailwind v4, GSAP e Lenis* na listagem de detalhes.
+
+### 🔧 Corrigido
+- **Processamento de Formulários:** Adição de exceção no backend (`process_mail.php`) para preservar números nos nomes de empresas em envios de formulário.
+- **Política de CORS:** Reforço de segurança no backend alterando a origem permitida de `*` para `https://zedecks.com`.
+- **Dogma Visual (Purple Ban):** Eliminação de classes e sombras baseadas na cor roxa nas páginas `index.html` e `sobre-nos.html`, padronizadas agora para a paleta oficial *cyan-500* e *tech-blue*.
 
 ### 🗑️ Removido
 - **Scripts Obsoletos:** Remoção de um bloco `<script>` gatekeeper obsoleto (`script.js` legacy check) que atrasava a renderização no `index.html`.
