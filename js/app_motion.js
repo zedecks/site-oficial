@@ -1210,4 +1210,13 @@ function initUltraPremiumInteractions() {
     }
 }
 
+    // E. GSAP Global Cleanup (UX Audit Memory Leak Fix)
+    window.addEventListener('beforeunload', () => {
+        if (typeof ScrollTrigger !== 'undefined') {
+            ScrollTrigger.killAll();
+        }
+        if (typeof gsap !== 'undefined') {
+            gsap.killTweensOf('*');
+        }
+    });
 }
