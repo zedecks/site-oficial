@@ -62,9 +62,9 @@ foreach ($dataObj as $key => $value) {
     $safeVal = htmlspecialchars(strip_tags(trim($value)), ENT_QUOTES, 'UTF-8');
     
     // Validações Rígidas de Backend (Segurança Adicional)
-    // 1. Limitar Comprimento de Textos Grandes (Evitar Buffer/Memory overflow)
+    // 1. Limitar Comprimento de Textos Grandes silenciosamente
     if(strlen($safeVal) > 1500) {
-        $safeVal = substr($safeVal, 0, 1500) . "... [TRUNCADO PELO FIREWALL]";
+        $safeVal = substr($safeVal, 0, 1500);
     }
 
     $keyLower = strtolower($safeKey);

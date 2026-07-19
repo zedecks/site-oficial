@@ -838,6 +838,32 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 });
 
+// UX em Tempo Real: Limpeza Imediata de Inputs (Silent Masking)
+document.addEventListener('DOMContentLoaded', () => {
+    const allInputs = document.querySelectorAll('input');
+    
+    allInputs.forEach(input => {
+        input.addEventListener('input', (e) => {
+            const nameLabel = (input.name || input.id || '').toLowerCase();
+            const parentLabel = input.closest('div') ? input.closest('div').innerText.toLowerCase() : '';
+            
+            // Campo de Nome: Remover números e símbolos instantaneamente, forçar Title Case
+            if (nameLabel.includes('nome') || parentLabel.includes('nome')) {
+                // Remove qualquer coisa que não seja letra ou espaço (sem avisos)
+                let cleanVal = e.target.value.replace(/[^A-Za-zÀ-ú\s]/g, '');
+                
+                // Formatar para Iniciais Maiúsculas enquanto escreve
+                e.target.value = cleanVal.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join(' ');
+            }
+            
+            // Campo de Telefone: Remover letras instantaneamente
+            if (nameLabel.includes('phone') || nameLabel.includes('telefone') || input.type === 'tel') {
+                e.target.value = e.target.value.replace(/[^0-9+\s]/g, '');
+            }
+        });
+    });
+});
+
 // --- Briefing Multi-Step Form Logic ---
 document.addEventListener('DOMContentLoaded', () => {
     const briefingForm = document.getElementById('briefing-form');
