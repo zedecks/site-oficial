@@ -54,3 +54,7 @@ out/
 /*.webp
 /*.gif
 /*.svg
+
+# Drafts & Unreleased Legal Documents
+termos-de-uso.html
+
