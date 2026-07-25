@@ -1,0 +1,3 @@
+[submodule "zncreative-studio"]
+	path = zncreative-studio
+	url = https://github.com/zedecks/zncreative-studio.git
