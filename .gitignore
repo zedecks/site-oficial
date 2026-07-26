@@ -20,8 +20,12 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
-# AI Agent directories (Critical Security)
+# AI Agent Directories & Cache (Critical Security & Git Exclusion)
 .agent/
+.agents/
+.gemini/
+.geminiignore
+.system_generated/
 .cursor/
 .cursorrules
 
@@ -34,11 +38,12 @@ yarn-error.log*
 *.sln
 *.sw?
 
-# Build outputs (Se necessário, mas muitas vezes na Vercel ignora-se a pasta de build)
+# Build outputs
 dist/
 build/
 .next/
 out/
+zncreative-studio/dist/
 
 # Caching/Temp files
 .npm
@@ -60,5 +65,3 @@ termos-de-uso.html
 privacidade.html
 politica-de-privacidade.html
 politica-privacidade.html
-
-
