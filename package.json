@@ -4,6 +4,7 @@
   "description": "Zedecks IT Digital Ecosystem",
   "main": "index.html",
   "scripts": {
+    "dev": "npx -y serve . -l 8006",
     "build:css": "tailwindcss -i ./src/input.css -o ./dist/output.css --watch"
   },
   "keywords": [],
