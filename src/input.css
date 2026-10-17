@@ -1,6 +1,5 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+@config "../tailwind.config.js";
 
 @layer base {
   body {
@@ -146,15 +145,15 @@
 
   /* --- ESTADOS INTERATIVOS (v4.4.0) --- */
   .core-active {
-    @apply bg-tech-blue/20 border-tech-blue/30 scale-105 shadow-lg shadow-tech-blue/10 !important;
+    @apply !bg-tech-blue/20 !border-tech-blue/30 !scale-105 !shadow-lg !shadow-tech-blue/10;
   }
 
   .core-active svg {
-    @apply scale-110 text-tech-blue !important;
+    @apply !scale-110 !text-tech-blue;
   }
 
   .core-active span {
-    @apply text-tech-blue font-black !important;
+    @apply !text-tech-blue !font-black;
   }
 
   /* Transições de Conteúdo Hero */
