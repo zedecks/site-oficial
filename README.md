@@ -1,3 +1,5 @@
+> Este repositório é parte da organização técnica da Zedeck's IT — consulte o **[Dossiê-Mestre do Ecossistema](../DOSSIE_ECOSSISTEMA_ZEDECKS.md)** e as regras em **[AGENTS.md](../AGENTS.md)** antes de iniciar qualquer trabalho. Ver também visão geral em [zedecks/opensource](https://github.com/zedecks/opensource) e identidade em [zedecks/design-system](https://github.com/zedecks/design-system).
+
 <div align="center">
   <img src="assets/images/logotipo.png" alt="Zedecks IT Logo" width="300"/>
 
@@ -8,18 +10,22 @@
   [![Versão](https://img.shields.io/badge/Versão-v0.3-FFD700?style=for-the-badge&logo=appveyor)](#)
   [![Status](https://img.shields.io/badge/Status-Estável-00FF00?style=for-the-badge)](#)
   [![Localização](https://img.shields.io/badge/Nampula-Moçambique-e91111?style=for-the-badge)](#)
+  [![Licença](https://img.shields.io/badge/Repositório-Closed--Source-red?style=for-the-badge)](#)
 </div>
 
 ---
 
 ## 🏢 A Nossa Identidade
 
-A **Zedecks IT** não é apenas uma agência; somos o centro nevrálgico onde a **Tecnologia**, a **Produção Visual** e a **Gestão Estratégica** se fundem para criar impacto real. Com sede em Maputo, Moçambique, resolvemos a fragmentação de fornecedores através de um ecossistema unificado.
+A **Zedecks IT** não é apenas uma agência; somos o centro nevrálgico onde a **Tecnologia**, a **Produção Visual** e a **Gestão Estratégica** se fundem para criar impacto real. Com sede em Nampula, Moçambique, criamos produtos, plataformas e soluções digitais sob a assinatura *"Made by Zedeck's IT"*.
 
 ### Pilares de Atuação
 1.  **TI & Desenvolvimento:** Criação de plataformas premium focado em interatividade pro-max e robustez de ecossistema inteligente.
 2.  **Branding & Cinematic:** Produção de conteúdo visual de alto calibre e marketing de performance.
 3.  **Consultoria & Contabilidade:** Apoio fiscal e financeiro para garantir a solidez do seu crescimento.
+
+> 🛡️ **Nota de Segurança & Isolamento (Regra R4):**
+> O site institucional é estritamente público e voltado a visitantes/leads. **Não possui sistema de autenticação próprio** e é **totalmente isolado do `dashboard`** por design (princípio de isolamento por raio de explosão — Regra R4 do `AGENTS.md`).
 
 ---
 
@@ -29,7 +35,7 @@ Este repositório contém a infraestrutura web nativa da Zedecks IT. Construído
 
 ### 🛠️ Stack Tecnológico Pro-Max
 - **HTML5 Semântico:** Estrutura otimizada para SEO e acessibilidade (SEO-First).
-- **Tailwind CSS v3+:** Design System fluido com atomização de estilos para mínima carga de CSS.
+- **Tailwind CSS v3+ & Design Tokens:** Consome tokens padronizados de `@zedecks/design-tokens` com atomização de estilos para mínima carga de CSS.
 - **GSAP 3 (Cinematic Engine):** Animações físicas e interatividade scroll-driven sem sacrificar a performance.
 - **Vanilla Javascript:** Lógica pura e direta, mantendo o bundle leve.
 - **Micro-Backend PHP:** Processamento de mail e segurança SMTP via `/php`.
@@ -58,19 +64,19 @@ Adotamos um sistema de versionamento proprietário **`vZ.Y.X`** que é lei dogm�
 | **Versão** | `Z` não tem limite de reset | Cresce livremente |
 
 > [!IMPORTANT]
-> **Regra do README:** A versão exibida no README e nos badges é **sempre `vZ.Y`** (sem patch). O patch (`X`) existe **apenas** no `RELEASE_NOTES.md`. Esta regra é inviolável.
+> **Regra do README:** A versão exibida no README e nos badges é **sempre `vZ.Y`** (sem patch). O patch (`X`) existe **apenas** no `CHANGELOG.md`. Esta regra é inviolável.
 
-### Categorias do Changelog (RELEASE_NOTES)
+### Categorias do Changelog (CHANGELOG.md)
 
-Cada entrada no `RELEASE_NOTES.md` deve usar exclusivamente estas 5 categorias:
+Cada entrada no `CHANGELOG.md` deve usar exclusivamente estas 5 categorias (em inglês):
 
 | Ícone | Categoria | Quando Usar |
 | :---: | :--- | :--- |
-| ✨ | **Adicionado** | Funcionalidades, secções ou componentes completamente novos. |
-| 🚀 | **Melhorado** | Optimizações de performance, UX ou qualidade em features existentes. |
-| 🔄 | **Alterado** | Mudanças de comportamento, refatorações ou migrações estruturais. |
-| 🔧 | **Corrigido** | Resolução de bugs, conflitos ou erros técnicos. |
-| 🗑️ | **Removido** | Eliminação de ficheiros, funcionalidades ou dependências obsoletas. |
+| ✨ | **Added** | Funcionalidades, secções ou componentes completamente novos. |
+| 🚀 | **Improved** | Optimizações de performance, UX ou qualidade em features existentes. |
+| 🔄 | **Changed** | Mudanças de comportamento, refatorações ou migrações estruturais. |
+| 🔧 | **Fixed** | Resolução de bugs, conflitos ou erros técnicos. |
+| 🗑️ | **Removed** | Eliminação de ficheiros, funcionalidades ou dependências obsoletas. |
 
 ---
 
@@ -88,9 +94,9 @@ graph TD
     Root --> JS["js/ (Lógica de Negócio)"]
     Root --> PHP["php/ (Backend Microservices)"]
     Root --> Src["src/ (Código Fonte)"]
+    Root --> Sub["zncreative-studio/ (Submódulo)"]
 
     Docs --> Philo["FILOSOFIA_ZEDECKS.md"]
-    Docs --> Release["RELEASE_NOTES.md"]
     Lab --> Demo["demo-notification.html"]
     Lab --> Scratch["scratch/ (Dev Tools)"]
 ```
@@ -98,25 +104,26 @@ graph TD
 ### 📦 Estrutura de Diretórios
 ```text
 📦 Zedecks-IT
- ┣ 📂 assets/       # Branding e assets visuais (Imagens, CSS)
- ┣ 📂 dist/         # Output otimizado (Tailwind compilado)
- ┣ 📂 docs/         # Documentação e Histórico
- ┃ ┣ 📜 FILOSOFIA_ZEDECKS.md
- ┃ ┗ 📜 RELEASE_NOTES.md
- ┣ 📂 js/           # Motores de Movimento e Interações (GSAP Core)
- ┣ 📂 lab/          # Laboratório e Demos Técnicas
+ ┣ 📂 assets/              # Branding e assets visuais (Imagens, CSS)
+ ┣ 📂 dist/                # Output otimizado (Tailwind compilado)
+ ┣ 📂 docs/                # Documentação e Histórico
+ ┃ ┗ 📜 FILOSOFIA_ZEDECKS.md
+ ┣ 📂 js/                  # Motores de Movimento e Interações (GSAP Core)
+ ┣ 📂 lab/                 # Laboratório e Demos Técnicas
  ┃ ┣ 📜 demo-notification.html
- ┃ ┗ 📂 scratch/    # Scripts e ferramentas de desenvolvimento
- ┣ 📂 php/          # Backend de Micro-Serviços (SMTP/Mail)
- ┣ 📂 scripts/      # Scripts de build e utilitários de sistema
- ┣ 📂 src/          # Códigos fonte originais (JS/CSS base)
- ┣ 📜 index.html    # A Base do Ecossistema (Produção)
- ┣ 📜 hosting.html  # Landing Page de Hosting
- ┣ 📜 portfolio.html # Galeria de Projectos
- ┣ 📜 sobre-nos.html # Identidade Corporativa
- ┣ 📜 solucoes.html  # Portfólio de Serviços
- ┣ 📜 package.json  # Gestão de dependências
- ┗ 📜 README.md     # Este Centro de Comando
+ ┃ ┗ 📂 scratch/           # Scripts e ferramentas de desenvolvimento
+ ┣ 📂 php/                 # Backend de Micro-Serviços (SMTP/Mail)
+ ┣ 📂 scripts/             # Scripts de build e utilitários de sistema
+ ┣ 📂 src/                 # Códigos fonte originais (JS/CSS base)
+ ┣ 📂 zncreative-studio/   # Submódulo Git (Subdomínio de Criação & Portfolio)
+ ┣ 📜 CHANGELOG.md         # Histórico Canónico de Versões
+ ┣ 📜 index.html           # A Base do Ecossistema (Produção)
+ ┣ 📜 hosting.html         # Landing Page de Hosting
+ ┣ 📜 portfolio.html       # Galeria de Projectos
+ ┣ 📜 sobre-nos.html       # Identidade Corporativa
+ ┣ 📜 solucoes.html        # Portfólio de Serviços
+ ┣ 📜 package.json         # Gestão de dependências
+ ┗ 📜 README.md            # Este Centro de Comando
 ```
 
 ---
