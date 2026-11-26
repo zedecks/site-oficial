@@ -1,7 +1,20 @@
 <!DOCTYPE html>
-<html lang="pt-MZ" class="scroll-smooth scroll-pt-32 md:scroll-pt-32">
+<html lang="pt-MZ" class="dark scroll-smooth scroll-pt-32 md:scroll-pt-32">
 
 <head>
+    <!-- Anti-FOUC Theme Preload: Executa de imediato síncrono para evitar flash branco antes de pintar o ecrã -->
+    <script>
+        (function() {
+            try {
+                var savedTheme = localStorage.getItem('zedecks-theme') || 'dark';
+                if (savedTheme === 'dark') {
+                    document.documentElement.classList.add('dark');
+                } else {
+                    document.documentElement.classList.remove('dark');
+                }
+            } catch (e) {}
+        })();
+    </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Zedecks IT | Soluções Digitais & Corporativas</title>
@@ -169,15 +182,21 @@
             <!-- Header do Menu -->
             <div class="flex justify-between items-center w-full mb-12">
                 <img src="./assets/images/logotipo.png" alt="Zedecks IT" class="h-8 w-auto">
-                <button id="close-menu-btn"
-                    class="text-gray-900 dark:text-white p-2 hover:bg-gray-100 dark:hover:bg-white/10 rounded-none border border-transparent hover:border-gray-200 dark:hover:border-white/20 transition-all"
-                    aria-label="Fechar Menu">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" fill="none" viewBox="0 0 24 24"
-                        stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
-                            d="M6 18L18 6M6 6l12 12" />
-                    </svg>
-                </button>
+                <div class="flex items-center gap-2">
+                    <button class="theme-toggle p-2 rounded-full hover:bg-gray-100 dark:hover:bg-white/10 text-gray-900 dark:text-white transition-colors focus:outline-none"
+                        aria-label="Alternar Tema">
+                        <!-- Icon injected by JS -->
+                    </button>
+                    <button id="close-menu-btn"
+                        class="text-gray-900 dark:text-white p-2 hover:bg-gray-100 dark:hover:bg-white/10 rounded-none border border-transparent hover:border-gray-200 dark:hover:border-white/20 transition-all"
+                        aria-label="Fechar Menu">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
             </div>
 
             <!-- Links de Navegação -->

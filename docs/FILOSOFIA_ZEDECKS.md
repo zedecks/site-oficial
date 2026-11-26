@@ -87,8 +87,8 @@ v0.9.9  → v1.0.0  ✅ (X transbordou → Y+1 → Y transbordou → Z+1)
 
 ### Regra do README (Inviolável)
 - **No README e badges:** Exibir **apenas `vZ.Y`** — nunca referenciar o patch.
-- **No RELEASE_NOTES.md:** Registar **`vZ.Y.X`** completo com cada patch documentado.
-- **Exemplo:** Se a versão actual é `v0.2.5`, o README mostra `v0.2` e o RELEASE_NOTES tem `v0.2.5`.
+- **No CHANGELOG.md:** Registar **`vZ.Y.X`** completo com cada patch documentado.
+- **Exemplo:** Se a versão actual é `v0.2.5`, o README mostra `v0.2` e o CHANGELOG.md tem `v0.2.5`.
 
 > **Esta regra existe para separar a comunicação pública (estável, limpa) do registo técnico (granular, detalhado).**
 

@@ -7,7 +7,7 @@ const closeMenuBtn = document.querySelector('#close-menu-btn');
 const mobileMenu = document.querySelector('#mobile-menu');
 const mobileLinks = document.querySelectorAll('.mobile-link');
 
-// Cabeçalho Fixo (Sticky Header)
+// Cabeçalho Fixo (Sticky Header) reativo a Light/Dark mode
 let ticking = false;
 window.addEventListener('scroll', () => {
     if (!ticking) {
@@ -15,13 +15,13 @@ window.addEventListener('scroll', () => {
             if (window.scrollY > 50) {
                 header.classList.remove('p-6');
                 header.classList.add('p-2');
-                navContainer.classList.add('bg-zedecks-dark/95', 'shadow-lg');
-                navContainer.classList.remove('bg-zedecks-dark/80', 'backdrop-blur-md');
+                navContainer.classList.add('bg-white/95', 'dark:bg-zedecks-dark/95', 'shadow-lg');
+                navContainer.classList.remove('bg-white/80', 'dark:bg-zedecks-dark/80');
             } else {
                 header.classList.add('p-6');
                 header.classList.remove('p-2');
-                navContainer.classList.remove('bg-zedecks-dark/95', 'shadow-lg');
-                navContainer.classList.add('bg-zedecks-dark/80', 'backdrop-blur-md');
+                navContainer.classList.remove('bg-white/95', 'dark:bg-zedecks-dark/95', 'shadow-lg');
+                navContainer.classList.add('bg-white/80', 'dark:bg-zedecks-dark/80');
             }
             ticking = false;
         });
@@ -396,26 +396,41 @@ function setTheme(theme) {
     } else {
         document.documentElement.classList.remove('dark');
     }
-    localStorage.setItem('zedecks-theme', theme);
+    try {
+        localStorage.setItem('zedecks-theme', theme);
+    } catch (e) {
+        // Fallback defensivo para armazenamento local
+    }
 
-    // Update Icons
+    // Ícones do alternador de tema
     const sunIcon = `<svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-yellow-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" /></svg>`;
     const moonIcon = `<svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-tech-blue" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" /></svg>`;
 
     document.querySelectorAll('.theme-toggle').forEach(btn => {
         btn.innerHTML = theme === 'dark' ? sunIcon : moonIcon;
+        btn.setAttribute('aria-label', theme === 'dark' ? 'Ativar Modo Claro' : 'Ativar Modo Escuro');
+        btn.setAttribute('title', theme === 'dark' ? 'Alternar para Modo Claro' : 'Alternar para Modo Escuro');
     });
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-    const savedTheme = localStorage.getItem('zedecks-theme') || 'dark';
+    let savedTheme = 'dark';
+    try {
+        savedTheme = localStorage.getItem('zedecks-theme') || 'dark';
+    } catch (e) {
+        savedTheme = 'dark';
+    }
     setTheme(savedTheme);
 
     document.querySelectorAll('.theme-toggle').forEach(btn => {
-        btn.addEventListener('click', () => {
-            const isDark = document.documentElement.classList.contains('dark');
-            setTheme(isDark ? 'light' : 'dark');
-        });
+        if (!btn.dataset.themeBound) {
+            btn.dataset.themeBound = 'true';
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                const isDark = document.documentElement.classList.contains('dark');
+                setTheme(isDark ? 'light' : 'dark');
+            });
+        }
     });
 
     // Auto update copyright year

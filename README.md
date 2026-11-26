@@ -29,13 +29,13 @@ A **Zedecks IT** não é apenas uma agência; somos o centro nevrálgico onde a 
 
 ---
 
-## 🚀 O Projeto: Ecossistema Digital (v0.1.0)
+## 🚀 O Projeto: Ecossistema Digital (v0.3)
 
 Este repositório contém a infraestrutura web nativa da Zedecks IT. Construído sem a dependência de frameworks pesados, utilizamos o que há de mais moderno em engenharia frontend para garantir que cada pixel seja carregado em milissegundos.
 
 ### 🛠️ Stack Tecnológico Pro-Max
 - **HTML5 Semântico:** Estrutura otimizada para SEO e acessibilidade (SEO-First).
-- **Tailwind CSS v3+ & Design Tokens:** Consome tokens padronizados de `@zedecks/design-tokens` com atomização de estilos para mínima carga de CSS.
+- **Tailwind CSS v4 & Design Tokens:** Consome tokens padronizados de `@zedecks/design-tokens` com atomização de estilos para mínima carga de CSS.
 - **GSAP 3 (Cinematic Engine):** Animações físicas e interatividade scroll-driven sem sacrificar a performance.
 - **Vanilla Javascript:** Lógica pura e direta, mantendo o bundle leve.
 - **Micro-Backend PHP:** Processamento de mail e segurança SMTP via `/php`.
