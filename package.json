@@ -4,7 +4,7 @@
   "description": "Zedecks IT Digital Ecosystem",
   "main": "index.html",
   "scripts": {
-    "dev": "npx -y serve . -l 8006",
+    "dev": "npx serve . -l 8006",
     "build:css": "tailwindcss -i ./src/input.css -o ./dist/output.css --watch"
   },
   "keywords": [],
@@ -13,11 +13,12 @@
   "private": true,
   "devDependencies": {
     "@tailwindcss/cli": "^4.3.3",
+    "serve": "^14.2.4",
     "tailwindcss": "^4.3.3",
     "typescript": "^7.0.2"
   },
   "dependencies": {
-    "jimp": "^0.22.12",
+    "jimp": "^1.6.0",
     "sharp": "^0.35.5"
   },
   "overrides": {
