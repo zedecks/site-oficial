@@ -12,13 +12,13 @@
   "license": "UNLICENSED",
   "private": true,
   "devDependencies": {
-    "@tailwindcss/cli": "^4.3.3",
-    "tailwindcss": "^4.3.3",
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5",
     "typescript": "^7.0.2"
   },
   "dependencies": {
-    "jimp": "^0.22.12",
-    "sharp": "^0.35.5"
+    "jimp": "^2.2.1",
+    "sharp": "^0.35.6"
   },
   "overrides": {
     "braces": "^3.0.3",
