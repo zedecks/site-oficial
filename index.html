@@ -146,7 +146,22 @@
     <main class="pt-20">
         <!-- Hero Section (Stage 2) -->
         <section id="hero" class="relative overflow-hidden bg-brand-navy py-16 sm:py-24 lg:py-28 border-b border-white/10">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <!-- Blue Wave Spectrum Background -->
+            <div class="pointer-events-none absolute inset-0 overflow-hidden opacity-45" aria-hidden="true">
+                <svg class="absolute -bottom-16 left-0 w-full h-72 sm:h-96 text-brand-primary" viewBox="0 0 1440 320" preserveAspectRatio="none" fill="none">
+                    <defs>
+                        <linearGradient id="zedecks-wave-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#0066ff" stop-opacity="0.08" />
+                            <stop offset="50%" stop-color="#0ea5e9" stop-opacity="0.28" />
+                            <stop offset="100%" stop-color="#0066ff" stop-opacity="0.08" />
+                        </linearGradient>
+                    </defs>
+                    <path d="M0,192 C240,256 480,112 720,176 C960,240 1200,128 1440,176 L1440,320 L0,320 Z" fill="url(#zedecks-wave-grad)" />
+                    <path d="M0,224 C320,144 640,288 960,192 C1160,132 1320,180 1440,208" stroke="#0ea5e9" stroke-opacity="0.35" stroke-width="1.5" />
+                    <path d="M0,248 C360,188 720,296 1080,216 C1260,176 1360,208 1440,232" stroke="#0066ff" stroke-opacity="0.25" stroke-width="1.25" />
+                </svg>
+            </div>
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
                 <div class="lg:col-span-7 space-y-6">
                     <span data-hero-animate class="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.2em] uppercase text-brand-accent">
                         ZEDECK'S IT
@@ -211,398 +226,50 @@
         </script>
 
         <!-- Seção Partner-Loop / Tecnologias (v2.0.3) -->
-        <section
-            class="py-16 md:py-12 border-y border-gray-200 dark:border-white/5 bg-white/50 dark:bg-zedecks-card/30 overflow-hidden relative">
-            <div class="container mx-auto px-6 mb-4 xl:max-w-7xl">
-                <p class="text-center text-xs font-grotesk tracking-widest uppercase text-gray-500 dark:text-gray-400">
-                    Otimizado e potenciado pelas melhores tecnologias do mercado
-                </p>
-            </div>
-
-            <!-- Fade Edges (Gradients para cobrir a entrada e saída do slider) -->
-            <div
-                class="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-white dark:from-zedecks-dark to-transparent z-10">
-            </div>
-            <div
-                class="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-white dark:from-zedecks-dark to-transparent z-10">
-            </div>
-
-            <!-- Slider Wrapper -->
-            <div
-                class="w-full inline-flex flex-nowrap overflow-hidden [mask-image:_linear-gradient(to_right,transparent_0,_black_128px,_black_calc(100%-128px),transparent_100%)]">
-
-                <!-- Lista de Logos (Track 1) -->
-                <ul
-                    class="flex items-center justify-center md:justify-start [&_li]:mx-10 [&_img]:max-w-none animate-[infinite-scroll_60s_linear_infinite]">
-                    <!-- Cloudflare -->
-                    <li
-                        class="relative group grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
-                        <img src="assets/images/tech/cloudflare.svg" alt="Cloudflare"
-                            class="h-10 md:h-12 w-auto object-contain" />
-                        <span
-                            class="absolute -bottom-8 left-1/2 -translate-x-1/2 whitespace-nowrap bg-black dark:bg-white text-white dark:text-black text-xs font-semibold px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">Cloudflare</span>
-                    </li>
-                    <!-- cPanel -->
-                    <li
-                        class="relative group grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
-                        <img src="assets/images/tech/cpanel.svg" alt="cPanel"
-                            class="h-10 md:h-12 w-auto object-contain" />
-                        <span
-                            class="absolute -bottom-8 left-1/2 -translate-x-1/2 whitespace-nowrap bg-black dark:bg-white text-white dark:text-black text-xs font-semibold px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">cPanel</span>
-                    </li>
-                    <!-- AWS -->
-                    <li
-                        class="relative group grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300 bg-white/50 backdrop-blur-sm dark:bg-transparent rounded px-2">
-                        <img src="assets/images/tech/aws.svg" alt="AWS"
-                            class="h-10 md:h-12 w-auto object-contain drop-shadow-sm" />
-                        <span
-                            class="absolute -bottom-8 left-1/2 -translate-x-1/2 whitespace-nowrap bg-black dark:bg-white text-white dark:text-black text-xs font-semibold px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">AWS</span>
-                    </li>
-                    <!-- Google Cloud -->
-                    <li
-                        class="relative group grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
-                        <img src="assets/images/tech/gcp.svg" alt="Google Cloud"
-                            class="h-10 md:h-12 w-auto object-contain drop-shadow-sm" />
-                        <span
-                            class="absolute -bottom-8 left-1/2 -translate-x-1/2 whitespace-nowrap bg-black dark:bg-white text-white dark:text-black text-xs font-semibold px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">Google
-                            Cloud</span>
-                    </li>
-                    <!-- Microsoft Azure -->
-                    <li
-                        class="relative group grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
-                        <img src="assets/images/tech/azure.svg" alt="Microsoft Azure"
-                            class="h-10 md:h-12 w-auto object-contain drop-shadow-sm" />
-                        <span
-                            class="absolute -bottom-8 left-1/2 -translate-x-1/2 whitespace-nowrap bg-black dark:bg-white text-white dark:text-black text-xs font-semibold px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">Azure</span>
-                    </li>
-                    <!-- LiteSpeed -->
-                    <li
-                        class="relative group grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
-                        <img src="assets/images/tech/litespeed.svg" alt="LiteSpeed"
-                            class="h-10 md:h-12 w-auto object-contain drop-shadow-sm"
-                            onerror="this.src='assets/images/tech/wordpress.svg'" />
-                        <span
-                            class="absolute -bottom-8 left-1/2 -translate-x-1/2 whitespace-nowrap bg-black dark:bg-white text-white dark:text-black text-xs font-semibold px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">LiteSpeed</span>
-                    </li>
-                    <!-- Linux -->
-                    <li
-                        class="relative group grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
-                        <img src="assets/images/tech/linux.svg" alt="Linux"
-                            class="h-10 md:h-12 w-auto object-contain drop-shadow-sm" />
-                        <span
-                            class="absolute -bottom-8 left-1/2 -translate-x-1/2 whitespace-nowrap bg-black dark:bg-white text-white dark:text-black text-xs font-semibold px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">Linux</span>
-                    </li>
-                    <!-- Windows Server -->
-                    <li
-                        class="relative group grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
-                        <img src="assets/images/tech/windows.svg" alt="Windows Server"
-                            class="h-10 md:h-12 w-auto object-contain drop-shadow-sm" />
-                        <span
-                            class="absolute -bottom-8 left-1/2 -translate-x-1/2 whitespace-nowrap bg-black dark:bg-white text-white dark:text-black text-xs font-semibold px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">Windows</span>
-                    </li>
-                    <!-- WordPress -->
-                    <li
-                        class="relative group grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
-                        <img src="assets/images/tech/wordpress.svg" alt="WordPress"
-                            class="h-10 md:h-12 w-auto object-contain drop-shadow-sm" />
-                        <span
-                            class="absolute -bottom-8 left-1/2 -translate-x-1/2 whitespace-nowrap bg-black dark:bg-white text-white dark:text-black text-xs font-semibold px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">WordPress</span>
-                    </li>
-                    <!-- WooCommerce -->
-                    <li
-                        class="relative group grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
-                        <img src="assets/images/tech/woocommerce.svg" alt="WooCommerce"
-                            class="h-10 md:h-12 w-auto object-contain drop-shadow-sm" />
-                        <span
-                            class="absolute -bottom-8 left-1/2 -translate-x-1/2 whitespace-nowrap bg-black dark:bg-white text-white dark:text-black text-xs font-semibold px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">WooCommerce</span>
-                    </li>
-                    <!-- Shopify -->
-                    <li
-                        class="relative group grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
-                        <img src="assets/images/tech/shopify.svg" alt="Shopify"
-                            class="h-10 md:h-12 w-auto object-contain drop-shadow-sm" />
-                        <span
-                            class="absolute -bottom-8 left-1/2 -translate-x-1/2 whitespace-nowrap bg-black dark:bg-white text-white dark:text-black text-xs font-semibold px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">Shopify</span>
-                    </li>
-                    <!-- React -->
-                    <li
-                        class="relative group grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
-                        <img src="assets/images/tech/react.svg" alt="React"
-                            class="h-10 md:h-12 w-auto object-contain drop-shadow-sm" />
-                        <span
-                            class="absolute -bottom-8 left-1/2 -translate-x-1/2 whitespace-nowrap bg-black dark:bg-white text-white dark:text-black text-xs font-semibold px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">React</span>
-                    </li>
-                    <!-- Flutter -->
-                    <li
-                        class="relative group grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
-                        <img src="assets/images/tech/flutter.svg" alt="Flutter"
-                            class="h-10 md:h-12 w-auto object-contain drop-shadow-sm" />
-                        <span
-                            class="absolute -bottom-8 left-1/2 -translate-x-1/2 whitespace-nowrap bg-black dark:bg-white text-white dark:text-black text-xs font-semibold px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">Flutter</span>
-                    </li>
-                    <!-- Android -->
-                    <li
-                        class="relative group grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
-                        <img src="assets/images/tech/android.svg" alt="Android"
-                            class="h-10 md:h-12 w-auto object-contain drop-shadow-sm" />
-                        <span
-                            class="absolute -bottom-8 left-1/2 -translate-x-1/2 whitespace-nowrap bg-black dark:bg-white text-white dark:text-black text-xs font-semibold px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">Android</span>
-                    </li>
-                    <!-- iOS / Apple -->
-                    <li
-                        class="relative group grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300 dark:invert">
-                        <img src="assets/images/tech/apple.svg" alt="Apple iOS"
-                            class="h-10 md:h-12 w-auto object-contain drop-shadow-sm" />
-                        <span
-                            class="absolute -bottom-8 left-1/2 -translate-x-1/2 whitespace-nowrap bg-black dark:invert text-white dark:text-black text-xs font-semibold px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">iOS</span>
-                    </li>
-                    <!-- Let's Encrypt -->
-                    <li
-                        class="relative group grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
-                        <img src="assets/images/tech/letsencrypt.svg" alt="Let's Encrypt"
-                            class="h-10 md:h-12 w-auto object-contain drop-shadow-sm" />
-                        <span
-                            class="absolute -bottom-8 left-1/2 -translate-x-1/2 whitespace-nowrap bg-black dark:bg-white text-white dark:text-black text-xs font-semibold px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">Let's
-                            Encrypt</span>
-                    </li>
-                    <!-- GitHub -->
-                    <li
-                        class="relative group grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300 dark:invert">
-                        <img src="assets/images/tech/github.svg" alt="GitHub"
-                            class="h-10 md:h-12 w-auto object-contain drop-shadow-sm" />
-                        <span
-                            class="absolute -bottom-8 left-1/2 -translate-x-1/2 whitespace-nowrap bg-black dark:invert text-white dark:text-black text-xs font-semibold px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">GitHub</span>
-                    </li>
-
-                    <!-- Google -->
-                    <li
-                        class="relative group grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
-                        <img src="assets/images/tech/google.svg" alt="Google"
-                            class="h-10 md:h-12 w-auto object-contain drop-shadow-sm" />
-                        <span
-                            class="absolute -bottom-8 left-1/2 -translate-x-1/2 whitespace-nowrap bg-black dark:bg-white text-white dark:text-black text-xs font-semibold px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">Google</span>
-                    </li>
-                    <!-- Google Analytics -->
-                    <li
-                        class="relative group grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
-                        <img src="assets/images/tech/analytics.svg" alt="Google Analytics"
-                            class="h-10 md:h-12 w-auto object-contain drop-shadow-sm" />
-                        <span
-                            class="absolute -bottom-8 left-1/2 -translate-x-1/2 whitespace-nowrap bg-black dark:bg-white text-white dark:text-black text-xs font-semibold px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">Analytics</span>
-                    </li>
-                    <!-- Meta -->
-                    <li
-                        class="relative group grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
-                        <img src="assets/images/tech/meta.svg" alt="Meta"
-                            class="h-10 md:h-12 w-auto object-contain drop-shadow-sm" />
-                        <span
-                            class="absolute -bottom-8 left-1/2 -translate-x-1/2 whitespace-nowrap bg-black dark:bg-white text-white dark:text-black text-xs font-semibold px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">Meta</span>
-                    </li>
-                    <!-- n8n -->
-                    <li
-                        class="relative group grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
-                        <img src="assets/images/tech/n8n.svg" alt="n8n"
-                            class="h-10 md:h-12 w-auto object-contain drop-shadow-sm" />
-                        <span
-                            class="absolute -bottom-8 left-1/2 -translate-x-1/2 whitespace-nowrap bg-black dark:bg-white text-white dark:text-black text-xs font-semibold px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">n8n</span>
-                    </li>
-                    <!-- Google Gemini -->
-                    <li
-                        class="relative group grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
-                        <img src="assets/images/tech/gemini.svg" alt="Google Gemini"
-                            class="h-10 md:h-12 w-auto object-contain drop-shadow-sm" />
-                        <span
-                            class="absolute -bottom-8 left-1/2 -translate-x-1/2 whitespace-nowrap bg-black dark:bg-white text-white dark:text-black text-xs font-semibold px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">Gemini</span>
-                    </li>
-
-                </ul>
-
-                <!-- Duplicate List (Track 2) for Infinite Scroll Illusion -->
-                <ul class="flex items-center justify-center md:justify-start [&_li]:mx-10 [&_img]:max-w-none animate-[infinite-scroll_60s_linear_infinite]"
-                    aria-hidden="true">
-                    <!-- Cloudflare -->
-                    <li
-                        class="relative group grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
-                        <img src="assets/images/tech/cloudflare.svg" alt="Cloudflare"
-                            class="h-10 md:h-12 w-auto object-contain" />
-                        <span
-                            class="absolute -bottom-8 left-1/2 -translate-x-1/2 whitespace-nowrap bg-black dark:bg-white text-white dark:text-black text-xs font-semibold px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">Cloudflare</span>
-                    </li>
-                    <!-- cPanel -->
-                    <li
-                        class="relative group grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
-                        <img src="assets/images/tech/cpanel.svg" alt="cPanel"
-                            class="h-10 md:h-12 w-auto object-contain" />
-                        <span
-                            class="absolute -bottom-8 left-1/2 -translate-x-1/2 whitespace-nowrap bg-black dark:bg-white text-white dark:text-black text-xs font-semibold px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">cPanel</span>
-                    </li>
-                    <!-- AWS -->
-                    <li
-                        class="relative group grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300 bg-white/50 backdrop-blur-sm dark:bg-transparent rounded px-2">
-                        <img src="assets/images/tech/aws.svg" alt="AWS"
-                            class="h-10 md:h-12 w-auto object-contain drop-shadow-sm" />
-                        <span
-                            class="absolute -bottom-8 left-1/2 -translate-x-1/2 whitespace-nowrap bg-black dark:bg-white text-white dark:text-black text-xs font-semibold px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">AWS</span>
-                    </li>
-                    <!-- Google Cloud -->
-                    <li
-                        class="relative group grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
-                        <img src="assets/images/tech/gcp.svg" alt="Google Cloud"
-                            class="h-10 md:h-12 w-auto object-contain drop-shadow-sm" />
-                        <span
-                            class="absolute -bottom-8 left-1/2 -translate-x-1/2 whitespace-nowrap bg-black dark:bg-white text-white dark:text-black text-xs font-semibold px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">Google
-                            Cloud</span>
-                    </li>
-                    <!-- Microsoft Azure -->
-                    <li
-                        class="relative group grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
-                        <img src="assets/images/tech/azure.svg" alt="Microsoft Azure"
-                            class="h-10 md:h-12 w-auto object-contain drop-shadow-sm" />
-                        <span
-                            class="absolute -bottom-8 left-1/2 -translate-x-1/2 whitespace-nowrap bg-black dark:bg-white text-white dark:text-black text-xs font-semibold px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">Azure</span>
-                    </li>
-                    <!-- LiteSpeed -->
-                    <li
-                        class="relative group grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
-                        <img src="assets/images/tech/litespeed.svg" alt="LiteSpeed"
-                            class="h-10 md:h-12 w-auto object-contain drop-shadow-sm"
-                            onerror="this.src='assets/images/tech/wordpress.svg'" />
-                        <span
-                            class="absolute -bottom-8 left-1/2 -translate-x-1/2 whitespace-nowrap bg-black dark:bg-white text-white dark:text-black text-xs font-semibold px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">LiteSpeed</span>
-                    </li>
-                    <!-- Linux -->
-                    <li
-                        class="relative group grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
-                        <img src="assets/images/tech/linux.svg" alt="Linux"
-                            class="h-10 md:h-12 w-auto object-contain drop-shadow-sm" />
-                        <span
-                            class="absolute -bottom-8 left-1/2 -translate-x-1/2 whitespace-nowrap bg-black dark:bg-white text-white dark:text-black text-xs font-semibold px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">Linux</span>
-                    </li>
-                    <!-- Windows Server -->
-                    <li
-                        class="relative group grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
-                        <img src="assets/images/tech/windows.svg" alt="Windows Server"
-                            class="h-10 md:h-12 w-auto object-contain drop-shadow-sm" />
-                        <span
-                            class="absolute -bottom-8 left-1/2 -translate-x-1/2 whitespace-nowrap bg-black dark:bg-white text-white dark:text-black text-xs font-semibold px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">Windows</span>
-                    </li>
-                    <!-- WordPress -->
-                    <li
-                        class="relative group grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
-                        <img src="assets/images/tech/wordpress.svg" alt="WordPress"
-                            class="h-10 md:h-12 w-auto object-contain drop-shadow-sm" />
-                        <span
-                            class="absolute -bottom-8 left-1/2 -translate-x-1/2 whitespace-nowrap bg-black dark:bg-white text-white dark:text-black text-xs font-semibold px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">WordPress</span>
-                    </li>
-                    <!-- WooCommerce -->
-                    <li
-                        class="relative group grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
-                        <img src="assets/images/tech/woocommerce.svg" alt="WooCommerce"
-                            class="h-10 md:h-12 w-auto object-contain drop-shadow-sm" />
-                        <span
-                            class="absolute -bottom-8 left-1/2 -translate-x-1/2 whitespace-nowrap bg-black dark:bg-white text-white dark:text-black text-xs font-semibold px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">WooCommerce</span>
-                    </li>
-                    <!-- Shopify -->
-                    <li
-                        class="relative group grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
-                        <img src="assets/images/tech/shopify.svg" alt="Shopify"
-                            class="h-10 md:h-12 w-auto object-contain drop-shadow-sm" />
-                        <span
-                            class="absolute -bottom-8 left-1/2 -translate-x-1/2 whitespace-nowrap bg-black dark:bg-white text-white dark:text-black text-xs font-semibold px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">Shopify</span>
-                    </li>
-                    <!-- React -->
-                    <li
-                        class="relative group grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
-                        <img src="assets/images/tech/react.svg" alt="React"
-                            class="h-10 md:h-12 w-auto object-contain drop-shadow-sm" />
-                        <span
-                            class="absolute -bottom-8 left-1/2 -translate-x-1/2 whitespace-nowrap bg-black dark:bg-white text-white dark:text-black text-xs font-semibold px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">React</span>
-                    </li>
-                    <!-- Flutter -->
-                    <li
-                        class="relative group grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
-                        <img src="assets/images/tech/flutter.svg" alt="Flutter"
-                            class="h-10 md:h-12 w-auto object-contain drop-shadow-sm" />
-                        <span
-                            class="absolute -bottom-8 left-1/2 -translate-x-1/2 whitespace-nowrap bg-black dark:bg-white text-white dark:text-black text-xs font-semibold px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">Flutter</span>
-                    </li>
-                    <!-- Android -->
-                    <li
-                        class="relative group grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
-                        <img src="assets/images/tech/android.svg" alt="Android"
-                            class="h-10 md:h-12 w-auto object-contain drop-shadow-sm" />
-                        <span
-                            class="absolute -bottom-8 left-1/2 -translate-x-1/2 whitespace-nowrap bg-black dark:bg-white text-white dark:text-black text-xs font-semibold px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">Android</span>
-                    </li>
-                    <!-- iOS / Apple -->
-                    <li
-                        class="relative group grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300 dark:invert">
-                        <img src="assets/images/tech/apple.svg" alt="Apple iOS"
-                            class="h-10 md:h-12 w-auto object-contain drop-shadow-sm" />
-                        <span
-                            class="absolute -bottom-8 left-1/2 -translate-x-1/2 whitespace-nowrap bg-black dark:invert text-white dark:text-black text-xs font-semibold px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">iOS</span>
-                    </li>
-                    <!-- Let's Encrypt -->
-                    <li
-                        class="relative group grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
-                        <img src="assets/images/tech/letsencrypt.svg" alt="Let's Encrypt"
-                            class="h-10 md:h-12 w-auto object-contain drop-shadow-sm" />
-                        <span
-                            class="absolute -bottom-8 left-1/2 -translate-x-1/2 whitespace-nowrap bg-black dark:bg-white text-white dark:text-black text-xs font-semibold px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">Let's
-                            Encrypt</span>
-                    </li>
-                    <!-- GitHub -->
-                    <li
-                        class="relative group grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300 dark:invert">
-                        <img src="assets/images/tech/github.svg" alt="GitHub"
-                            class="h-10 md:h-12 w-auto object-contain drop-shadow-sm" />
-                        <span
-                            class="absolute -bottom-8 left-1/2 -translate-x-1/2 whitespace-nowrap bg-black dark:invert text-white dark:text-black text-xs font-semibold px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">GitHub</span>
-                    </li>
-
-                    <!-- Google -->
-                    <li
-                        class="relative group grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
-                        <img src="assets/images/tech/google.svg" alt="Google"
-                            class="h-10 md:h-12 w-auto object-contain drop-shadow-sm" />
-                        <span
-                            class="absolute -bottom-8 left-1/2 -translate-x-1/2 whitespace-nowrap bg-black dark:bg-white text-white dark:text-black text-xs font-semibold px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">Google</span>
-                    </li>
-                    <!-- Google Analytics -->
-                    <li
-                        class="relative group grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
-                        <img src="assets/images/tech/analytics.svg" alt="Google Analytics"
-                            class="h-10 md:h-12 w-auto object-contain drop-shadow-sm" />
-                        <span
-                            class="absolute -bottom-8 left-1/2 -translate-x-1/2 whitespace-nowrap bg-black dark:bg-white text-white dark:text-black text-xs font-semibold px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">Analytics</span>
-                    </li>
-                    <!-- Meta -->
-                    <li
-                        class="relative group grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
-                        <img src="assets/images/tech/meta.svg" alt="Meta"
-                            class="h-10 md:h-12 w-auto object-contain drop-shadow-sm" />
-                        <span
-                            class="absolute -bottom-8 left-1/2 -translate-x-1/2 whitespace-nowrap bg-black dark:bg-white text-white dark:text-black text-xs font-semibold px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">Meta</span>
-                    </li>
-                    <!-- n8n -->
-                    <li
-                        class="relative group grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
-                        <img src="assets/images/tech/n8n.svg" alt="n8n"
-                            class="h-10 md:h-12 w-auto object-contain drop-shadow-sm" />
-                        <span
-                            class="absolute -bottom-8 left-1/2 -translate-x-1/2 whitespace-nowrap bg-black dark:bg-white text-white dark:text-black text-xs font-semibold px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">n8n</span>
-                    </li>
-                    <!-- Google Gemini -->
-                    <li
-                        class="relative group grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
-                        <img src="assets/images/tech/gemini.svg" alt="Google Gemini"
-                            class="h-10 md:h-12 w-auto object-contain drop-shadow-sm" />
-                        <span
-                            class="absolute -bottom-8 left-1/2 -translate-x-1/2 whitespace-nowrap bg-black dark:bg-white text-white dark:text-black text-xs font-semibold px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">Gemini</span>
-                    </li>
-
-                </ul>
-
+        <!-- A Essência Zedeck's IT (Stage 3 - Faixa Clara) -->
+        <section id="essencia" class="bg-surface-light text-ink-primary py-16 sm:py-20 border-b border-slate-200/80">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <div data-reveal class="lg:col-span-5 space-y-4">
+                    <span class="inline-block text-xs font-semibold tracking-[0.2em] uppercase text-brand-primary">
+                        A ESSÊNCIA ZEDECK'S IT
+                    </span>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight text-ink-primary leading-tight">
+                        O que nos torna <span class="text-brand-primary">diferentes?</span>
+                    </h2>
+                    <p class="text-base text-ink-muted leading-relaxed">
+                        Somos mais que uma empresa de tecnologia. Somos um ecossistema que integra software, infraestrutura, educação e criatividade para impulsionar o seu crescimento.
+                    </p>
+                </div>
+                <div data-stagger class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <div class="rounded-2xl bg-surface-muted border border-slate-200/80 p-5 flex flex-col items-start gap-3 hover:border-brand-primary/40 transition-colors">
+                        <div class="w-11 h-11 rounded-xl bg-brand-primary/10 text-brand-primary flex items-center justify-center">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></svg>
+                        </div>
+                        <h3 class="font-display font-bold text-sm text-ink-primary">Inovação com propósito</h3>
+                        <p class="text-xs text-ink-muted leading-relaxed">Cada solução nasce de um problema real de negócio.</p>
+                    </div>
+                    <div class="rounded-2xl bg-surface-muted border border-slate-200/80 p-5 flex flex-col items-start gap-3 hover:border-brand-primary/40 transition-colors">
+                        <div class="w-11 h-11 rounded-xl bg-brand-primary/10 text-brand-primary flex items-center justify-center">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                        </div>
+                        <h3 class="font-display font-bold text-sm text-ink-primary">Soluções 360°</h3>
+                        <p class="text-xs text-ink-muted leading-relaxed">Software, infraestrutura, criatividade e formação integrados.</p>
+                    </div>
+                    <div class="rounded-2xl bg-surface-muted border border-slate-200/80 p-5 flex flex-col items-start gap-3 hover:border-brand-primary/40 transition-colors">
+                        <div class="w-11 h-11 rounded-xl bg-brand-primary/10 text-brand-primary flex items-center justify-center">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        </div>
+                        <h3 class="font-display font-bold text-sm text-ink-primary">Equipa especializada</h3>
+                        <p class="text-xs text-ink-muted leading-relaxed">Liderança técnica e criativa focada em execução sólida.</p>
+                    </div>
+                    <div class="rounded-2xl bg-surface-muted border border-slate-200/80 p-5 flex flex-col items-start gap-3 hover:border-brand-primary/40 transition-colors">
+                        <div class="w-11 h-11 rounded-xl bg-brand-primary/10 text-brand-primary flex items-center justify-center">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+                        </div>
+                        <h3 class="font-display font-bold text-sm text-ink-primary">Suporte contínuo</h3>
+                        <p class="text-xs text-ink-muted leading-relaxed">Acompanhamento próximo e estabilidade operacional.</p>
+                    </div>
+                </div>
             </div>
         </section>
 
