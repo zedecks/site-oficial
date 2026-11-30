@@ -8,10 +8,22 @@ export async function initMotion() {
   }
 
   try {
-    const [{ default: gsap }, { ScrollTrigger }] = await Promise.all([
-      import('/node_modules/gsap/index.js'),
-      import('/node_modules/gsap/ScrollTrigger.js'),
-    ]);
+    let gsap, ScrollTrigger;
+    try {
+      const [g, st] = await Promise.all([
+        import('/node_modules/gsap/index.js'),
+        import('/node_modules/gsap/ScrollTrigger.js'),
+      ]);
+      gsap = g.default;
+      ScrollTrigger = st.ScrollTrigger;
+    } catch {
+      const [g, st] = await Promise.all([
+        import('https://cdn.jsdelivr.net/npm/gsap@3.14.2/+esm'),
+        import('https://cdn.jsdelivr.net/npm/gsap@3.14.2/ScrollTrigger/+esm'),
+      ]);
+      gsap = g.default;
+      ScrollTrigger = st.ScrollTrigger;
+    }
 
     gsap.registerPlugin(ScrollTrigger);
 

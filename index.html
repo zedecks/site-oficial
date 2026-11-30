@@ -151,14 +151,14 @@
                 <svg class="absolute -bottom-16 left-0 w-full h-72 sm:h-96 text-brand-primary" viewBox="0 0 1440 320" preserveAspectRatio="none" fill="none">
                     <defs>
                         <linearGradient id="zedecks-wave-grad" x1="0%" y1="0%" x2="100%" y2="0%">
-                            <stop offset="0%" stop-color="#0066ff" stop-opacity="0.08" />
-                            <stop offset="50%" stop-color="#0ea5e9" stop-opacity="0.28" />
-                            <stop offset="100%" stop-color="#0066ff" stop-opacity="0.08" />
+                            <stop offset="0%" stop-color="var(--color-brand-primary)" stop-opacity="0.08" />
+                            <stop offset="50%" stop-color="var(--color-brand-accent)" stop-opacity="0.28" />
+                            <stop offset="100%" stop-color="var(--color-brand-primary)" stop-opacity="0.08" />
                         </linearGradient>
                     </defs>
                     <path d="M0,192 C240,256 480,112 720,176 C960,240 1200,128 1440,176 L1440,320 L0,320 Z" fill="url(#zedecks-wave-grad)" />
-                    <path d="M0,224 C320,144 640,288 960,192 C1160,132 1320,180 1440,208" stroke="#0ea5e9" stroke-opacity="0.35" stroke-width="1.5" />
-                    <path d="M0,248 C360,188 720,296 1080,216 C1260,176 1360,208 1440,232" stroke="#0066ff" stroke-opacity="0.25" stroke-width="1.25" />
+                    <path d="M0,224 C320,144 640,288 960,192 C1160,132 1320,180 1440,208" stroke="var(--color-brand-accent)" stroke-opacity="0.35" stroke-width="1.5" />
+                    <path d="M0,248 C360,188 720,296 1080,216 C1260,176 1360,208 1440,232" stroke="var(--color-brand-primary)" stroke-opacity="0.25" stroke-width="1.25" />
                 </svg>
             </div>
             <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
@@ -285,11 +285,11 @@
                     </div>
                     <!-- Filtros Client-Side -->
                     <div id="solutions-filters" class="flex flex-wrap gap-2" role="tablist" aria-label="Filtrar soluções">
-                        <button type="button" data-filter="all" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-brand-primary text-white transition-colors min-h-[40px]" aria-pressed="true">Todos</button>
-                        <button type="button" data-filter="Produtos" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-brand-surface text-slate-300 hover:text-white border border-white/10 transition-colors min-h-[40px]" aria-pressed="false">Produtos</button>
-                        <button type="button" data-filter="Infraestrutura" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-brand-surface text-slate-300 hover:text-white border border-white/10 transition-colors min-h-[40px]" aria-pressed="false">Infraestrutura</button>
-                        <button type="button" data-filter="Criatividade" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-brand-surface text-slate-300 hover:text-white border border-white/10 transition-colors min-h-[40px]" aria-pressed="false">Criatividade</button>
-                        <button type="button" data-filter="Formação" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-brand-surface text-slate-300 hover:text-white border border-white/10 transition-colors min-h-[40px]" aria-pressed="false">Formação</button>
+                        <button type="button" data-filter="all" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-brand-primary text-white transition-colors min-h-[44px]" aria-pressed="true">Todos</button>
+                        <button type="button" data-filter="Produtos" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-brand-surface text-slate-300 hover:text-white border border-white/10 transition-colors min-h-[44px]" aria-pressed="false">Produtos</button>
+                        <button type="button" data-filter="Infraestrutura" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-brand-surface text-slate-300 hover:text-white border border-white/10 transition-colors min-h-[44px]" aria-pressed="false">Infraestrutura</button>
+                        <button type="button" data-filter="Criatividade" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-brand-surface text-slate-300 hover:text-white border border-white/10 transition-colors min-h-[44px]" aria-pressed="false">Criatividade</button>
+                        <button type="button" data-filter="Formação" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-brand-surface text-slate-300 hover:text-white border border-white/10 transition-colors min-h-[44px]" aria-pressed="false">Formação</button>
                     </div>
                 </div>
 
@@ -401,7 +401,6 @@
             </script>
         </section>
 
-        <!-- Metodologia (Process Flow v2.0.6) -->
         <!-- O Nosso Ecossistema (Stage 5 - Teia Interativa + Canvas Leve) -->
         <section id="ecossistema" class="relative overflow-hidden bg-brand-deep text-white py-16 sm:py-24 border-b border-white/10">
             <canvas id="ecosystem-canvas" class="pointer-events-none absolute inset-0 w-full h-full opacity-40" aria-hidden="true"></canvas>
