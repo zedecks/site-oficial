@@ -1,6 +1,20 @@
 @import "tailwindcss";
 @config "../tailwind.config.js";
 
+@theme {
+  --color-brand-navy: #030b17;
+  --color-brand-deep: #071426;
+  --color-brand-surface: #0b1c33;
+  --color-brand-primary: #0066ff;
+  --color-brand-accent: #0ea5e9;
+  --color-surface-light: #ffffff;
+  --color-surface-muted: #f4f7fb;
+  --color-ink-primary: #0b1324;
+  --color-ink-muted: #52607a;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-sans: "Inter", sans-serif;
+}
+
 @layer base {
   body {
     @apply bg-white text-gray-900 dark:bg-zedecks-dark dark:text-white font-inter antialiased transition-colors duration-300;
