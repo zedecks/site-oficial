@@ -75,6 +75,30 @@ export async function initMotion() {
         },
       });
     });
+
+    // Subtle floating motion on Hero wave SVG
+    const heroWave = document.querySelector('#hero svg');
+    if (heroWave) {
+      gsap.to(heroWave, {
+        y: -10,
+        duration: 4.5,
+        repeat: -1,
+        yoyo: true,
+        ease: 'sine.inOut',
+      });
+    }
+
+    // Interactive spotlight tracking on cards (desktop hover)
+    if (window.matchMedia('(hover: hover)').matches) {
+      document.querySelectorAll('.solution-card, .eco-node, #essencia [data-stagger] > div').forEach((card) => {
+        card.classList.add('spotlight-card');
+        card.addEventListener('pointermove', (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--sx', `${e.clientX - rect.left}px`);
+          card.style.setProperty('--sy', `${e.clientY - rect.top}px`);
+        }, { passive: true });
+      });
+    }
   } catch (err) {
     console.warn('Motion initialization skipped:', err);
   }

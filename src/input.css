@@ -152,6 +152,39 @@
     }
   }
 
+  .spotlight-card {
+    position: relative;
+    overflow: hidden;
+    --sx: 50%;
+    --sy: 50%;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .spotlight-card:active {
+    transform: scale(0.985);
+  }
+
+  @media (hover: hover) {
+    .spotlight-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(260px circle at var(--sx) var(--sy), rgba(14, 165, 233, 0.14), transparent 70%);
+      transition: opacity 0.25s ease;
+    }
+
+    .spotlight-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 32px -12px rgba(0, 102, 255, 0.25);
+    }
+
+    .spotlight-card:hover::after {
+      opacity: 1;
+    }
+  }
+
   .dogma-bg-animated {
     background: linear-gradient(-45deg, #0a0f1c, #0f172a, #020617, #0a0f1c);
     background-size: 400% 400%;
