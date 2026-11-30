@@ -13,6 +13,7 @@
   --color-ink-muted: #52607a;
   --font-display: "Space Grotesk", sans-serif;
   --font-sans: "Inter", sans-serif;
+  --font-signature: "Monotype Corsiva", "Apple Chancery", "Brush Script MT", cursive;
 }
 
 @layer base {
