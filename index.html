@@ -402,91 +402,193 @@
         </section>
 
         <!-- Metodologia (Process Flow v2.0.6) -->
-        <section id="metodologia"
-            class="py-16 md:py-24 bg-transparent transition-colors border-t border-gray-200 dark:border-white/5 relative overflow-hidden">
-            <!-- Glow Backgrounds (Subtle) -->
-            <div class="absolute top-0 left-1/4 w-96 h-96 bg-tech-blue/5 rounded-full blur-[100px] pointer-events-none">
-            </div>
-            <div
-                class="absolute bottom-0 right-1/4 w-96 h-96 bg-tech-blue/5 rounded-full blur-[100px] pointer-events-none">
-            </div>
-
-            <div class="container mx-auto px-6 relative z-10 max-w-6xl">
-                <div class="text-center mb-16 md:mb-24">
-                    <h2 class="text-tech-blue font-grotesk text-sm tracking-widest uppercase mb-4">Simples e Rápido
-                    </h2>
-                    <h3 class="text-4xl md:text-5xl font-black mb-6 text-gray-900 dark:text-white transition-colors">
-                        Pipeline de Transformação
-                    </h3>
-                    <p class="text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto transition-colors font-light">
-                        A nossa metodologia foi refinada para eliminar atritos. Um pipeline estruturado de cinco etapas
-                        transparente, desde o diagnóstico inicial até à otimização contínua.
-                    </p>
+        <!-- O Nosso Ecossistema (Stage 5 - Teia Interativa + Canvas Leve) -->
+        <section id="ecossistema" class="relative overflow-hidden bg-brand-deep text-white py-16 sm:py-24 border-b border-white/10">
+            <canvas id="ecosystem-canvas" class="pointer-events-none absolute inset-0 w-full h-full opacity-40" aria-hidden="true"></canvas>
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+                <div data-reveal class="max-w-2xl space-y-3">
+                    <span class="inline-block text-xs font-semibold tracking-[0.2em] uppercase text-brand-accent">O NOSSO ECOSSISTEMA</span>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight text-white">Tudo o que precisa, num só ecossistema.</h2>
+                    <p class="text-base text-slate-300">Passe o rato ou toque num módulo da teia para explorar no centro os detalhes e aceder diretamente.</p>
                 </div>
 
-                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-4 relative">
-
-                    <!-- Linha Conectora (Apenas Desktop) -->
-                    <div
-                        class="hidden lg:block absolute top-12 left-[12.5%] right-[12.5%] h-0.5 bg-gray-200 dark:bg-white/10 z-0">
-                        <div
-                            class="w-full h-full bg-gradient-to-r from-tech-blue via-tech-blue to-rose-500 opacity-50 z-0">
-                        </div>
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <!-- Nós da Teia (8 módulos) -->
+                    <div id="ecosystem-nodes" data-stagger class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+                        <button type="button" data-eco-id="ai" class="eco-node group rounded-2xl border border-brand-primary bg-brand-surface/90 p-4 text-left transition-all min-h-[88px]" aria-pressed="true">
+                            <div class="w-9 h-9 rounded-lg bg-brand-primary/20 text-brand-accent flex items-center justify-center mb-2.5">
+                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>
+                            </div>
+                            <p class="font-display font-bold text-sm text-white">AI</p>
+                            <p class="text-[11px] text-slate-400">Inteligência Artificial</p>
+                        </button>
+                        <button type="button" data-eco-id="labs" class="eco-node group rounded-2xl border border-white/10 bg-brand-surface/60 hover:border-brand-primary/60 p-4 text-left transition-all min-h-[88px]" aria-pressed="false">
+                            <div class="w-9 h-9 rounded-lg bg-white/5 text-brand-accent flex items-center justify-center mb-2.5">
+                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/></svg>
+                            </div>
+                            <p class="font-display font-bold text-sm text-white">Labs</p>
+                            <p class="text-[11px] text-slate-400">Experimentação</p>
+                        </button>
+                        <button type="button" data-eco-id="cloud" class="eco-node group rounded-2xl border border-white/10 bg-brand-surface/60 hover:border-brand-primary/60 p-4 text-left transition-all min-h-[88px]" aria-pressed="false">
+                            <div class="w-9 h-9 rounded-lg bg-white/5 text-brand-accent flex items-center justify-center mb-2.5">
+                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+                            </div>
+                            <p class="font-display font-bold text-sm text-white">Cloud</p>
+                            <p class="text-[11px] text-slate-400">Nuvem</p>
+                        </button>
+                        <button type="button" data-eco-id="host" class="eco-node group rounded-2xl border border-white/10 bg-brand-surface/60 hover:border-brand-primary/60 p-4 text-left transition-all min-h-[88px]" aria-pressed="false">
+                            <div class="w-9 h-9 rounded-lg bg-white/5 text-brand-accent flex items-center justify-center mb-2.5">
+                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+                            </div>
+                            <p class="font-display font-bold text-sm text-white">Host</p>
+                            <p class="text-[11px] text-slate-400">Hosting</p>
+                        </button>
+                        <button type="button" data-eco-id="training" class="eco-node group rounded-2xl border border-white/10 bg-brand-surface/60 hover:border-brand-primary/60 p-4 text-left transition-all min-h-[88px]" aria-pressed="false">
+                            <div class="w-9 h-9 rounded-lg bg-white/5 text-brand-accent flex items-center justify-center mb-2.5">
+                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                            </div>
+                            <p class="font-display font-bold text-sm text-white">Training</p>
+                            <p class="text-[11px] text-slate-400">Formação Técnica</p>
+                        </button>
+                        <button type="button" data-eco-id="creativestudio" class="eco-node group rounded-2xl border border-white/10 bg-brand-surface/60 hover:border-brand-primary/60 p-4 text-left transition-all min-h-[88px]" aria-pressed="false">
+                            <div class="w-9 h-9 rounded-lg bg-white/5 text-brand-accent flex items-center justify-center mb-2.5">
+                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+                            </div>
+                            <p class="font-display font-bold text-sm text-white">CreativeStudio</p>
+                            <p class="text-[11px] text-slate-400">Design e Audiovisual</p>
+                        </button>
+                        <button type="button" data-eco-id="support" class="eco-node group rounded-2xl border border-white/10 bg-brand-surface/60 hover:border-brand-primary/60 p-4 text-left transition-all min-h-[88px]" aria-pressed="false">
+                            <div class="w-9 h-9 rounded-lg bg-white/5 text-brand-accent flex items-center justify-center mb-2.5">
+                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><line x1="4.93" y1="4.93" x2="9.17" y2="9.17"/><line x1="14.83" y1="14.83" x2="19.07" y2="19.07"/><line x1="14.83" y1="9.17" x2="19.07" y2="4.93"/><line x1="4.93" y1="19.07" x2="9.17" y2="14.83"/></svg>
+                            </div>
+                            <p class="font-display font-bold text-sm text-white">Support</p>
+                            <p class="text-[11px] text-slate-400">Apoio e Suporte</p>
+                        </button>
+                        <button type="button" data-eco-id="developer" class="eco-node group rounded-2xl border border-white/10 bg-brand-surface/60 hover:border-brand-primary/60 p-4 text-left transition-all min-h-[88px]" aria-pressed="false">
+                            <div class="w-9 h-9 rounded-lg bg-white/5 text-brand-accent flex items-center justify-center mb-2.5">
+                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                            </div>
+                            <p class="font-display font-bold text-sm text-white">Developer</p>
+                            <p class="text-[11px] text-slate-400">Comunidade Dev</p>
+                        </button>
                     </div>
 
-                    <!-- Step 1: Reunião -->
-                    <div class="relative z-10 flex flex-col items-center group">
-                        <div
-                            class="w-24 h-24 rounded-full bg-white/10 dark:bg-white/5 backdrop-blur-md border-4 border-gray-400 flex items-center justify-center mb-6 shadow-[0_0_20px_rgba(156,163,175,0.2)] group-hover:scale-110 transition-transform duration-300">
-                            <span class="text-3xl font-black text-gray-400">01</span>
+                    <!-- Hub Central Clicável -->
+                    <div id="ecosystem-hub" class="lg:col-span-5 rounded-3xl border border-brand-primary/40 bg-brand-surface/90 backdrop-blur-xl p-8 shadow-2xl space-y-5">
+                        <div class="flex items-center justify-between">
+                            <span id="eco-hub-tag" class="px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-brand-primary/15 text-brand-accent border border-brand-primary/30">Inteligência Artificial</span>
+                            <span class="font-signature text-sm text-slate-400">Made by Zedeck's IT.</span>
                         </div>
-                        <h4 class="text-xl font-bold text-gray-900 dark:text-white mb-3 text-center">Diagnóstico</h4>
-                        <p class="text-sm text-gray-600 dark:text-gray-400 text-center leading-relaxed font-light">
-                            Reunião estratégica para auditoria às suas necessidades operacionais, tecnológicas ou de
-                            marketing.
-                        </p>
-                    </div>
-
-                    <!-- Step 2: Aprovação -->
-                    <div class="relative z-10 flex flex-col items-center group">
-                        <div
-                            class="w-24 h-24 rounded-full bg-white dark:bg-zedecks-dark border-4 border-sky-500 flex items-center justify-center mb-6 shadow-[0_0_20px_rgba(14,165,233,0.2)] group-hover:scale-110 transition-transform duration-300">
-                            <span class="text-3xl font-black text-sky-500">02</span>
+                        <h3 id="eco-hub-title" class="font-display font-bold text-2xl sm:text-3xl text-white">AI</h3>
+                        <p id="eco-hub-desc" class="text-sm sm:text-base text-slate-300 leading-relaxed">Automação inteligente e assistentes aplicados à produtividade empresarial.</p>
+                        <div class="pt-2">
+                            <a id="eco-hub-link" href="solucoes.html#ai" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-brand-primary hover:bg-brand-accent text-white text-sm font-semibold transition-colors min-h-[44px]">
+                                <span>Aceder ao módulo</span>
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                            </a>
                         </div>
-                        <h4 class="text-xl font-bold text-gray-900 dark:text-white mb-3 text-center">Planeamento</h4>
-                        <p class="text-sm text-gray-600 dark:text-gray-400 text-center leading-relaxed font-light">
-                            Orçamentação exata, validação de arquiteturas e definição do plano de ataque. Fecho legal.
-                        </p>
                     </div>
-
-                    <!-- Step 3: Acessos -->
-                    <div class="relative z-10 flex flex-col items-center group">
-                        <div
-                            class="w-24 h-24 rounded-full bg-white dark:bg-zedecks-dark border-4 border-tech-blue flex items-center justify-center mb-6 shadow-[0_0_20px_rgba(0,92,230,0.2)] group-hover:scale-110 transition-transform duration-300">
-                            <span class="text-3xl font-black text-tech-blue">03</span>
-                        </div>
-                        <h4 class="text-xl font-bold text-gray-900 dark:text-white mb-3 text-center">Implementação</h4>
-                        <p class="text-sm text-gray-600 dark:text-gray-400 text-center leading-relaxed font-light">
-                            Configuração de acessos estruturais e execução contínua pelo corpo técnico da Zedeck's IT.
-                        </p>
-                    </div>
-
-                    <!-- Step 4: Revisão -->
-                    <div class="relative z-10 flex flex-col items-center group">
-                        <div
-                            class="w-24 h-24 rounded-full bg-white dark:bg-zedecks-dark border-4 border-indigo-500 flex items-center justify-center mb-6 shadow-[0_0_20px_rgba(99,102,241,0.2)] group-hover:scale-110 transition-transform duration-300">
-                            <span class="text-3xl font-black text-indigo-500">04</span>
-                        </div>
-                        <h4 class="text-xl font-bold text-gray-900 dark:text-white mb-3 text-center">Go-Live</h4>
-                        <p class="text-sm text-gray-600 dark:text-gray-400 text-center leading-relaxed font-light">
-                            Implementação final com auditoria profunda de qualidade e entrega total dos ecossistemas.
-                        </p>
-                    </div>
-
                 </div>
+            </div>
+            <script type="module">
+                import { ECOSYSTEM_ITEMS } from "./js/data/site-data.js";
+                const nodes = document.querySelectorAll("#ecosystem-nodes .eco-node");
+                const hubTitle = document.getElementById("eco-hub-title");
+                const hubTag = document.getElementById("eco-hub-tag");
+                const hubDesc = document.getElementById("eco-hub-desc");
+                const hubLink = document.getElementById("eco-hub-link");
 
-            </div>
-            </div>
+                function selectNode(id) {
+                    const item = ECOSYSTEM_ITEMS.find((x) => x.id === id);
+                    if (!item) return;
+                    hubTitle.textContent = item.name;
+                    hubTag.textContent = item.subtitle;
+                    hubDesc.textContent = item.description;
+                    hubLink.setAttribute("href", item.href);
+                    if (item.href.startsWith("http")) {
+                        hubLink.setAttribute("target", "_blank");
+                        hubLink.setAttribute("rel", "noopener noreferrer");
+                    } else {
+                        hubLink.removeAttribute("target");
+                        hubLink.removeAttribute("rel");
+                    }
+                    nodes.forEach((n) => {
+                        const active = n.getAttribute("data-eco-id") === id;
+                        n.setAttribute("aria-pressed", String(active));
+                        n.classList.toggle("border-brand-primary", active);
+                        n.classList.toggle("bg-brand-surface/90", active);
+                        n.classList.toggle("border-white/10", !active);
+                        n.classList.toggle("bg-brand-surface/60", !active);
+                    });
+                }
+
+                nodes.forEach((node) => {
+                    const id = node.getAttribute("data-eco-id");
+                    node.addEventListener("mouseenter", () => selectNode(id));
+                    node.addEventListener("focus", () => selectNode(id));
+                    node.addEventListener("click", () => selectNode(id));
+                });
+
+                // Lightweight Canvas node mesh paused off-screen
+                const canvas = document.getElementById("ecosystem-canvas");
+                const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+                if (canvas && !prefersReduced) {
+                    const ctx = canvas.getContext("2d");
+                    let rafId = null;
+                    let active = false;
+                    const pts = Array.from({ length: 24 }, () => ({
+                        x: Math.random(),
+                        y: Math.random(),
+                        vx: (Math.random() - 0.5) * 0.0006,
+                        vy: (Math.random() - 0.5) * 0.0006,
+                    }));
+                    function resize() {
+                        canvas.width = canvas.offsetWidth;
+                        canvas.height = canvas.offsetHeight;
+                    }
+                    function draw() {
+                        if (!active) return;
+                        const w = canvas.width;
+                        const h = canvas.height;
+                        ctx.clearRect(0, 0, w, h);
+                        pts.forEach((p) => {
+                            p.x = (p.x + p.vx + 1) % 1;
+                            p.y = (p.y + p.vy + 1) % 1;
+                        });
+                        ctx.strokeStyle = "rgba(14, 165, 233, 0.22)";
+                        ctx.fillStyle = "rgba(0, 102, 255, 0.55)";
+                        for (let i = 0; i < pts.length; i++) {
+                            const ax = pts[i].x * w;
+                            const ay = pts[i].y * h;
+                            ctx.beginPath();
+                            ctx.arc(ax, ay, 2, 0, Math.PI * 2);
+                            ctx.fill();
+                            for (let j = i + 1; j < pts.length; j++) {
+                                const bx = pts[j].x * w;
+                                const by = pts[j].y * h;
+                                if (Math.hypot(ax - bx, ay - by) < 160) {
+                                    ctx.beginPath();
+                                    ctx.moveTo(ax, ay);
+                                    ctx.lineTo(bx, by);
+                                    ctx.stroke();
+                                }
+                            }
+                        }
+                        rafId = requestAnimationFrame(draw);
+                    }
+                    resize();
+                    window.addEventListener("resize", resize);
+                    const io = new IntersectionObserver((entries) => {
+                        active = entries[0].isIntersecting;
+                        if (active && !rafId) draw();
+                        if (!active && rafId) {
+                            cancelAnimationFrame(rafId);
+                            rafId = null;
+                        }
+                    });
+                    io.observe(canvas);
+                }
+            </script>
         </section>
 
         <!-- Seção de Contato -->
