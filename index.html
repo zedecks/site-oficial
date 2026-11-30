@@ -652,21 +652,59 @@
     </main>
 
     <!-- Footer (Stage 6.2 - Dark) -->
-    <footer class="bg-brand-deep text-slate-400 py-10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
-            <div class="flex items-center gap-3">
-                <img src="./assets/images/icone.png" alt="ZEDECK'S IT" class="w-7 h-7 object-contain" />
+    <footer class="bg-brand-deep text-slate-400 py-5 rounded-t-2xl border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px]">
+            <div class="flex items-center gap-2.5">
+                <img src="./assets/images/icone.png" alt="ZEDECK'S IT" class="w-6 h-6 object-contain" />
                 <span>© 2026 Zedeck's IT. Todos os direitos reservados.</span>
             </div>
-            <div class="flex flex-wrap items-center gap-5">
+            <div class="flex flex-wrap items-center gap-4">
                 <a href="termos-de-uso.html" class="hover:text-white transition-colors">Termos de Uso</a>
                 <a href="termos-de-uso.html#privacidade" class="hover:text-white transition-colors">Privacidade</a>
                 <a href="termos-de-uso.html#propriedade-intelectual" class="hover:text-white transition-colors">Propriedade Intelectual</a>
                 <a href="termos-de-uso.html#civa" class="hover:text-white transition-colors">CIVA</a>
-                <span class="font-signature text-sm text-slate-300">Made by Zedeck's IT.</span>
+                <span class="font-signature text-xs text-slate-300">Made by Zedeck's IT.</span>
             </div>
         </div>
     </footer>
+
+    <!-- Back to Top with Real-Time Reading Progress Ring -->
+    <button id="back-to-top" type="button" aria-label="Voltar ao topo" title="Voltar ao topo"
+        class="fixed bottom-5 right-5 z-40 w-12 h-12 rounded-full bg-brand-surface/90 backdrop-blur-md text-white shadow-xl flex items-center justify-center opacity-0 pointer-events-none translate-y-3 transition-all duration-300 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-brand-accent group">
+        <svg class="absolute inset-0 w-12 h-12 -rotate-90" viewBox="0 0 48 48" aria-hidden="true">
+            <circle cx="24" cy="24" r="20" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="2.5" />
+            <circle id="back-to-top-ring" cx="24" cy="24" r="20" fill="none" stroke="var(--color-brand-accent)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="125.66" stroke-dashoffset="125.66" />
+        </svg>
+        <svg class="relative w-4 h-4 text-white group-hover:-translate-y-0.5 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="18 15 12 9 6 15" />
+        </svg>
+    </button>
+    <script>
+        (function () {
+            const btn = document.getElementById("back-to-top");
+            const ring = document.getElementById("back-to-top-ring");
+            if (!btn || !ring) return;
+            const circumference = 125.66;
+
+            function updateProgress() {
+                const scrollTop = window.scrollY || document.documentElement.scrollTop;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const progress = docHeight > 0 ? Math.min(Math.max(scrollTop / docHeight, 0), 1) : 0;
+                ring.style.strokeDashoffset = String(circumference * (1 - progress));
+
+                const visible = scrollTop > 240;
+                btn.classList.toggle("opacity-0", !visible);
+                btn.classList.toggle("pointer-events-none", !visible);
+                btn.classList.toggle("translate-y-3", !visible);
+            }
+
+            window.addEventListener("scroll", updateProgress, { passive: true });
+            btn.addEventListener("click", () => {
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            });
+            updateProgress();
+        })();
+    </script>
 </body>
 
 </html>
