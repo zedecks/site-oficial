@@ -112,6 +112,46 @@
   /* --- DOGMA v0.3.0: SISTEMA DE BACKGROUND GLOBAL --- */
   
   /* Gradiente Animado (Fundo Base Abissal) */
+  .tech-divider {
+    position: relative;
+    height: 1px;
+    width: 100%;
+    overflow: hidden;
+    background: linear-gradient(90deg, transparent, rgba(14, 165, 233, 0.25), transparent);
+    --mx: 50%;
+  }
+
+  .tech-divider::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(220px circle at var(--mx) 50%, var(--color-brand-accent), transparent 70%);
+    opacity: 0.9;
+    transition: opacity 0.2s ease;
+  }
+
+  .tech-divider > span {
+    position: absolute;
+    top: 0;
+    left: -25%;
+    width: 25%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, var(--color-brand-primary), var(--color-brand-accent), transparent);
+    animation: tech-pulse 5s linear infinite;
+  }
+
+  @keyframes tech-pulse {
+    0% { left: -25%; }
+    100% { left: 100%; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tech-divider > span {
+      animation: none;
+      display: none;
+    }
+  }
+
   .dogma-bg-animated {
     background: linear-gradient(-45deg, #0a0f1c, #0f172a, #020617, #0a0f1c);
     background-size: 400% 400%;
