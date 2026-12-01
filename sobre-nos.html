@@ -70,8 +70,9 @@
     </header>
 
     <main class="pt-16">
-        <!-- Hero Institucional (Dark + Onda Azul) -->
+        <!-- Hero Institucional (Dark + Partículas + Onda Azul) -->
         <section id="hero" class="relative overflow-hidden bg-brand-navy pt-14 pb-16 sm:pt-20 sm:pb-24 border-b border-white/10">
+            <canvas id="hero-particles" class="pointer-events-none absolute inset-0 w-full h-full opacity-55" aria-hidden="true"></canvas>
             <div class="pointer-events-none absolute inset-0 overflow-hidden opacity-40" aria-hidden="true">
                 <svg class="absolute -bottom-16 left-0 w-full h-72" viewBox="0 0 1440 320" preserveAspectRatio="none" fill="none">
                     <path d="M0,192 C320,256 640,128 960,192 C1200,240 1360,160 1440,192 L1440,320 L0,320 Z" fill="var(--color-brand-primary)" fill-opacity="0.14" />
@@ -129,93 +130,206 @@
         <div class="tech-divider" aria-hidden="true"><span></span></div>
 
         <!-- Missão, Visão, 3 Processos & Cronologia Alternada (Dark) -->
+        <!-- Missão, Visão & Valores (1x3), 3 Processos & Cronologia Cinemática (Dark) -->
         <section class="bg-brand-deep text-white py-16 sm:py-24 border-b border-white/10">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
-                <div data-stagger class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- 1x3: Missão, Visão, Valores -->
+                <div data-stagger class="grid grid-cols-1 lg:grid-cols-3 gap-6">
                     <div class="spotlight-card rounded-3xl border border-white/10 bg-brand-surface/70 p-8 space-y-3">
                         <span class="text-xs font-semibold tracking-[0.2em] uppercase text-brand-accent">MISSÃO</span>
                         <h2 class="font-display font-bold text-2xl text-white">Simplificar e acelerar</h2>
-                        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                        <p class="text-sm text-slate-300 leading-relaxed">
                             Desenvolver tecnologia, software e soluções digitais que simplifiquem processos, aumentem a produtividade e acelerem a transformação digital.
                         </p>
                     </div>
                     <div class="spotlight-card rounded-3xl border border-white/10 bg-brand-surface/70 p-8 space-y-3">
                         <span class="text-xs font-semibold tracking-[0.2em] uppercase text-brand-accent">VISÃO</span>
                         <h2 class="font-display font-bold text-2xl text-white">Escala e reconhecimento</h2>
-                        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                        <p class="text-sm text-slate-300 leading-relaxed">
                             Tornar a Zedeck's IT uma empresa tecnológica reconhecida pela criação de soluções úteis, inovadoras, escaláveis e capazes de servir diferentes mercados.
+                        </p>
+                    </div>
+                    <div class="spotlight-card rounded-3xl border border-white/10 bg-brand-surface/70 p-8 space-y-3">
+                        <span class="text-xs font-semibold tracking-[0.2em] uppercase text-brand-accent">VALORES</span>
+                        <h2 class="font-display font-bold text-2xl text-white">Propósito e qualidade</h2>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            Inovação, produtividade, simplicidade, qualidade, transparência, segurança e evolução contínua com foco total no utilizador.
                         </p>
                     </div>
                 </div>
 
-                <!-- 3 Processos Principais -->
-                <div data-reveal class="space-y-10">
+                <!-- 3 Processos Principais (Sem caixa, ligação animada responsiva) -->
+                <div data-reveal class="space-y-12">
                     <div class="text-center max-w-2xl mx-auto">
                         <span class="text-xs font-semibold tracking-[0.2em] uppercase text-brand-accent">COMO TRABALHAMOS</span>
                         <h2 class="font-display font-bold text-2xl sm:text-3xl text-white mt-2">Do problema real à escala</h2>
                     </div>
-                    <div data-stagger class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                        <div class="spotlight-card rounded-3xl border border-white/10 bg-brand-navy/80 p-8 flex flex-col items-center text-center gap-4">
-                            <div class="w-16 h-16 rounded-full bg-brand-primary/15 border-2 border-brand-primary text-brand-accent font-display font-bold text-xl flex items-center justify-center">01</div>
-                            <h3 class="font-display font-bold text-lg text-white">Descoberta & Estratégia</h3>
-                            <p class="text-sm text-slate-300 leading-relaxed">Identificamos o problema real e validamos a solução antes de escrever código.</p>
+                    <div class="relative max-w-4xl mx-auto">
+                        <div class="hidden md:block absolute top-8 left-[16%] right-[16%] h-0.5 bg-white/10 overflow-hidden">
+                            <div class="h-full w-1/2 bg-gradient-to-r from-transparent via-brand-accent to-transparent animate-[tech-pulse_3.5s_linear_infinite]"></div>
                         </div>
-                        <div class="spotlight-card rounded-3xl border border-white/10 bg-brand-navy/80 p-8 flex flex-col items-center text-center gap-4">
-                            <div class="w-16 h-16 rounded-full bg-brand-primary/15 border-2 border-brand-accent text-brand-accent font-display font-bold text-xl flex items-center justify-center">02</div>
-                            <h3 class="font-display font-bold text-lg text-white">Engenharia & Design</h3>
-                            <p class="text-sm text-slate-300 leading-relaxed">Construímos software, infraestrutura e interface com foco em simplicidade e qualidade.</p>
-                        </div>
-                        <div class="spotlight-card rounded-3xl border border-brand-primary/40 bg-brand-navy/80 p-8 flex flex-col items-center text-center gap-4">
-                            <div class="w-16 h-16 rounded-full bg-brand-primary text-white font-display font-bold text-xl flex items-center justify-center shadow-[0_0_24px_rgba(0,102,255,0.4)]">03</div>
-                            <h3 class="font-display font-bold text-lg text-white">Lançamento & Evolução</h3>
-                            <p class="text-sm text-slate-300 leading-relaxed">Operamos o produto em produção e evoluímos continuamente com métricas reais.</p>
+                        <div class="md:hidden absolute top-8 bottom-8 left-1/2 -translate-x-1/2 w-0.5 bg-gradient-to-b from-brand-primary via-brand-accent to-brand-primary/20"></div>
+
+                        <div data-stagger class="relative grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-8">
+                            <div class="flex flex-col items-center text-center gap-4 bg-brand-deep md:bg-transparent py-2">
+                                <div class="relative z-10 w-16 h-16 rounded-full bg-brand-navy border-2 border-brand-primary text-brand-accent font-display font-bold text-xl flex items-center justify-center shadow-[0_0_24px_rgba(0,102,255,0.3)]">01</div>
+                                <h3 class="font-display font-bold text-lg text-white">Descoberta & Estratégia</h3>
+                                <p class="text-sm text-slate-300 leading-relaxed max-w-xs">Identificamos o problema real e validamos a solução antes de escrever código.</p>
+                            </div>
+                            <div class="flex flex-col items-center text-center gap-4 bg-brand-deep md:bg-transparent py-2">
+                                <div class="relative z-10 w-16 h-16 rounded-full bg-brand-navy border-2 border-brand-accent text-brand-accent font-display font-bold text-xl flex items-center justify-center shadow-[0_0_24px_rgba(14,165,233,0.3)]">02</div>
+                                <h3 class="font-display font-bold text-lg text-white">Engenharia & Design</h3>
+                                <p class="text-sm text-slate-300 leading-relaxed max-w-xs">Construímos software, infraestrutura e interface com foco em simplicidade e qualidade.</p>
+                            </div>
+                            <div class="flex flex-col items-center text-center gap-4 bg-brand-deep md:bg-transparent py-2">
+                                <div class="relative z-10 w-16 h-16 rounded-full bg-brand-primary text-white font-display font-bold text-xl flex items-center justify-center shadow-[0_0_28px_rgba(0,102,255,0.5)]">03</div>
+                                <h3 class="font-display font-bold text-lg text-white">Lançamento & Evolução</h3>
+                                <p class="text-sm text-slate-300 leading-relaxed max-w-xs">Operamos o produto em produção e evoluímos continuamente com métricas reais.</p>
+                            </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Cronologia Alternada (Esquerda / Direita) -->
-                <div data-reveal class="space-y-10 pt-6 border-t border-white/10">
+                <!-- Linha do Tempo Cinemática (Scroll-driven + SVGs) -->
+                <div id="timeline-section" data-reveal class="space-y-12 pt-8 border-t border-white/10">
                     <div class="text-center max-w-2xl mx-auto">
                         <span class="text-xs font-semibold tracking-[0.2em] uppercase text-brand-accent">A NOSSA HISTÓRIA</span>
-                        <h2 class="font-display font-bold text-2xl sm:text-3xl text-white mt-2">Da INF. TECH à ZEDECK'S IT</h2>
+                        <h2 class="font-display font-bold text-2xl sm:text-3xl text-white mt-2">Da INF. TECH ao Ecossistema Zedeck's IT</h2>
                     </div>
 
-                    <div class="relative max-w-4xl mx-auto">
-                        <div class="hidden md:block absolute left-1/2 top-0 bottom-0 w-0.5 -translate-x-1/2 bg-gradient-to-b from-brand-primary via-brand-accent to-transparent"></div>
+                    <div class="relative max-w-5xl mx-auto pl-8 md:pl-0">
+                        <div class="absolute left-3 md:left-1/2 top-0 bottom-0 w-0.5 md:-translate-x-1/2 bg-white/10">
+                            <div id="timeline-progress" class="w-full h-0 bg-gradient-to-b from-brand-primary via-brand-accent to-white transition-[height] duration-100"></div>
+                        </div>
+
                         <div class="space-y-8">
-                            <div data-reveal class="md:grid md:grid-cols-2 md:gap-10 items-center">
+                            <div data-reveal class="relative md:grid md:grid-cols-2 md:gap-12 items-center">
+                                <span class="absolute -left-[26px] md:left-1/2 md:-translate-x-1/2 top-6 w-4 h-4 rounded-full bg-brand-primary ring-4 ring-brand-primary/25 z-10"></span>
                                 <div class="spotlight-card rounded-2xl border border-white/10 bg-brand-navy/90 p-6 md:text-right">
-                                    <span class="text-xs font-bold text-brand-accent">2018 – Abril 2024</span>
-                                    <h3 class="font-display font-bold text-lg text-white mt-1">Origem & Ideação</h3>
-                                    <p class="text-xs sm:text-sm text-slate-300 mt-1">Da operação da INF. TECH (desde 2018) nasce a visão estratégica da Zedeck's IT.</p>
+                                    <div class="inline-flex items-center gap-2 text-xs font-bold text-brand-accent md:flex-row-reverse">
+                                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                                        <span>2018 (Novembro)</span>
+                                    </div>
+                                    <h3 class="font-display font-bold text-lg text-white mt-1">INF. TECH, Lda. & Origem ZStocky</h3>
+                                    <p class="text-xs sm:text-sm text-slate-300 mt-1">Nasce a INF. TECH com a INF. TECH HOST; o ZStocky surge em Excel.</p>
                                 </div>
                                 <div class="hidden md:block"></div>
                             </div>
 
-                            <div data-reveal class="md:grid md:grid-cols-2 md:gap-10 items-center">
+                            <div data-reveal class="relative md:grid md:grid-cols-2 md:gap-12 items-center">
+                                <span class="absolute -left-[26px] md:left-1/2 md:-translate-x-1/2 top-6 w-4 h-4 rounded-full bg-brand-accent ring-4 ring-brand-accent/25 z-10"></span>
                                 <div class="hidden md:block"></div>
                                 <div class="spotlight-card rounded-2xl border border-white/10 bg-brand-navy/90 p-6">
-                                    <span class="text-xs font-bold text-brand-accent">Junho – Novembro 2024</span>
-                                    <h3 class="font-display font-bold text-lg text-white mt-1">ZStocky & Núcleo Criativo</h3>
-                                    <p class="text-xs sm:text-sm text-slate-300 mt-1">Lançamento do ZStocky como produto e estruturação da ZN CreativeStudio.</p>
+                                    <div class="inline-flex items-center gap-2 text-xs font-bold text-brand-accent">
+                                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                                        <span>Junho 2021</span>
+                                    </div>
+                                    <h3 class="font-display font-bold text-lg text-white mt-1">ZStocky v2.1 em Código</h3>
+                                    <p class="text-xs sm:text-sm text-slate-300 mt-1">O ZStocky evolui do Excel para software dedicado como produto.</p>
                                 </div>
                             </div>
 
-                            <div data-reveal class="md:grid md:grid-cols-2 md:gap-10 items-center">
+                            <div data-reveal class="relative md:grid md:grid-cols-2 md:gap-12 items-center">
+                                <span class="absolute -left-[26px] md:left-1/2 md:-translate-x-1/2 top-6 w-4 h-4 rounded-full bg-brand-accent ring-4 ring-brand-accent/25 z-10"></span>
                                 <div class="spotlight-card rounded-2xl border border-white/10 bg-brand-navy/90 p-6 md:text-right">
-                                    <span class="text-xs font-bold text-brand-accent">Março – Maio 2025</span>
-                                    <h3 class="font-display font-bold text-lg text-white mt-1">Fundação Oficial & Consolidação</h3>
-                                    <p class="text-xs sm:text-sm text-slate-300 mt-1">A Zedeck's IT assume o papel de empresa-mãe, expandindo infraestrutura e plataformas próprias.</p>
+                                    <div class="inline-flex items-center gap-2 text-xs font-bold text-brand-accent md:flex-row-reverse">
+                                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a6 6 0 0 0-4 10.5V15h8v-2.5A6 6 0 0 0 12 2z"/></svg>
+                                        <span>Novembro 2024</span>
+                                    </div>
+                                    <h3 class="font-display font-bold text-lg text-white mt-1">Ideação da Zedeck's</h3>
+                                    <p class="text-xs sm:text-sm text-slate-300 mt-1">Nasce a visão estratégica para unificar produtos e tecnologia sob uma nova marca.</p>
                                 </div>
                                 <div class="hidden md:block"></div>
                             </div>
 
-                            <div data-reveal class="md:grid md:grid-cols-2 md:gap-10 items-center">
+                            <div data-reveal class="relative md:grid md:grid-cols-2 md:gap-12 items-center">
+                                <span class="absolute -left-[26px] md:left-1/2 md:-translate-x-1/2 top-6 w-4 h-4 rounded-full bg-brand-primary ring-4 ring-brand-primary/25 z-10"></span>
+                                <div class="hidden md:block"></div>
+                                <div class="spotlight-card rounded-2xl border border-white/10 bg-brand-navy/90 p-6">
+                                    <div class="inline-flex items-center gap-2 text-xs font-bold text-brand-accent">
+                                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                                        <span>Março – Maio 2025</span>
+                                    </div>
+                                    <h3 class="font-display font-bold text-lg text-white mt-1">Fundação Zedeck's IT, Lda.</h3>
+                                    <p class="text-xs sm:text-sm text-slate-300 mt-1">Consolidação como empresa-mãe de toda a estrutura, sucedendo à INF. TECH, Lda.</p>
+                                </div>
+                            </div>
+
+                            <div data-reveal class="relative md:grid md:grid-cols-2 md:gap-12 items-center">
+                                <span class="absolute -left-[26px] md:left-1/2 md:-translate-x-1/2 top-6 w-4 h-4 rounded-full bg-brand-accent ring-4 ring-brand-accent/25 z-10"></span>
+                                <div class="spotlight-card rounded-2xl border border-white/10 bg-brand-navy/90 p-6 md:text-right">
+                                    <div class="inline-flex items-center gap-2 text-xs font-bold text-brand-accent md:flex-row-reverse">
+                                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                                        <span>Junho 2025</span>
+                                    </div>
+                                    <h3 class="font-display font-bold text-lg text-white mt-1">Zedeck's Training</h3>
+                                    <p class="text-xs sm:text-sm text-slate-300 mt-1">Lançamento da unidade de formação tecnológica presencial e online.</p>
+                                </div>
+                                <div class="hidden md:block"></div>
+                            </div>
+
+                            <div data-reveal class="relative md:grid md:grid-cols-2 md:gap-12 items-center">
+                                <span class="absolute -left-[26px] md:left-1/2 md:-translate-x-1/2 top-6 w-4 h-4 rounded-full bg-brand-accent ring-4 ring-brand-accent/25 z-10"></span>
+                                <div class="hidden md:block"></div>
+                                <div class="spotlight-card rounded-2xl border border-white/10 bg-brand-navy/90 p-6">
+                                    <div class="inline-flex items-center gap-2 text-xs font-bold text-brand-accent">
+                                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+                                        <span>Janeiro 2026</span>
+                                    </div>
+                                    <h3 class="font-display font-bold text-lg text-white mt-1">Incorporação INF. TECH HOST</h3>
+                                    <p class="text-xs sm:text-sm text-slate-300 mt-1">A infraestrutura da INF. TECH HOST passa a integrar diretamente a Zedeck's IT.</p>
+                                </div>
+                            </div>
+
+                            <div data-reveal class="relative md:grid md:grid-cols-2 md:gap-12 items-center">
+                                <span class="absolute -left-[26px] md:left-1/2 md:-translate-x-1/2 top-6 w-4 h-4 rounded-full bg-brand-accent ring-4 ring-brand-accent/25 z-10"></span>
+                                <div class="spotlight-card rounded-2xl border border-white/10 bg-brand-navy/90 p-6 md:text-right">
+                                    <div class="inline-flex items-center gap-2 text-xs font-bold text-brand-accent md:flex-row-reverse">
+                                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/></svg>
+                                        <span>Junho 2026</span>
+                                    </div>
+                                    <h3 class="font-display font-bold text-lg text-white mt-1">Treinamento em IA</h3>
+                                    <p class="text-xs sm:text-sm text-slate-300 mt-1">Lançamento de programas práticos de capacitação em Inteligência Artificial.</p>
+                                </div>
+                                <div class="hidden md:block"></div>
+                            </div>
+
+                            <div data-reveal class="relative md:grid md:grid-cols-2 md:gap-12 items-center">
+                                <span class="absolute -left-[26px] md:left-1/2 md:-translate-x-1/2 top-6 w-4 h-4 rounded-full bg-brand-accent ring-4 ring-brand-accent/25 z-10"></span>
+                                <div class="hidden md:block"></div>
+                                <div class="spotlight-card rounded-2xl border border-white/10 bg-brand-navy/90 p-6">
+                                    <div class="inline-flex items-center gap-2 text-xs font-bold text-brand-accent">
+                                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+                                        <span>Agosto 2026</span>
+                                    </div>
+                                    <h3 class="font-display font-bold text-lg text-white mt-1">ZN CreativeStudio</h3>
+                                    <p class="text-xs sm:text-sm text-slate-300 mt-1">Nascimento oficial da unidade criativa de branding, design e marketing.</p>
+                                </div>
+                            </div>
+
+                            <div data-reveal class="relative md:grid md:grid-cols-2 md:gap-12 items-center">
+                                <span class="absolute -left-[26px] md:left-1/2 md:-translate-x-1/2 top-6 w-4 h-4 rounded-full bg-brand-primary ring-4 ring-brand-primary/25 z-10"></span>
+                                <div class="spotlight-card rounded-2xl border border-white/10 bg-brand-navy/90 p-6 md:text-right">
+                                    <div class="inline-flex items-center gap-2 text-xs font-bold text-brand-accent md:flex-row-reverse">
+                                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+                                        <span>Outubro 2026</span>
+                                    </div>
+                                    <h3 class="font-display font-bold text-lg text-white mt-1">Zedecks Hosting (host.zedecks.com)</h3>
+                                    <p class="text-xs sm:text-sm text-slate-300 mt-1">Unificação de inftechost e essencialhost sob a marca Zedecks Hosting.</p>
+                                </div>
+                                <div class="hidden md:block"></div>
+                            </div>
+
+                            <div data-reveal class="relative md:grid md:grid-cols-2 md:gap-12 items-center">
+                                <span class="absolute -left-[26px] md:left-1/2 md:-translate-x-1/2 top-6 w-4 h-4 rounded-full bg-white ring-4 ring-brand-primary/40 animate-pulse z-10"></span>
                                 <div class="hidden md:block"></div>
                                 <div class="spotlight-card rounded-2xl border border-brand-primary/50 bg-brand-primary/10 p-6">
-                                    <span class="text-xs font-bold text-brand-accent">2026</span>
-                                    <h3 class="font-display font-bold text-lg text-white mt-1">Era da Escala</h3>
-                                    <p class="text-xs sm:text-sm text-slate-200 mt-1">Ecossistema integrado de software, infraestrutura, criatividade e educação tecnológica.</p>
+                                    <div class="inline-flex items-center gap-2 text-xs font-bold text-brand-accent">
+                                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                                        <span>Novembro 2026 (Atual)</span>
+                                    </div>
+                                    <h3 class="font-display font-bold text-lg text-white mt-1">Ecossistema Zedeck's IT</h3>
+                                    <p class="text-xs sm:text-sm text-slate-200 mt-1">Nova identidade consolidada como ecossistema tecnológico, com a Training em reestruturação.</p>
                                 </div>
                             </div>
                         </div>
@@ -315,6 +429,18 @@
             });
         }, { threshold: 0.25 });
         counters.forEach((c) => countObserver.observe(c));
+
+        // Timeline scroll progress
+        const timelineSection = document.getElementById("timeline-section");
+        const timelineProgress = document.getElementById("timeline-progress");
+        if (timelineSection && timelineProgress) {
+            window.addEventListener("scroll", () => {
+                const rect = timelineSection.getBoundingClientRect();
+                const viewH = window.innerHeight;
+                const progress = Math.min(Math.max((viewH * 0.65 - rect.top) / Math.max(rect.height, 1), 0), 1);
+                timelineProgress.style.height = (progress * 100).toFixed(1) + "%";
+            }, { passive: true });
+        }
 
         initMotion();
     </script>
