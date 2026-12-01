@@ -1,6 +1,21 @@
 @import "tailwindcss";
 @config "../tailwind.config.js";
 
+@theme {
+  --color-brand-navy: #030b17;
+  --color-brand-deep: #071426;
+  --color-brand-surface: #0b1c33;
+  --color-brand-primary: #0066ff;
+  --color-brand-accent: #0ea5e9;
+  --color-surface-light: #ffffff;
+  --color-surface-muted: #f4f7fb;
+  --color-ink-primary: #0b1324;
+  --color-ink-muted: #52607a;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-sans: "Inter", sans-serif;
+  --font-signature: "Monotype Corsiva", "Apple Chancery", "Brush Script MT", cursive;
+}
+
 @layer base {
   body {
     @apply bg-white text-gray-900 dark:bg-zedecks-dark dark:text-white font-inter antialiased transition-colors duration-300;
@@ -97,6 +112,79 @@
   /* --- DOGMA v0.3.0: SISTEMA DE BACKGROUND GLOBAL --- */
   
   /* Gradiente Animado (Fundo Base Abissal) */
+  .tech-divider {
+    position: relative;
+    height: 1px;
+    width: 100%;
+    overflow: hidden;
+    background: linear-gradient(90deg, transparent, rgba(14, 165, 233, 0.25), transparent);
+    --mx: 50%;
+  }
+
+  .tech-divider::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(220px circle at var(--mx) 50%, var(--color-brand-accent), transparent 70%);
+    opacity: 0.9;
+    transition: opacity 0.2s ease;
+  }
+
+  .tech-divider > span {
+    position: absolute;
+    top: 0;
+    left: -25%;
+    width: 25%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, var(--color-brand-primary), var(--color-brand-accent), transparent);
+    animation: tech-pulse 5s linear infinite;
+  }
+
+  @keyframes tech-pulse {
+    0% { left: -25%; }
+    100% { left: 100%; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tech-divider > span {
+      animation: none;
+      display: none;
+    }
+  }
+
+  .spotlight-card {
+    position: relative;
+    overflow: hidden;
+    --sx: 50%;
+    --sy: 50%;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .spotlight-card:active {
+    transform: scale(0.985);
+  }
+
+  @media (hover: hover) {
+    .spotlight-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(260px circle at var(--sx) var(--sy), rgba(14, 165, 233, 0.14), transparent 70%);
+      transition: opacity 0.25s ease;
+    }
+
+    .spotlight-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 32px -12px rgba(0, 102, 255, 0.25);
+    }
+
+    .spotlight-card:hover::after {
+      opacity: 1;
+    }
+  }
+
   .dogma-bg-animated {
     background: linear-gradient(-45deg, #0a0f1c, #0f172a, #020617, #0a0f1c);
     background-size: 400% 400%;

@@ -1,0 +1,157 @@
+export const SITE_CONFIG = {
+  brandName: "ZEDECK'S IT",
+  signature: "Made by Zedeck's IT.",
+  concept: "Criamos tecnologia para tornar pessoas, empresas e organizações mais produtivas.",
+  whatsappUrl: "https://wa.me/message/B6KUROA4OG4PG1",
+  phone: "+258 87 770 3308",
+  email: "info@zedecks.com",
+  address: "Av. do Trabalho (ao lado da Steio, Lda), Nampula, Moçambique",
+  clientPortalUrl: "https://clientes.zedecks.com",
+};
+
+export const ESSENCE_PILLARS = [
+  {
+    id: "purpose",
+    title: "Inovação com propósito",
+    description: "Cada solução nasce de um problema real de negócio, desenhada para gerar eficiência mensurável.",
+    icon: "lightbulb",
+  },
+  {
+    id: "solutions-360",
+    title: "Soluções 360°",
+    description: "Integramos software, infraestrutura, criatividade e formação num ecossistema único.",
+    icon: "layers",
+  },
+  {
+    id: "team",
+    title: "Equipa especializada",
+    description: "Liderança técnica e criativa focada em execução sólida e arquitetura escalável.",
+    icon: "users",
+  },
+  {
+    id: "support",
+    title: "Suporte contínuo",
+    description: "Acompanhamento próximo, evolução constante e compromisso com a estabilidade operacional.",
+    icon: "headset",
+  },
+];
+
+export const SOLUTIONS = [
+  {
+    id: "zstocky",
+    name: "ZStocky",
+    category: "Produtos",
+    tag: "PRODUTO",
+    description: "Sistema de gestão empresarial orientado para produtividade, vendas, stock e digitalização de negócios.",
+    href: "solucoes.html#zstocky",
+    image: "assets/images/zstocky-preview.png",
+  },
+  {
+    id: "hosting",
+    name: "Hosting e Domínios",
+    category: "Infraestrutura",
+    tag: "INFRAESTRUTURA",
+    description: "Infraestrutura segura, estável e de alta performance para aplicações web e serviços corporativos.",
+    href: "hosting.html",
+    image: "assets/images/hosting-preview.png",
+  },
+  {
+    id: "zncreative",
+    name: "ZN CreativeStudio",
+    category: "Criatividade",
+    tag: "CRIATIVIDADE",
+    description: "Unidade criativa de branding, design, marketing e comunicação visual de alto impacto.",
+    href: "zncreative-studio/index.html",
+    image: "zncreative-studio/assets/images/logo.png",
+  },
+  {
+    id: "training",
+    name: "Zedeck's Training",
+    category: "Formação",
+    tag: "FORMAÇÃO",
+    description: "Educação tecnológica, capacitação prática em programação, contabilidade e ferramentas digitais.",
+    href: "solucoes.html#training",
+    image: "assets/images/training-preview.png",
+  },
+];
+
+export const ECOSYSTEM_ITEMS = [
+  {
+    id: "ai",
+    name: "AI",
+    subtitle: "Inteligência Artificial",
+    description: "Automação inteligente e assistentes aplicados à produtividade empresarial.",
+    href: "solucoes.html#ai",
+    icon: "cpu",
+  },
+  {
+    id: "labs",
+    name: "Labs",
+    subtitle: "Experimentação",
+    description: "Pesquisa, prototipagem rápida e validação de novos produtos tecnológicos.",
+    href: "solucoes.html#labs",
+    icon: "flask",
+  },
+  {
+    id: "cloud",
+    name: "Cloud",
+    subtitle: "Armazenamento em Nuvem",
+    description: "Ambientes escaláveis, backups e disponibilidade contínua para operações críticas.",
+    href: "hosting.html",
+    icon: "cloud",
+  },
+  {
+    id: "host",
+    name: "Host",
+    subtitle: "Serviços de Hosting",
+    description: "Alojamento web, domínios e servidores geridos em host.zedecks.com.",
+    href: "https://host.zedecks.com",
+    icon: "server",
+  },
+  {
+    id: "training",
+    name: "Training",
+    subtitle: "Formação Técnica",
+    description: "Programas práticos para formar profissionais e equipas preparadas para o mercado.",
+    href: "solucoes.html#training",
+    icon: "graduation-cap",
+  },
+  {
+    id: "creativestudio",
+    name: "CreativeStudio",
+    subtitle: "Design e Audiovisual",
+    description: "Identidade visual, branding e produção de conteúdo estratégico.",
+    href: "zncreative-studio/index.html",
+    icon: "palette",
+  },
+  {
+    id: "support",
+    name: "Support",
+    subtitle: "Apoio e Suporte",
+    description: "Atendimento técnico dedicado para garantir continuidade e confiança.",
+    href: "https://wa.me/message/B6KUROA4OG4PG1",
+    icon: "life-buoy",
+  },
+  {
+    id: "developer",
+    name: "Developer",
+    subtitle: "Comunidade Dev",
+    description: "Iniciativas open-source e ferramentas como Moz-Utils e DevKraal.",
+    href: "https://github.com/zedecks",
+    icon: "code",
+  },
+];
+
+export const VALUES_LIST = [
+  { id: "inovacao", label: "Inovação", icon: "sparkles" },
+  { id: "produtividade", label: "Produtividade", icon: "zap" },
+  { id: "simplicidade", label: "Simplicidade", icon: "minus-circle" },
+  { id: "qualidade", label: "Qualidade", icon: "award" },
+  { id: "responsabilidade", label: "Responsabilidade", icon: "check-circle" },
+  { id: "transparencia", label: "Transparência", icon: "eye" },
+  { id: "seguranca", label: "Segurança", icon: "shield" },
+  { id: "aprendizagem", label: "Aprendizagem", icon: "book-open" },
+  { id: "evolucao", label: "Evolução contínua", icon: "trending-up" },
+  { id: "foco-utilizador", label: "Foco no utilizador", icon: "user-check" },
+  { id: "proposito", label: "Tecnologia com propósito", icon: "compass" },
+];

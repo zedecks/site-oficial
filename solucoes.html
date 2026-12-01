@@ -1,241 +1,305 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="pt-MZ" class="dark scroll-smooth scroll-pt-28">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Zedeck's IT | Brevemente</title>
-    <meta name="description" content="Estamos a preparar algo grande na Zedecks IT. Tecnologia, Contabilidade e Marketing. A nova era da Engenharia de Impacto começa em breve.">
+    <title>Soluções & Produtos | ZEDECK'S IT</title>
+    <meta name="description"
+        content="Soluções e produtos da ZEDECK'S IT: ZStocky, Zedecks Hosting, ZN CreativeStudio, Zedeck's Training, AI e Labs.">
+    <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="./assets/favicon/apple-touch-icon.png">
+    <link rel="manifest" href="./site.webmanifest">
+    <meta name="theme-color" content="#030b17">
     <link rel="canonical" href="https://zedecks.com/solucoes.html">
 
-    <meta property="og:title" content="Zedeck's IT | Brevemente">
-    <meta property="og:description" content="Estamos a preparar algo grande na Zedecks IT. Tecnologia, Contabilidade e Marketing.">
-    <meta property="og:type" content="website">
-
-    <script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
-
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', sans-serif;
-        }
-
-        body {
-            height: 100vh;
-            background: #0a0f1c;
-            color: #fff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            overflow: hidden;
-        }
-
-        #particles-js {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            z-index: 0;
-        }
-
-        .container {
-            position: relative;
-            z-index: 2;
-            max-width: 650px;
-            padding: 20px;
-        }
-
-        .logo {
-            font-size: 32px;
-            font-weight: bold;
-            color: #00c2ff;
-            text-shadow: 0 0 25px #00c2ff;
-            margin-bottom: 10px;
-        }
-
-        h1 {
-            font-size: 42px;
-            margin-bottom: 10px;
-        }
-
-        p {
-            color: #aaa;
-            margin-bottom: 20px;
-        }
-
-        .lang-switch button {
-            margin: 5px;
-            padding: 6px 12px;
-            border: none;
-            background: #111;
-            color: #fff;
-            cursor: pointer;
-            border-radius: 5px;
-        }
-
-        /* 🔥 COUNTDOWN MODERNO */
-        .countdown-modern {
-            margin: 25px 0;
-            font-size: 38px;
-            font-weight: bold;
-            color: #00c2ff;
-            letter-spacing: 2px;
-            text-shadow: 0 0 15px #00c2ff;
-        }
-
-        .countdown-modern small {
-            font-size: 12px;
-            margin: 0 8px 0 2px;
-            color: #888;
-        }
-
-        .sep {
-            margin: 0 5px;
-            color: #555;
-        }
-
-        .countdown-modern span {
-            display: inline-block;
-            min-width: 35px;
-            animation: fadeIn 0.5s;
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(5px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* 📲 WHATSAPP */
-        .whatsapp-btn {
-            margin-top: 25px;
-            padding: 15px 25px;
-            font-size: 18px;
-            border: none;
-            border-radius: 50px;
-            background: #25D366;
-            color: #000;
-            cursor: pointer;
-            font-weight: bold;
-            animation: pulse 1.5s infinite;
-            box-shadow: 0 0 20px #25D366;
-        }
-
-        @keyframes pulse {
-            0% {
-                transform: scale(1);
-                box-shadow: 0 0 15px #25D366;
-            }
-
-            50% {
-                transform: scale(1.08);
-                box-shadow: 0 0 35px #25D366;
-            }
-
-            100% {
-                transform: scale(1);
-                box-shadow: 0 0 15px #25D366;
-            }
-        }
-
-        .footer {
-            margin-top: 25px;
-            font-size: 13px;
-            color: #555;
-        }
-    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link href="./dist/output.css" rel="stylesheet">
 </head>
 
-<body>
+<body class="bg-brand-navy text-white selection:bg-brand-primary selection:text-white overflow-x-hidden font-sans antialiased">
 
-    <div id="particles-js"></div>
+    <!-- Navbar -->
+    <header id="main-header" class="fixed top-3 left-0 w-full z-50 px-4 sm:px-6">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-5 py-2 rounded-2xl border border-white/10 bg-brand-navy/85 backdrop-blur-xl shadow-lg flex items-center justify-between" aria-label="Navegação principal">
+            <a href="index.html" class="flex items-center gap-2.5 group" aria-label="ZEDECK'S IT Início">
+                <img src="./assets/images/icone.png" alt="ZEDECK'S IT" class="w-8 h-8 object-contain" />
+                <div class="flex flex-col">
+                    <span class="font-display font-bold text-base tracking-tight text-white leading-none">ZEDECK'S IT</span>
+                    <span class="font-signature text-xs text-slate-300 leading-none mt-0.5">Made by Zedeck's IT.</span>
+                </div>
+            </a>
 
-    <div class="container">
+            <ul class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-300">
+                <li><a href="index.html" class="hover:text-white transition-colors">Início</a></li>
+                <li><a href="sobre-nos.html" class="hover:text-white transition-colors">Sobre Nós</a></li>
+                <li><a href="solucoes.html" class="text-white font-semibold hover:text-brand-accent transition-colors">Soluções</a></li>
+                <li><a href="index.html#ecossistema" class="hover:text-white transition-colors">Ecossistema</a></li>
+                <li><a href="https://zncreative.zedecks.com" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">CreativeStudio</a></li>
+                <li><a href="index.html#contacto" class="hover:text-white transition-colors">Contacto</a></li>
+            </ul>
 
-        <div class="logo">Zedeck's IT</div>
+            <div class="flex items-center gap-3">
+                <a href="https://wa.me/message/B6KUROA4OG4PG1" target="_blank" rel="noopener noreferrer"
+                    class="hidden sm:inline-flex items-center gap-2 px-5 py-2 rounded-full bg-brand-primary hover:bg-brand-accent text-white text-sm font-semibold transition-colors min-h-[44px]">
+                    <span>Falar no WhatsApp</span>
+                </a>
+                <button id="mobile-menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-drawer"
+                    class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-xl border border-white/15 text-white hover:bg-white/10 transition-colors">
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+        </nav>
 
-        <div class="lang-switch">
-            <button onclick="setLang('pt')">PT</button>
-            <button onclick="setLang('en')">EN</button>
+        <div id="mobile-drawer" class="hidden lg:hidden mt-2 max-w-7xl mx-auto rounded-2xl border border-white/10 bg-brand-deep/95 backdrop-blur-xl px-4 py-5 shadow-xl">
+            <ul class="flex flex-col gap-2 text-base font-medium text-slate-200">
+                <li><a href="index.html" class="block px-3 py-2.5 rounded-lg hover:bg-white/5">Início</a></li>
+                <li><a href="sobre-nos.html" class="block px-3 py-2.5 rounded-lg hover:bg-white/5">Sobre Nós</a></li>
+                <li><a href="solucoes.html" class="block px-3 py-2.5 rounded-lg bg-white/10 text-white">Soluções</a></li>
+                <li><a href="index.html#ecossistema" class="block px-3 py-2.5 rounded-lg hover:bg-white/5">Ecossistema</a></li>
+                <li><a href="zncreative-studio/index.html" class="block px-3 py-2.5 rounded-lg hover:bg-white/5">CreativeStudio</a></li>
+                <li><a href="index.html#contacto" class="block px-3 py-2.5 rounded-lg hover:bg-white/5">Contacto</a></li>
+            </ul>
         </div>
+    </header>
 
-        <h1 id="title"></h1>
-        <p id="desc"></p>
+    <main class="pt-16">
+        <!-- Hero (Dark + Partículas + Onda Azul) -->
+        <section id="hero" class="relative overflow-hidden bg-brand-navy pt-14 pb-16 sm:pt-20 sm:pb-24 border-b border-white/10">
+            <canvas id="hero-particles" class="pointer-events-none absolute inset-0 w-full h-full opacity-55" aria-hidden="true"></canvas>
+            <div class="pointer-events-none absolute inset-0 overflow-hidden opacity-40" aria-hidden="true">
+                <svg class="absolute -bottom-16 left-0 w-full h-72" viewBox="0 0 1440 320" preserveAspectRatio="none" fill="none">
+                    <path d="M0,192 C320,256 640,128 960,192 C1200,240 1360,160 1440,192 L1440,320 L0,320 Z" fill="var(--color-brand-primary)" fill-opacity="0.14" />
+                    <path d="M0,224 C360,160 720,272 1080,192 C1260,152 1380,192 1440,216" stroke="var(--color-brand-accent)" stroke-opacity="0.35" stroke-width="1.5" />
+                </svg>
+            </div>
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+                <div class="max-w-3xl space-y-5">
+                    <span data-hero-animate class="inline-block text-xs font-semibold tracking-[0.2em] uppercase text-brand-accent">SOLUÇÕES & PRODUTOS</span>
+                    <h1 data-hero-animate class="font-display font-bold text-3xl sm:text-5xl tracking-tight text-white leading-[1.1]">
+                        Soluções que orquestram a <span class="text-brand-primary">produtividade</span> do seu negócio.
+                    </h1>
+                    <p data-hero-animate class="text-base sm:text-lg text-slate-300 leading-relaxed">
+                        Software próprio, infraestrutura web, unidade criativa e formação tecnológica integrados num único ecossistema.
+                    </p>
+                </div>
 
-        <!-- 🔥 COUNTDOWN REMOVIDO PARA ESTA PÁGINA -->
+                <!-- Navegação rápida por âncora -->
+                <div data-hero-animate class="flex flex-wrap gap-2.5">
+                    <a href="#zstocky" class="px-4 py-2 rounded-full text-xs font-semibold bg-brand-surface border border-white/15 hover:border-brand-accent text-white transition-colors min-h-[40px] inline-flex items-center">ZStocky</a>
+                    <a href="#hosting" class="px-4 py-2 rounded-full text-xs font-semibold bg-brand-surface border border-white/15 hover:border-brand-accent text-white transition-colors min-h-[40px] inline-flex items-center">Hosting & Domínios</a>
+                    <a href="#creativestudio" class="px-4 py-2 rounded-full text-xs font-semibold bg-brand-surface border border-white/15 hover:border-brand-accent text-white transition-colors min-h-[40px] inline-flex items-center">ZN CreativeStudio</a>
+                    <a href="#training" class="px-4 py-2 rounded-full text-xs font-semibold bg-brand-surface border border-white/15 hover:border-brand-accent text-white transition-colors min-h-[40px] inline-flex items-center">Zedeck's Training</a>
+                    <a href="#ai" class="px-4 py-2 rounded-full text-xs font-semibold bg-brand-surface border border-white/15 hover:border-brand-accent text-white transition-colors min-h-[40px] inline-flex items-center">AI & Labs</a>
+                </div>
+            </div>
+        </section>
 
-        <!-- 📲 WHATSAPP -->
-        <button class="whatsapp-btn" onclick="goWhats()" id="waBtn">
-            Falar no WhatsApp
-        </button>
+        <div class="tech-divider" aria-hidden="true"><span></span></div>
 
-        <div class="footer">© 2026 Zedeck's IT</div>
+        <!-- 1. ZStocky (Faixa Clara) -->
+        <section id="zstocky" class="bg-surface-light text-ink-primary py-16 sm:py-24 border-b border-slate-200/80">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <div data-reveal class="lg:col-span-5">
+                    <div class="rounded-2xl overflow-hidden border border-slate-200 shadow-xl bg-brand-navy">
+                        <img src="./assets/images/preview-zstocky-dash.png" alt="ZStocky Dashboard" class="w-full h-auto object-cover" />
+                    </div>
+                </div>
+                <div data-reveal class="lg:col-span-7 space-y-5">
+                    <h2 class="font-display font-bold text-3xl text-ink-primary">ZStocky</h2>
+                    <p class="text-base text-ink-muted leading-relaxed">
+                        Sistema de gestão empresarial orientado para produtividade e digitalização de negócios. Controlo completo de vendas, POS, stock, clientes, finanças e relatórios em tempo real.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 rounded-lg bg-surface-muted border border-slate-200 text-xs font-semibold text-ink-primary">Vendas & POS</span>
+                        <span class="px-3 py-1 rounded-lg bg-surface-muted border border-slate-200 text-xs font-semibold text-ink-primary">Gestão de Stock</span>
+                        <span class="px-3 py-1 rounded-lg bg-surface-muted border border-slate-200 text-xs font-semibold text-ink-primary">Finanças & Relatórios</span>
+                        <span class="px-3 py-1 rounded-lg bg-surface-muted border border-slate-200 text-xs font-semibold text-ink-primary">Clientes & Operações</span>
+                    </div>
+                    <div class="pt-2">
+                        <a href="https://zstocky.com" target="_blank" rel="noopener noreferrer"
+                            class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-brand-primary hover:bg-brand-accent text-white text-sm font-semibold transition-colors min-h-[44px]">
+                            <span>Aceder ao ZStocky</span>
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-    </div>
+        <div class="tech-divider" aria-hidden="true"><span></span></div>
 
-    <script>
-        // 🌍 MULTILINGUE
-        const texts = {
-            pt: {
-                title: "Estamos a preparar algo grande 🚀",
-                desc: "Tecnologia, Contabilidade e Inovação. Aguarde.",
-                days: "Dias", hours: "Horas", minutes: "Min", seconds: "Seg",
-                whatsapp: "Falar no WhatsApp"
-            },
-            en: {
-                title: "We are building something big 🚀",
-                desc: "Technology, Accounting and Innovation. Stay tuned.",
-                days: "Days", hours: "Hours", minutes: "Min", seconds: "Sec",
-                whatsapp: "Chat on WhatsApp"
-            }
-        };
+        <!-- 2. Hosting e Domínios (Dark) -->
+        <section id="hosting" class="bg-brand-deep text-white py-16 sm:py-24 border-b border-white/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <div data-reveal class="lg:col-span-7 space-y-5 order-2 lg:order-1">
+                    <span class="text-xs font-semibold tracking-[0.2em] uppercase text-brand-accent">INFRAESTRUTURA</span>
+                    <h2 class="font-display font-bold text-3xl text-white">Zedecks Hosting & Domínios</h2>
+                    <p class="text-base text-slate-300 leading-relaxed">
+                        Infraestrutura oficial da Zedeck's IT para alojamento web, registo de domínios, servidores e operação tecnológica segura e estável.
+                    </p>
+                    <div class="flex flex-wrap gap-3 pt-2">
+                        <a href="https://host.zedecks.com" target="_blank" rel="noopener noreferrer"
+                            class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-brand-primary hover:bg-brand-accent text-white text-sm font-semibold transition-colors min-h-[44px]">
+                            <span>Aceder ao Hosting</span>
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        </a>
+                    </div>
+                </div>
+                <div data-reveal class="lg:col-span-5 rounded-3xl overflow-hidden border border-white/10 bg-brand-navy shadow-2xl order-1 lg:order-2">
+                    <img src="./assets/images/preview-hosting.jpg" alt="Zedeck's Hosting — Cloud & Servers" class="w-full h-auto object-cover" />
+                </div>
+            </div>
+        </section>
 
-        function setLang(lang) {
-            const t = texts[lang];
-            document.getElementById("title").innerText = t.title;
-            document.getElementById("desc").innerText = t.desc;
-            // Textos do countdown removidos
-            document.getElementById("waBtn").innerText = t.whatsapp;
+        <div class="tech-divider" aria-hidden="true"><span></span></div>
+
+        <!-- 3. ZN CreativeStudio (Faixa Clara) -->
+        <section id="creativestudio" class="bg-surface-light text-ink-primary py-16 sm:py-24 border-b border-slate-200/80">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <div data-reveal class="lg:col-span-5 rounded-3xl bg-brand-navy p-10 flex flex-col items-center justify-center gap-4 text-center shadow-xl">
+                    <img src="./assets/images/logo-zncreative.png" alt="ZN CreativeStudio" class="max-h-20 w-auto object-contain" />
+                    <span class="px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-brand-primary/20 text-brand-accent border border-brand-primary/30">CRIATIVIDADE</span>
+                </div>
+                <div data-reveal class="lg:col-span-7 space-y-5">
+                    <h2 class="font-display font-bold text-3xl text-ink-primary">ZN CreativeStudio</h2>
+                    <p class="text-base text-ink-muted leading-relaxed">
+                        Unidade criativa de branding, design, marketing, conteúdo e comunicação visual de alto impacto para marcas, produtos próprios e clientes.
+                    </p>
+                    <div class="pt-2">
+                        <a href="https://zncreative.zedecks.com" target="_blank" rel="noopener noreferrer"
+                            class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-brand-primary hover:bg-brand-accent text-white text-sm font-semibold transition-colors min-h-[44px]">
+                            <span>Visitar CreativeStudio</span>
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="tech-divider" aria-hidden="true"><span></span></div>
+
+        <!-- 4. Zedeck's Training (Dark) -->
+        <section id="training" class="bg-brand-deep text-white py-16 sm:py-24 border-b border-white/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <div data-reveal class="lg:col-span-7 space-y-5 order-2 lg:order-1">
+                    <span class="text-xs font-semibold tracking-[0.2em] uppercase text-brand-accent">EDUCAÇÃO TECNOLÓGICA</span>
+                    <h2 class="font-display font-bold text-3xl text-white">Zedeck's Training</h2>
+                    <p class="text-base text-slate-300 leading-relaxed">
+                        Área de educação e formação tecnológica presencial e online. Capacitação prática em programação, contabilidade, informática e Treinamento em IA.
+                    </p>
+                    <div class="pt-2">
+                        <a href="https://inscricao.zedecks.com" target="_blank" rel="noopener noreferrer"
+                            class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-brand-primary hover:bg-brand-accent text-white text-sm font-semibold transition-colors min-h-[44px]">
+                            <span>Inscrever-se na Training</span>
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        </a>
+                    </div>
+                </div>
+                <div data-reveal class="lg:col-span-5 rounded-3xl overflow-hidden border border-white/10 bg-brand-navy shadow-2xl order-1 lg:order-2">
+                    <img src="./assets/images/preview-training.jpg" alt="Zedeck's Training — O Nosso Método" class="w-full h-auto object-cover" />
+                </div>
+            </div>
+        </section>
+
+        <div class="tech-divider" aria-hidden="true"><span></span></div>
+
+        <!-- 5. AI, Labs & Comunidade Dev (Faixa Clara) -->
+        <section id="ai" class="bg-surface-light text-ink-primary py-16 sm:py-24">
+            <div id="labs" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+                <div data-reveal class="max-w-2xl space-y-2">
+                    <span class="text-xs font-semibold tracking-[0.2em] uppercase text-brand-primary">INOVAÇÃO & COMUNIDADE</span>
+                    <h2 class="font-display font-bold text-3xl text-ink-primary">AI, Labs & Open Source</h2>
+                </div>
+                <div data-stagger class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="spotlight-card rounded-2xl bg-surface-muted border border-slate-200/80 p-6 space-y-3">
+                        <div class="w-11 h-11 rounded-xl bg-brand-primary/10 text-brand-primary flex items-center justify-center">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-ink-primary">AI & Automação</h3>
+                        <p class="text-sm text-ink-muted leading-relaxed">Assistentes inteligentes e automação aplicada à produtividade empresarial.</p>
+                    </div>
+                    <div class="spotlight-card rounded-2xl bg-surface-muted border border-slate-200/80 p-6 space-y-3">
+                        <div class="w-11 h-11 rounded-xl bg-brand-primary/10 text-brand-primary flex items-center justify-center">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/></svg>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-ink-primary">Zedeck's Labs</h3>
+                        <p class="text-sm text-ink-muted leading-relaxed">Experimentação, prototipagem rápida e validação de novos produtos digitais.</p>
+                    </div>
+                    <div class="spotlight-card rounded-2xl bg-surface-muted border border-slate-200/80 p-6 space-y-3">
+                        <div class="w-11 h-11 rounded-xl bg-brand-primary/10 text-brand-primary flex items-center justify-center">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-ink-primary">Moz-Utils & DevKraal</h3>
+                        <p class="text-sm text-ink-muted leading-relaxed">Iniciativas open-source e comunidade tecnológica para developers.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-brand-deep text-slate-400 py-5 rounded-t-2xl border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px]">
+            <div class="flex items-center gap-2.5">
+                <img src="./assets/images/icone.png" alt="ZEDECK'S IT" class="w-6 h-6 object-contain" />
+                <span>© 2026 Zedeck's IT. Todos os direitos reservados.</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-4">
+                <a href="legal.html" class="hover:text-white transition-colors">Centro Legal</a>
+                <span class="font-signature text-xs text-slate-300">Made by Zedeck's IT.</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top with Real-Time Reading Progress Ring -->
+    <button id="back-to-top" type="button" aria-label="Voltar ao topo" title="Voltar ao topo"
+        class="fixed bottom-5 right-5 z-40 w-12 h-12 rounded-full bg-brand-surface/90 backdrop-blur-md text-white shadow-xl flex items-center justify-center opacity-0 pointer-events-none translate-y-3 transition-all duration-300 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-brand-accent group">
+        <svg class="absolute inset-0 w-12 h-12 -rotate-90" viewBox="0 0 48 48" aria-hidden="true">
+            <circle cx="24" cy="24" r="20" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="2.5" />
+            <circle id="back-to-top-ring" cx="24" cy="24" r="20" fill="none" stroke="var(--color-brand-accent)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="125.66" stroke-dashoffset="125.66" />
+        </svg>
+        <svg class="relative w-4 h-4 text-white group-hover:-translate-y-0.5 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="18 15 12 9 6 15" />
+        </svg>
+    </button>
+
+    <script type="module">
+        import { initMotion } from "./js/motion.js";
+        const toggle = document.getElementById("mobile-menu-toggle");
+        const drawer = document.getElementById("mobile-drawer");
+        if (toggle && drawer) {
+            toggle.addEventListener("click", () => {
+                const open = drawer.classList.toggle("hidden") === false;
+                toggle.setAttribute("aria-expanded", String(open));
+            });
         }
-        setLang('pt');
-
-        // ⏳ COUNTDOWN REMOVIDO PARA ESTA PÁGINA
-
-        // 📲 WHATSAPP
-        function goWhats() {
-            const phone = "258877703308";
-            const msg = "Olá, quero saber mais sobre a Zedeck's IT";
-            window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`);
+        const btn = document.getElementById("back-to-top");
+        const ring = document.getElementById("back-to-top-ring");
+        if (btn && ring) {
+            const circumference = 125.66;
+            const updateProgress = () => {
+                const scrollTop = window.scrollY || document.documentElement.scrollTop;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const progress = docHeight > 0 ? Math.min(Math.max(scrollTop / docHeight, 0), 1) : 0;
+                ring.style.strokeDashoffset = String(circumference * (1 - progress));
+                const visible = scrollTop > 240;
+                btn.classList.toggle("opacity-0", !visible);
+                btn.classList.toggle("pointer-events-none", !visible);
+                btn.classList.toggle("translate-y-3", !visible);
+            };
+            window.addEventListener("scroll", updateProgress, { passive: true });
+            btn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+            updateProgress();
         }
-
-        // ✨ PARTICLES
-        particlesJS("particles-js", {
-            particles: {
-                number: { value: 80 },
-                color: { value: "#00c2ff" },
-                shape: { type: "circle" },
-                opacity: { value: 0.5 },
-                size: { value: 3 },
-                line_linked: {
-                    enable: true,
-                    distance: 150,
-                    color: "#00c2ff",
-                    opacity: 0.4,
-                    width: 1
-                },
-                move: { enable: true, speed: 2 }
-            }
-        });
+        initMotion();
     </script>
-
 </body>
 
 </html>
