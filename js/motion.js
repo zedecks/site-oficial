@@ -99,6 +99,50 @@ export async function initMotion() {
         }, { passive: true });
       });
     }
+
+    // Lightweight Hero particles (shared across all pages with #hero-particles)
+    const heroCanvas = document.getElementById('hero-particles');
+    if (heroCanvas) {
+      const ctx = heroCanvas.getContext('2d');
+      let raf = null;
+      let onScreen = false;
+      const dots = Array.from({ length: 28 }, () => ({
+        x: Math.random(),
+        y: Math.random(),
+        vx: (Math.random() - 0.5) * 0.0005,
+        vy: (Math.random() - 0.5) * 0.0005,
+        r: Math.random() * 1.6 + 0.8,
+      }));
+      const resize = () => {
+        heroCanvas.width = heroCanvas.offsetWidth;
+        heroCanvas.height = heroCanvas.offsetHeight;
+      };
+      const tick = () => {
+        if (!onScreen) return;
+        const w = heroCanvas.width;
+        const h = heroCanvas.height;
+        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = 'rgba(14, 165, 233, 0.45)';
+        dots.forEach((d) => {
+          d.x = (d.x + d.vx + 1) % 1;
+          d.y = (d.y + d.vy + 1) % 1;
+          ctx.beginPath();
+          ctx.arc(d.x * w, d.y * h, d.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        raf = requestAnimationFrame(tick);
+      };
+      resize();
+      window.addEventListener('resize', resize);
+      new IntersectionObserver((entries) => {
+        onScreen = entries[0].isIntersecting;
+        if (onScreen && !raf) tick();
+        if (!onScreen && raf) {
+          cancelAnimationFrame(raf);
+          raf = null;
+        }
+      }).observe(heroCanvas);
+    }
   } catch (err) {
     console.warn('Motion initialization skipped:', err);
   }
