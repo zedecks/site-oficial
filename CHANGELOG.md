@@ -6,6 +6,22 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) 
 
 ---
 
+## [v1.0.0] - 2026-12-01
+
+### Added
+- **Nova Identidade ZEDECK'S IT (`DOSSIÊ-MESTRE.md`):** Reestruturação completa do `site-oficial` como ecossistema tecnológico, com assinatura oficial *"Made by Zedeck's IT."* (`Monotype Corsiva`).
+- **Páginas Consolidadas:** Redesign completo de `index.html`, `sobre-nos.html`, `solucoes.html`, `termos-de-uso.html`, criação do portal `legal.html` (Centro Legal) e redirecionamento direto de `hosting.html` para `https://host.zedecks.com`.
+- **Interatividade & Motion:** `js/motion.js` com `GSAP 3.14.2` + `ScrollTrigger` (e fallback CDN), partículas `#hero-particles`, `.tech-divider` interativo, `.spotlight-card`, teia do ecossistema, teia social em octógono, Back to Top com anel de progresso e gerador de briefing direto para o WhatsApp.
+- **Favicons & PWA:** `scripts/generate-favicons.mjs` gerando ícones em `assets/favicon/` a partir de `icone.png` + `site.webmanifest`.
+
+### Changed
+- **Stack:** Atualização para `tailwindcss ^4.3.5`, `@tailwindcss/cli ^4.3.5`, `sharp ^0.35.6`, `jimp ^2.2.1` e `gsap ^3.14.2` (`npm audit` com 0 vulnerabilidades).
+
+### Removed
+- Arquivos legados não utilizados (`coming-soon.html`, `portfolio.html`, `scripts/sync_layout.js`, `assets/images/preview-zstocky-pos.jpg`, `lab/`).
+
+---
+
 ## 🚀 [v0.3.4] - 2026-07-19
 
 ### 🚀 Improved
