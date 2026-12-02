@@ -18,7 +18,8 @@
 
 ---
 
-## 🌐 Conexões com Outros Repositórios
+## 🌐 Conexões e Deploy
 
-* **Open Source:** O site institucional inclui links e referências direcionando para a vitrine [`opensource`](https://github.com/zedecks/opensource).
-* **Subdomínios:** O subdomínio `zncreative-studio` reside como submódulo Git isolado dentro de `site-oficial/zncreative-studio/`.
+* **Open Source:** O site institucional inclui uma secção dedicada direcionando para [`opensource.zedecks.com`](https://opensource.zedecks.com).
+* **Subdomínios:** O projeto `zncreative-studio` é mantido localmente em `zncreative-studio/` (ignorado no `.gitignore` do `site-oficial` para não bloquear o deploy estático) e publicado em [`zncreative.zedecks.com`](https://zncreative.zedecks.com).
+* **Deploy Estático (GitHub Pages):** Repositório privado publicado diretamente a partir da branch `main` com `.nojekyll` na raiz e `dist/output.css` rastreado.

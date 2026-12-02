@@ -1,3 +1,6 @@
+> [!WARNING]
+> **DOCUMENTO LEGADO / ARQUIVO HISTÓRICO:** Este documento reflete o posicionamento anterior da marca. A fonte da verdade atual é o [DOSSIÊ-MESTRE.md](./DOSSIÊ-MESTRE.md).
+
 # 🧠 ZEDECKS IT — FILOSOFIA OFICIAL (KNOWLEDGE BASE)
 
 Este documento serve como a **Fonte da Verdade** para o desenvolvimento e comunicação da Zedecks IT.
