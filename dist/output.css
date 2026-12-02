@@ -717,6 +717,9 @@
     margin-block-start: calc(calc(var(--spacing) * 20) * var(--tw-space-y-reverse));
     margin-block-end: calc(calc(var(--spacing) * 20) * calc(1 - var(--tw-space-y-reverse)));
   }
+  .gap-x-10 {
+    column-gap: calc(var(--spacing) * 10);
+  }
   .overflow-hidden {
     overflow: hidden;
   }
@@ -1048,6 +1051,9 @@
   }
   .py-5 {
     padding-block: calc(var(--spacing) * 5);
+  }
+  .py-6 {
+    padding-block: calc(var(--spacing) * 6);
   }
   .py-12 {
     padding-block: calc(var(--spacing) * 12);
@@ -1409,6 +1415,9 @@
       --tw-translate-y: calc(var(--spacing) * -0.5);
       translate: var(--tw-translate-x) var(--tw-translate-y);
     }
+    :is(:where(.group):hover .group-hover\:text-brand-primary) {
+      color: var(--color-brand-primary);
+    }
   }
   .selection\:bg-brand-primary ::selection {
     background-color: var(--color-brand-primary);
@@ -1490,11 +1499,17 @@
     .hover\:text-brand-accent:hover {
       color: var(--color-brand-accent);
     }
+    .hover\:text-brand-primary:hover {
+      color: var(--color-brand-primary);
+    }
     .hover\:text-emerald-400:hover {
       color: var(--color-emerald-400);
     }
     .hover\:text-white:hover {
       color: var(--color-white);
+    }
+    .hover\:underline:hover {
+      text-decoration-line: underline;
     }
   }
   .focus\:border-brand-accent:focus {
@@ -1553,6 +1568,9 @@
     }
     .sm\:flex-row {
       flex-direction: row;
+    }
+    .sm\:items-center {
+      align-items: center;
     }
     .sm\:gap-2 {
       gap: calc(var(--spacing) * 2);
