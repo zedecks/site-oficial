@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Build outputs
+dist/
+build/
+.next/
+out/
+
+# Binary & Media
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.mp4
+*.zip
+*.pdf
+*.ttf
+*.woff2
+
+# Internal state & logs
+.system_generated/
+.gemini/
+.vscode/
+*.log
+
+# AI Agents & Context Directories
+.agent/
+.agents/

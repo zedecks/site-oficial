@@ -1,69 +1,23 @@
 # Dependencies
 node_modules/
 
-# OS/System generated files
+# Build output (keep dist/output.css tracked for GitHub Pages)
+dist/*
+!dist/output.css
+
+# Local environment & secrets
+.env
+.env.*
+!.env.example
+
+# Isolated local submodule directory
+zncreative-studio/
+
+# OS & Editor
 .DS_Store
 Thumbs.db
-desktop.ini
-
-# Environment variables
-.env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
-
-# Logs
-logs
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-
-# AI Agent Directories & Cache (Critical Security & Git Exclusion)
-.agent/
-.agents/
-.gemini/
-.geminiignore
-.system_generated/
-.cursor/
-.cursorrules
-
-# IDEs and Editors
 .vscode/
-.idea/
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
+*.log
 
-# Build outputs
-dist/
-build/
-.next/
-out/
-zncreative-studio/dist/
-
-# Caching/Temp files
-.npm
-.eslintcache
-.stylelintcache
-.parcel-cache
-.vercel
-
-# Root level images (Avoid tracking local assets/QR codes in root)
-/*.png
-/*.jpg
-/*.jpeg
-/*.webp
-/*.gif
-/*.svg
-
-# Drafts & Unreleased Legal Documents
-termos-de-uso.html
-privacidade.html
-politica-de-privacidade.html
-politica-privacidade.html
-
-zncreative-studio/
+# Local agent tooling
+.agent/
